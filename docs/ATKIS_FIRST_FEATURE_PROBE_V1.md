@@ -77,20 +77,38 @@ Es liegen weiterhin **keine Features** vor. `numberMatched`, `numberReturned`, G
 Vor einem erneuten Request das lokale Abrufskript und dessen tatsaechlich gesendete URL/Parameter bzw. POST-Body pruefen und zusammen mit Zeitstempel sichern. Den unnoetigen oder fehlerhaft namespace-qualifizierten `FILTER` korrigieren bzw. fuer den vorgesehenen BBOX-Test weglassen. Die Fehlerbehandlung sollte OWS-`ExceptionReport` vor der `FeatureCollection`-Pruefung erkennen und `exceptionCode`, `locator` und `ExceptionText` ausgeben. Erst ein neuer, erfolgreicher Abruf mit parsebarer FeatureCollection und gepruefter Featureanzahl gilt als erfolgreicher Feature-Test.
 
 
-## Request-Aufbau: lokaler Befund und korrigierte Vorbereitung
+## Zweiter V2-Abruf und Namespace-Diagnose
 
-Eine Repository-Suche ueber den aktuellen Projektbaum nach `adv:position`, `FILTER`, `TYPENAMES`, `AX_Strassenachse`, `GetFeature` und `curl.exe` sowie eine Dateisuche nach PowerShell-Skripten fand **kein urspruengliches Abrufskript**. Die beiden gespeicherten Abrufbelege enthalten nur Antwort-Header und Antwort-XML, weder Request-URL noch POST-Body. Damit sind urspruengliche HTTP-Methode, Filterkonstruktion, gesendete Namespace-Deklarationen und Skript-Parserlogik nicht aus dem Repository belegbar.
+### Gespeicherte Request-Belege
 
-Die Serverantwort belegt den vom Parser abgelehnten Ausdruck `adv:position` im `FILTER`. Sie sagt, dass `adv` im Kontext dieses Filterausdrucks nicht aufgeloest werden konnte. Sie belegt nicht, ob die Deklaration im Request fehlte, falsch kodiert war oder vom Filterparser nicht uebernommen wurde. `FeatureTypeContext: adv:AX_Strassenachse` zeigt, dass der FeatureType als Verarbeitungskontext erkannt wurde; es gibt keinen Beleg, dass der `TYPENAMES`-Wert dieselbe Namespace-Stoerung hatte. `BBOX` und CRS verwenden keine `adv`-QName.
+Der Abruf vom **2026-12-05 22:45:51 +01:00** ist durch diese drei lokalen Dateien belegt:
 
-Die sechs lokalen XSD-Dateien unter `docs/source/atkis/schemas/` wurden als XML geparst. Alle sechs haben exakt `targetNamespace="http://www.adv-online.de/namespaces/adv/gid/7.1"`; in allen ist `adv` an dieselbe URI gebunden. Die gespeicherte `docs/source/atkis/GetCapabilities.xml` bindet `adv` ebenfalls an diese URI und fuehrt `adv:AX_Strassenachse` als FeatureType. Dieses XSD-Schema bestaetigt die Namespace-URI, aber die fruehere Filterfehlermeldung beweist nicht, welche Deklaration im fehlgeschlagenen Request tatsaechlich enthalten war.
+- `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_224551_421_7a01fbfb723149bf81be9326c501b1d6.request.txt`
+- `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_224551_421_7a01fbfb723149bf81be9326c501b1d6.headers.txt`
+- `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_224551_421_7a01fbfb723149bf81be9326c501b1d6.response.xml`
 
-Der erste begrenzte Abruf kann fuer diesen Dienst als BBOX-Abfrage ohne zusaetzlichen `FILTER` vorbereitet werden: Die gespeicherten Capabilities deklarieren `BBOX` als raeumlichen Operator, und `BBOX` ist ein eigener WFS-GetFeature-KVP-Parameter. Der neue Request enthaelt daher nur `SERVICE`, `VERSION`, `REQUEST`, `TYPENAMES`, `COUNT`, `SRSNAME`, `BBOX` und `OUTPUTFORMAT`. Eine zusaetzliche `NAMESPACES`-Zuordnung wird nicht angefuegt: Der gespeicherte FeatureType ist bereits als QName `adv:AX_Strassenachse` ausgewiesen und die Fehlerantwort benennt ihn als FeatureType-Kontext; eine positive Antwort ohne Filter liegt aber noch nicht vor. Das erfolgreiche Aufloesen des TypeNames bleibt somit bis zum naechsten manuellen Abruf unbestaetigt.
+Die Request-Datei bestaetigt `GET`, keinen Request-Body und eine URL mit `SERVICE`, `VERSION`, `REQUEST`, `TYPENAMES`, `COUNT`, `SRSNAME`, `BBOX` und `OUTPUTFORMAT`. Die tatsaechliche URL enthaelt weder `FILTER` noch `NAMESPACES`. Der `TYPENAMES`-Wert war `adv:AX_Strassenachse`; BBOX, CRS, count=500 und GML-3.2-Ausgabeformat entsprachen dem vorbereiteten Probeabruf.
 
-Eine separate Version des GET-Skripts wurde vorbereitet unter `docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV2.ps1`. Sie schreibt die tatsaechliche URL/Methode in eine neue `.request.txt`, Statuszeile und HTTP-Header in `.headers.txt` sowie die unveraenderten Antwortbytes in `.response.xml`. Zeitstempel plus GUID und CreateNew verhindern das Ueberschreiben bestehender Belege. Sie erkennt OWS-ExceptionReports und gibt Code, Locator und Meldung aus; als erfolgreich gilt nur HTTP 2xx mit Root `{http://www.opengis.net/wfs/2.0}FeatureCollection`. **Das Skript wurde nicht ausgefuehrt und ein erfolgreicher Abruf ist nicht bestaetigt.**
+Die Headerdatei bestaetigt HTTP 200, `Content-Type: text/xml; charset=utf-8` und `Content-Length: 698`. Die 698-Byte-Antwort ist parsebares XML mit Root `{http://www.opengis.net/ows/1.1}ExceptionReport`. Sie meldet erneut `exceptionCode="InvalidParameterValue"`, `locator="FILTER"` und: `Prefix 'adv' in qname 'adv:position' is unknown (FeatureTypeContext: adv:AX_Strassenachse).` Die Antwortbytes sind SHA-256-identisch mit der zuvor gespeicherten Exception-Antwort vom 16:53:24 UTC. Es wurden weiterhin keine Features geliefert.
 
-Aufruf fuer den naechsten manuellen Versuch aus dem Repository-Hauptverzeichnis:
+**Damit ist belegt:** Der WFS meldete den FILTER-Fehler, obwohl der Client keinen `FILTER`-Parameter gesendet hat. Die BBOX-Verarbeitung scheint serverseitig einen Filterpfad zu verwenden; das ist eine technische Schlussfolgerung aus `locator="FILTER"`, keine separat beobachtete Server-Implementierung.
+
+### Namespace-Befund und offene Standardpruefung
+
+Die sechs lokalen XSD-Dateien und `docs/source/atkis/GetCapabilities.xml` binden `adv` an exakt `http://www.adv-online.de/namespaces/adv/gid/7.1`. Alle sechs XSDs haben diese URI als `targetNamespace`. Die Capabilities weisen `adv:AX_Strassenachse` als FeatureType aus. V2 enthielt keine `NAMESPACES`-Zuordnung.
+
+Das Fehlen von `NAMESPACES` ist derzeit die **fuehrende, aber unbestaetigte Erklaerung**: Der Server verarbeitet die BBOX offenbar ueber einen Filter, dessen Property-Referenz `adv:position` den Prefix nicht aufloesen kann; V2 uebermittelte keine KVP-Namespace-Zuordnung. Die URI selbst ist durch die lokalen Schemata bestaetigt. Erst ein V3-Ergebnis kann zeigen, ob diese Zuordnung den Fehler beseitigt.
+
+Der angegebene OGC-WFS-2.0-Standard (Abschnitt 6.3 und 7.6.6, `https://docs.ogc.org/is/09-025r2/09-025r2.html`) wurde in diesem Arbeitsschritt **nicht online abgerufen**, weil keine Netzwerkaufrufe erlaubt waren. Eine lokale Kopie der Standarddatei liegt im Repository nicht vor. Die Normative Aussage zu diesen Abschnitten bleibt daher hier ungeprueft; V3 setzt die vom Projekt vorgegebene `NAMESPACES`-KVP-Syntax als gezielten Test ein.
+
+### V3 vorbereitet, noch nicht ausgefuehrt
+
+`docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3.ps1` wurde bytebasiert aus der vollstaendigen V2-Datei erzeugt. Die einzige Quelltextaenderung ist der Hashtable-Eintrag:
 
 ```powershell
-powershell -File "docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV2.ps1"
+NAMESPACES   = 'xmlns(adv,http://www.adv-online.de/namespaces/adv/gid/7.1)'
 ```
+
+V2s vorhandene `ConvertTo-QueryValue`-Funktion kodiert den gesamten Wert fuer die URL. Alle uebrigen Parameter und die sichere getrennte Speicherung von Request, Headern und unveraendertem XML-Antwortkoerper mit neuen Dateinamen bleiben gleich. V3 wurde nicht ausgefuehrt. Es gibt weiterhin keine Feature-Instanzen; der GetFeature-Meilenstein bleibt offen.
+
+Naechster Schritt: V3 manuell pruefen und danach den begrenzten Request ausfuehren. Bei Erfolg zuerst XML-/WFS-Fehlerfreiheit und `numberMatched`/`numberReturned` gegen die geparste Feature-Anzahl pruefen. Bei erneutem Fehler Request-Beleg und Exception vergleichen; keine `AX_Strasse`-Abfrage starten, bevor reale Referenzen vorliegen.
