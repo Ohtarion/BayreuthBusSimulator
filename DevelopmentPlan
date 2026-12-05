@@ -177,6 +177,7 @@ AKTUELL VORHANDENE DATEIEN
 - src/shared/Config/WorldConfig.lua
 - docs/BAYREUTH_MAP_BASELINE_V1.md
 - docs/BAYREUTH_DATA_SOURCES_V1.md
+- docs/ATKIS_WFS_SCHEMA_INSPECTION_V1.md
 
 BESTÄTIGT FUNKTIONIEREND
 - Rojo-Verbindung zwischen lokalem Projekt und Roblox Studio wurde eingerichtet.
@@ -789,6 +790,13 @@ Abgeschlossene Quellenprüfungen (2026-12-05; keine Geodaten heruntergeladen):
 [x] OSM-Datenzugang, typische Straßen-/Gebäude-Tags, ODbL und notwendige Provenienz-Sicherung dokumentiert.
 [x] Amtlichen Referenzpunkt in der Wilhelminenaue geprüft: EPSG:25832 Easting 686487.54 m, Northing 5536244.43 m; Zonenkennung nicht Teil des Easting, nicht der ZOH-Ursprung.
 [x] Importweg für einen räumlich begrenzten ATKIS-Vektordatensatz vorbereitet; keine Daten abgerufen oder importiert.
+
+ATKIS-WFS-Schema-Pruefung (2026-12-05; teilweise, kein GetFeature-Abruf):
+[~] Offizielle Dienstbeschreibung geprueft: WFS 2.0.0, dokumentierte GML-3.2-Formate, fuenf CRS, Operationen, taegliche Aktualitaet und CC BY 4.0.
+[~] ATKIS Basis-DLM Objektartenkatalog 7.1.2 fuer AX_Strasse (42002), AX_Strassenachse (42003), AX_Fahrbahnachse (42005) und AX_Platz (42009) ausgewertet; dies bestaetigt nicht ihre tatsaechlichen FeatureType-Namen oder Schema-Properties im Bayern-WFS.
+[~] Lokale PATH-/Python-Pruefung: QGIS, GDAL/OGR und geeignete Python-GIS-Bibliotheken nicht verfuegbar.
+[ ] GetCapabilities und DescribeFeatureType beim WFS-Endpunkt abrufen; Verbindung aus der aktuellen Laufzeit nicht moeglich.
+[ ] GetFeature-Test, GML-Geometrien und ZUSO-REO-Relation praktisch pruefen; noch keine Datenabfrage ausgefuehrt.
 In Arbeit / noch visuell zu bestätigen:
 [~] rojo sourcemap --include-non-scripts default.project.json bildet ReplicatedStorage.Shared.Config.WorldConfig als ModuleScript ab; dies ist eine Rojo-Zuordnungsprüfung, kein Roblox-Studio-Laufzeittest.
 [~] Die tatsächliche sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und muss visuell verifiziert werden.
@@ -811,16 +819,14 @@ Noch offen:
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
 NÄCHSTER KONKRETER ARBEITSSCHRITT
-1. Einen ersten räumlichen Ausschnitt für ATKIS Basis-DLM ohne erfundene Koordinaten anhand verifizierter Kartendaten auswählen.
-2. Die FeatureTypes Straße und Straßenachse über WFS/DLK abrufen und Originalantwort, Query, Abrufzeit, CRS, Lizenz und Dienstmetadaten sichern.
-3. In QGIS Attribute und Geometrien prüfen und daraus einen EPSG:25832-Arbeitsbestand erzeugen; GeoJSON-Variante wegen RFC-7946-CRS-Grenze vorher festlegen.
-4. ATKIS-Geometrie gegen passende DOP20/DOK-Kacheln prüfen; OSM ergänzend für Einbahn- und Gebäude-Tags untersuchen.
-5. ZOH-Ursprung und Projektgrenzen erst nach Datenprüfung festlegen; die sichtbare Lenkwirkung separat im Roblox-Studio-Test verifizieren.
-
+1. GetCapabilities in einer GIS-Umgebung mit erreichbarem Netzwerkabruf speichern und exakte FeatureType-Namen, CRS und GetFeature-Filteroptionen daraus dokumentieren.
+2. Nur fuer tatsaechlich gelistete FeatureTypes DescribeFeatureType ausfuehren; GML-Geometrie und Properties der benoetigten Strassenobjekte sichern.
+3. Nach Festlegung einer datenbasierten Ausschnittsgrenze einen kleinen BBOX-GetFeature-Test in EPSG:25832 ausfuehren und GML-IDs/istTeilVon-Beziehungen sowie Toolverarbeitung in GeoPackage pruefen.
+4. Erst danach den groesseren Datenausschnitt planen; ZOH-Ursprung bleibt bis zur Koordinatenpruefung offen.
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Nächster Fokus: Den ATKIS-Basis-DLM-WFS-Abruf für das Projektgebiet vorbereiten und den EPSG:25832-Importweg praktisch prüfen; Ursprung bleibt offen.
+Nächster Fokus: Erreichbare GetCapabilities-/DescribeFeatureType-Antworten sichern; danach einen kleinen EPSG:25832-BBOX-Abruf praktisch prüfen. Ursprung bleibt offen.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -856,4 +862,10 @@ Nächster Fokus: Den ATKIS-Basis-DLM-WFS-Abruf für das Projektgebiet vorbereite
 - Amtlichen Referenzpunkt Bayreuth in der Wilhelminenaue geprüft; Koordinaten- und Zonenpräfix-Regel festgehalten, ZOH-Ursprung nicht gesetzt.
 - ATKIS-Basis-DLM-WFS als ersten Kandidaten für einen Vektordatenabruf empfohlen; kein Datensatz heruntergeladen oder importiert.
 - RFC-7946-GeoJSON-CRS-Einschränkung und EPSG:25832-Arbeitsdatenweg dokumentiert.
+
+2026-12-05 - ATKIS-WFS-Dienstbeschreibung, Objektartenkatalog und lokale GIS-Verfuegbarkeit untersucht.
+- GetCapabilities/DescribeFeatureType konnten aus der aktuellen Laufzeit nicht abgerufen werden; FeatureType-Namen des Dienstes bleiben unbestaetigt.
+- Fachschema 7.1.2, Geometrie-Modell und fachliche ZUSO-REO-Verknuepfung als Referenz dokumentiert; nicht als tatsaechliche WFS-XSD-Antwort ausgegeben.
+- QGIS/GDAL/OGR und Python-GIS-Bibliotheken waren in PATH/aktivem Python nicht verfuegbar.
+- Keine GetFeature-Abfrage, Installation, Datenkonvertierung oder Roblox-Import durchgefuehrt.
 ENDE DES DOKUMENTS
