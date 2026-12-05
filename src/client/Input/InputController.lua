@@ -113,9 +113,11 @@ function InputController.Start()
 
     -- Keyboard input
     UserInputService.InputBegan:Connect(function(input, processed)
-        if processed then return end
+    if UserInputService:GetFocusedTextBox() then
+        return
+    end
 
-        local key = keyMap[input.KeyCode]
+    local key = keyMap[input.KeyCode]
 
         if key then
             local previous = getState()

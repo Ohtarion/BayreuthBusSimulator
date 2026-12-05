@@ -9,11 +9,14 @@
         "$path": "src/shared"
       },
       "Remotes": {
-        "$className": "Folder",
-        "VehicleInput": {
-          "$className": "RemoteEvent"
-        }
-      }
+  "$className": "Folder",
+  "VehicleInput": {
+    "$className": "RemoteEvent"
+  },
+  "VehicleExit": {
+    "$className": "RemoteEvent"
+  }
+}
     },
 
     "ServerScriptService": {

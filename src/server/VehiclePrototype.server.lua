@@ -11,6 +11,10 @@ local vehicleInput = ReplicatedStorage
     :WaitForChild("Remotes")
     :WaitForChild("VehicleInput")
 
+local vehicleExit = ReplicatedStorage
+    :WaitForChild("Remotes")
+    :WaitForChild("VehicleExit")
+
 -- Configuration
 local MAX_SPEED = 40
 local ACCELERATION = 15
@@ -183,6 +187,32 @@ prompt.Triggered:Connect(function(player)
     end
 end)
 
+-- Server-authoritative bus exit
+vehicleExit.OnServerEvent:Connect(function(player)
+    local occupant = driverSeat.Occupant
+
+    if not occupant then
+        return
+    end
+
+    if Players:GetPlayerFromCharacter(occupant.Parent) ~= player then
+        warn("[Vehicle] Invalid exit request:", player.Name)
+        return
+    end
+
+    print("[Vehicle] Exit:", player.Name)
+
+    -- Remove Roblox's seat attachment
+    local seatWeld = driverSeat:FindFirstChild("SeatWeld")
+
+    if seatWeld then
+        seatWeld:Destroy()
+    end
+
+    occupant.Sit = false
+    occupant:ChangeState(Enum.HumanoidStateType.GettingUp)
+end)
+
 bus.Parent = workspace
 
 -- Keep physics authority on the server
@@ -212,8 +242,29 @@ end
 driverSeat:GetPropertyChangedSignal("Occupant"):Connect(function()
     resetControls()
 
-    print("[Vehicle] Driver seat occupancy changed")
+    local occupant = driverSeat.Occupant
+
+    if occupant then
+        local driver = Players:GetPlayerFromCharacter(occupant.Parent)
+
+        print(
+            "[Vehicle] Driver seated:",
+            driver and driver.Name or "Unknown"
+        )
+    else
+        print("[Vehicle] Driver left seat")
+    end
+
+    -- Keep physics simulation on the server
+    local canSetOwnership = chassis:CanSetNetworkOwnership()
+
+    if canSetOwnership then
+        chassis:SetNetworkOwner(nil)
+    end
 end)
+
+
+local receivedFirstPacket = false
 
 -- Receive control input
 vehicleInput.OnServerEvent:Connect(function(
@@ -240,16 +291,24 @@ vehicleInput.OnServerEvent:Connect(function(
 
     controlsOwner = player
 
+    -- Confirm first received control packet
+    if not receivedFirstPacket then
+        receivedFirstPacket = true
+        print("[Vehicle] First control packet received from:", player.Name)
+    end
+
     controls.Steering = math.clamp(steering, -1, 1)
     controls.Throttle = math.clamp(throttle, 0, 1)
     controls.Brake = math.clamp(brake, 0, 1)
 end)
 
+-- Reset controls when player leaves
 Players.PlayerRemoving:Connect(function(player)
     if controlsOwner == player then
         resetControls()
     end
 end)
+
 
 -- Vehicle physics
 RunService.Heartbeat:Connect(function(deltaTime)
