@@ -1,7 +1,6 @@
 
 -- Bayreuth Bus Simulator
 -- Central Input Controller
--- Session 03
 
 local UserInputService = game:GetService("UserInputService")
 
@@ -13,10 +12,6 @@ local state = {
     Steering = 0,
     Throttle = 0,
     Brake = 0,
-    Handbrake = false,
-    Interact = false,
-    Doors = false,
-    Pause = false,
     InputDevice = "Keyboard"
 }
 
@@ -27,7 +22,6 @@ local keys = {
     Right = false
 }
 
--- Persistent gamepad values
 local gamepadSteering = 0
 local gamepadThrottle = 0
 local gamepadBrake = 0
@@ -48,10 +42,6 @@ function InputController.GetState()
         Steering = state.Steering,
         Throttle = state.Throttle,
         Brake = state.Brake,
-        Handbrake = state.Handbrake,
-        Interact = state.Interact,
-        Doors = state.Doors,
-        Pause = state.Pause,
         InputDevice = state.InputDevice
     }
 end
@@ -89,8 +79,20 @@ local function update()
     end
 end
 
+local function useGamepad()
+    if state.InputDevice ~= "Gamepad" then
+        state.InputDevice = "Gamepad"
+    end
+end
 
 function InputController.Start()
+
+    -- Check already connected controllers
+    local connected = UserInputService:GetConnectedGamepads()
+
+    print("[InputController] Connected gamepads:", #connected)
+
+    -- Keyboard
     UserInputService.InputBegan:Connect(function(input, processed)
         if processed then return end
 
@@ -127,12 +129,20 @@ function InputController.Start()
         end
     end)
 
+    -- Gamepad
+    UserInputService.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.Gamepad1 then
+            useGamepad()
+            update()
+        end
+    end)
+
     UserInputService.InputChanged:Connect(function(input)
         if input.UserInputType ~= Enum.UserInputType.Gamepad1 then
             return
         end
 
-        state.InputDevice = "Gamepad"
+        useGamepad()
 
         if input.KeyCode == Enum.KeyCode.Thumbstick1 then
             gamepadSteering = applyDeadzone(input.Position.X)
@@ -142,6 +152,20 @@ function InputController.Start()
 
         elseif input.KeyCode == Enum.KeyCode.ButtonL2 then
             gamepadBrake = math.clamp(input.Position.Z, 0, 1)
+        end
+
+        update()
+    end)
+
+    UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType ~= Enum.UserInputType.Gamepad1 then
+            return
+        end
+
+        if input.KeyCode == Enum.KeyCode.ButtonR2 then
+            gamepadThrottle = 0
+        elseif input.KeyCode == Enum.KeyCode.ButtonL2 then
+            gamepadBrake = 0
         end
 
         update()
