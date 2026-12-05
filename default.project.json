@@ -3,16 +3,25 @@
   "name": "BayreuthBusSimulator",
   "tree": {
     "$className": "DataModel",
+
     "ReplicatedStorage": {
       "Shared": {
         "$path": "src/shared"
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "VehicleInput": {
+          "$className": "RemoteEvent"
+        }
       }
     },
+
     "ServerScriptService": {
       "Server": {
         "$path": "src/server"
       }
     },
+
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "Client": {
