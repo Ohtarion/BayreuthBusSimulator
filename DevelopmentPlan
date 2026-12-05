@@ -798,8 +798,8 @@ ATKIS-WFS-Schema-Pruefung (2026-12-05; teilweise, kein GetFeature-Abruf):
 [~] Lokale PATH-/Python-Pruefung: QGIS, GDAL/OGR und geeignete Python-GIS-Bibliotheken nicht verfuegbar.
 [x] Gespeicherte docs/source/atkis/GetCapabilities.xml geprueft: 80 FeatureTypes, CRS, GetFeature-Formate und raeumliche Filteroptionen dokumentiert.
 [x] Alle sechs gespeicherten DescribeFeatureType-XSDs auf Geometrie, Properties, Vererbung und Referenzen untersucht; Attributanalyse dokumentiert.
-[ ] Konkrete Feature-Instanzen und Serialisierung der GML-Referenzen mit einem spaeteren GetFeature-Test pruefen.
-[ ] GetFeature-Test, GML-Geometrien und ZUSO-REO-Relation praktisch pruefen; noch keine Datenabfrage ausgefuehrt.
+[ ] Konkrete Feature-Instanzen und Serialisierung der GML-Referenzen mit einem spaeteren GetFeature-Test pruefen. Ein begrenzter Request am 2026-12-05 scheiterte vor Erhalt einer HTTP-Antwort (Remoteverbindung nicht herstellbar); daher liegen keine Instanzen oder Rohdaten vor.
+[ ] Begrenzten GetFeature-Test aus einer Umgebung mit erreichbarem WFS ausfuehren; GML-Geometrien und ZUSO-REO-Relation praktisch pruefen. Der Versuch ist kein abgeschlossener Datentest.
 In Arbeit / noch visuell zu bestätigen:
 [~] rojo sourcemap --include-non-scripts default.project.json bildet ReplicatedStorage.Shared.Config.WorldConfig als ModuleScript ab; dies ist eine Rojo-Zuordnungsprüfung, kein Roblox-Studio-Laufzeittest.
 [~] Die tatsächliche sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und muss visuell verifiziert werden.
@@ -830,7 +830,7 @@ NAECHSTER KONKRETER ARBEITSSCHRITT
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Naechster Fokus: Kleine, datenbasierte GetFeature-BBOX vorbereiten; XSD-Analyse abgeschlossen, aber Feature-Instanzen und lokale Geometrie/Referenzen noch ungeprueft.
+Naechster Fokus: Den vorbereiteten begrenzten GetFeature-Request aus einer Umgebung mit WFS-Netzzugriff ausfuehren; XSD-Analyse abgeschlossen, Feature-Instanzen, Geometrie und Referenzen weiterhin ungeprueft.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -879,5 +879,11 @@ Naechster Fokus: Kleine, datenbasierte GetFeature-BBOX vorbereiten; XSD-Analyse 
 2026-12-05 - Sechs ATKIS-Strassenschemata (DescribeFeatureType-XSD) untersucht.
 - Geometrie-Properties, geerbte IDs/Metadaten, Strassenattribute und ZUSO/REO-Referenzproperties dokumentiert; Katalogdeutung von XSD-Fakten getrennt.
 - Erste GetFeature-Aufbewahrungsempfehlung festgehalten; es wurde keine Feature-Abfrage ausgefuehrt und nichts nach Roblox importiert.
+
+2026-12-05 – Begrenzten ATKIS-GetFeature-Request fuer `adv:AX_Strassenachse` versucht.
+- Request mit WFS 2.0.0, BBOX 684500,5535650,685200,5536350 (EPSG:25832), `count=500` und GML 3.2 dokumentiert.
+- Verbindung aus der verfuegbaren Laufzeit nicht herstellbar; kein HTTP-Status, Content-Type oder Antwortinhalt erhalten. Daher keine Roh-GML-Datei und keine Feature-/XML-Auswertung.
+- Instanzschema, Anzahl und Referenzziele bleiben ungeprueft; keine `AX_Strasse`-Abfrage und kein Roblox-Import.
+- Naechster Schritt: Request in netzwerkfaehiger Umgebung wiederholen und erst nach XML-/WFS-Fehlerpruefung auswerten.
 
 ENDE DES DOKUMENTS
