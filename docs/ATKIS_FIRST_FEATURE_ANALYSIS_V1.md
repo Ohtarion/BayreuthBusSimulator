@@ -134,19 +134,29 @@ Lokale Referenzdokumentation: `docs/ATKIS_ROAD_SCHEMA_ANALYSIS_V1.md`. Relevante
 
 ## Naechster gezielter Abruf: referenzierte AX_Strasse
 
-### GetFeature-ResourceId-Probe vorbereitet
+### GetFeature-ResourceId-Probe vorbereitet (damaliger Stand)
 
 Die lokale `docs/source/atkis/GetCapabilities.xml` bestaetigt den FeatureType `adv:AX_Strasse` und unter `fes:Id_Capabilities` den Eintrag `<fes:ResourceIdentifier name="fes:ResourceId"/>`. Damit ist die ResourceId-Filterfaehigkeit des Dienstes dokumentiert. Die lokale Capabilities-Datei belegt jedoch nicht, wie der Dienst die konkrete ID-Serialisierung praktisch aufloest. Die vom Projekt vorgegebenen WFS-/FES-2.0-KVP-Regeln verwenden dafuer den Parameter `RESOURCEID`; die einschlaegigen Standardseiten wurden in diesem netzwerkfreien Schritt nicht erneut abgerufen.
 
 Das konkrete Identitaetsbeispiel aus den Achsen zeigt, warum drei Werte getrennt zu behandeln sind: `gml:id="DEBYBDLMIR0001nO"` ist die GML/WFS-Ressourcen-ID, `gml:identifier="urn:adv:oid:DEBYBDLMIR0001nO"` der zusaetzliche Objektidentifikator und `istTeilVon/@xlink:href="urn:adv:oid:DEBYBDLMIR0000FL"` die Referenz auf das Elternobjekt. Der erste experimentelle KVP-Wert ist deshalb das aus der Referenz abgeleitete ID-Kuerzel `DEBYBDLMIR0000FL` als `RESOURCEID`, nicht die vollstaendige URN. Diese Ableitung ist eine zu testende Hypothese, noch kein bestaetigtes Mapping.
 
-Das vollstaendige, noch nicht ausgefuehrte Skript `docs/source/atkis/getfeature/Get-AtkisAxStrasseResourceIdProbeV1.ps1` setzt `SERVICE=WFS`, `VERSION=2.0.0`, `REQUEST=GetFeature`, `TYPENAMES=adv:AX_Strasse`, explizites `NAMESPACES`, `RESOURCEID=DEBYBDLMIR0000FL` und `COUNT=1`. Es sendet weder BBOX noch FILTER. Der Request wird als GET mit URL-kodierten KVP-Werten erzeugt. Requestbeleg, HTTP-Header und rohe XML-Antwort werden getrennt mit neuem Zeitstempel/GUID und ohne Ueberschreiben gespeichert; die Rohantwort erhaelt zunaechst `.response.xml`. Nur eine echte WFS-2.0-FeatureCollection wird als erfolgreicher Abruf akzeptiert.
+Das vollstaendige Skript `docs/source/atkis/getfeature/Get-AtkisAxStrasseResourceIdProbeV1.ps1` war zu diesem damaligen Stand vorbereitet und noch nicht ausgefuehrt; der spaetere tatsaechliche Abruf folgt im naechsten Abschnitt. setzt `SERVICE=WFS`, `VERSION=2.0.0`, `REQUEST=GetFeature`, `TYPENAMES=adv:AX_Strasse`, explizites `NAMESPACES`, `RESOURCEID=DEBYBDLMIR0000FL` und `COUNT=1`. Es sendet weder BBOX noch FILTER. Der Request wird als GET mit URL-kodierten KVP-Werten erzeugt. Requestbeleg, HTTP-Header und rohe XML-Antwort werden getrennt mit neuem Zeitstempel/GUID und ohne Ueberschreiben gespeichert; die Rohantwort erhaelt zunaechst `.response.xml`. Nur eine echte WFS-2.0-FeatureCollection wird als erfolgreicher Abruf akzeptiert.
 
 Nach einem manuellen Lauf sind tatsaechliche `numberReturned`, `numberMatched`, `wfs:member`-Anzahl, Featuretypen, `gml:id`, `gml:identifier`, `name`, `widmung` und `strassenschluessel` zu vergleichen. Nur wenn `gml:id` exakt `DEBYBDLMIR0000FL` und `gml:identifier` exakt `urn:adv:oid:DEBYBDLMIR0000FL` zurueckliefern, ist diese einzelne Zuordnung bestaetigt. Bei leerem Ergebnis oder anderer Identitaet bleibt sie unbestaetigt und wird entsprechend dokumentiert. Danach koennen die uebrigen 46 Referenzen einzeln oder gebuendelt getestet werden. Keine Zuordnung anhand von Namen oder raeumlicher Naehe. Der Probeabruf wurde nicht ausgefuehrt.
 
-## Offene Punkte
+## Offene Punkte nach den lokalen Proben
 
-- Ob alle 47 `istTeilVon`-Ziele tatsaechlich `AX_Strasse` sind, ist bis zum gezielten Folgeabruf unbestaetigt.
-- Ob `RESOURCEID=DEBYBDLMIR0000FL` das referenzierte AX_Strasse-Objekt liefert und dessen `gml:id` dem Kuerzel entspricht, ist fuer diesen Dienst noch nicht praktisch getestet; deshalb zuerst nur ein Ziel testen.
-- `numberMatched=unknown` erlaubt keine Aussage ueber alle Achsen im Ausschnitt oder ueber Paging/Vollstaendigkeit.
-- Vollstaendige XSD-Validierung und Import nach Roblox sind noch offen.
+- Eine von 47 `istTeilVon`-Referenzen ist durch den spaeteren gezielten Abruf bestaetigt; die uebrigen 46 Zielobjekte bleiben unaufgeloest.
+- `numberMatched=unknown` erlaubt keine Aussage ueber die Gesamtzahl passender Achsen oder Paging-/Vollstaendigkeit des WFS-Ausschnitts.
+- Vollstaendige XSD-Validierung sowie Synchronisierung und sichtbare Laufzeitpruefung der importierten Preview in Roblox Studio bleiben offen.
+
+
+## Aufloesung der ersten `istTeilVon`-Referenz
+
+Ein spaeterer lokaler Abruf liegt mit Request-/Header-/Antwortbelegen unter dem Stamm `docs/source/atkis/getfeature/probe_AX_Strasse_ResourceId_20261205_233254_799_16a68db3146c4828a8d03995ffcd5029`. Der gespeicherte GET-Request wurde lokal um `2026-12-05T23:32:54.8040748+01:00` erstellt; die FeatureCollection traegt `timeStamp=2026-12-05T23:32:55.040+01:00`. Er verwendete `TYPENAMES=adv:AX_Strasse`, explizites `NAMESPACES`, `RESOURCEID=DEBYBDLMIR0000FL` und `COUNT=1`, ohne BBOX und ohne FILTER. Header belegen HTTP 200 und `Content-Type: application/gml+xml;version=3.2.1;charset=utf-8`; das Antwort-Root ist eine WFS 2.0 `FeatureCollection` mit einem `wfs:member`, `numberReturned=1` und `numberMatched=unknown`.
+
+Der tatsaechliche Featuretyp ist `adv:AX_Strasse`. Seine Identitaet stimmt exakt mit genau einem Referenzziel ueberein: `gml:id=DEBYBDLMIR0000FL` und `gml:identifier=urn:adv:oid:DEBYBDLMIR0000FL`, entsprechend `istTeilVon/@xlink:href=urn:adv:oid:DEBYBDLMIR0000FL` aus dem Achsendatensatz. Damit ist das Mapping fuer **diese eine** Referenz bestaetigt. Das AX_Strasse-Feature enthaelt `widmung=1307`; `name` und `strassenschluessel` fehlen. `bestehtAus/@xlink:href` verweist auf `urn:adv:oid:DEBYBDLMIR0002UW`. Es werden daraus keine fehlenden Namen oder Schluessel abgeleitet. Die uebrigen 46 Referenzziele sind weiterhin offen; es wurden hier keine weiteren WFS-Abfragen ausgefuehrt.
+
+## Lokaler ATKIS-Geometrieimport und Roblox-Vorschau
+
+Der lokale Konverter `tools/import_atkis_road_axes.py` liest ausschliesslich die oben genannte rohe Strassenachsen-GML und erzeugt `src/shared/Data/ATKISRoadAxesData.lua`. Die Vorschau liegt in `src/server/Map/RoadAxisPreview.server.lua`; sie nutzt `WorldConfig`, berechnet bei Laufzeit die Mitte der tatsaechlichen Koordinatenausdehnung als temporaeren lokalen Ursprung und stellt jede aufeinanderfolgende Koordinatenverbindung als Debug-Part dar. Es wird kein geografischer Ursprung in `WorldConfig` gesetzt. Details, Tests und offene Roblox-Studio-Pruefung sind in `docs/ATKIS_ROAD_AXES_IMPORT_V1.md` dokumentiert.
