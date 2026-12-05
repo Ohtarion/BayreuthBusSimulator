@@ -1,0 +1,4 @@
+Method: GET
+URL: https://geoservices.bayern.de/wfs/v1/ogc_atkis_basisdlm.cgi?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=adv%3AAX_Strassenachse&NAMESPACES=xmlns(adv%2Chttp%3A%2F%2Fwww.adv-online.de%2Fnamespaces%2Fadv%2Fgid%2F7.1)&COUNT=500&SRSNAME=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25832&BBOX=684500%2C5535650%2C685200%2C5536350%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A25832&OUTPUTFORMAT=application%2Fgml%2Bxml%3B%20version%3D3.2
+Body: (none; parameters are in the URL query string)
+CreatedAtLocal: 2026-12-05T23:05:19.7156512+01:00

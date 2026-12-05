@@ -1,0 +1,3770 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wfs:FeatureCollection timeStamp="2026-12-05T23:05:20.109+01:00" numberReturned="127" numberMatched="unknown" xmlns="http://www.adv-online.de/namespaces/adv/gid/7.1" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.adv-online.de/namespaces/adv/gid/7.1 https://repository.gdi-de.org/schemas/adv/nas/7.1/AAA-Fachschema.xsd http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd http://www.isotc211.org/2005/gco http://schemas.opengis.net/iso/19139/20070417/gco/gco.xsd http://www.isotc211.org/2005/gmd http://schemas.opengis.net/iso/19139/20070417/gmd/gmd.xsd">
+<wfs:boundedBy>
+<gml:Envelope srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:lowerCorner>684300.81 5535525.26</gml:lowerCorner>
+<gml:upperCorner>685241.26 5536447.57</gml:upperCorner>
+</gml:Envelope>
+</wfs:boundedBy>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0001nO">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0001nO</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ni"/>
+<hatDirektUnten xlink:href="urn:adv:oid:DEBYBDLMIR0006Oi"/>
+<position>
+<gml:LineString gml:id="o42003.id.1420316.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685137.09 5536058.31 685127.74 5536056.87 685122.34 5536056.04 685109.51 5536054.07 685099.30 5536052.50 685092.96 5536051.52</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0001pO">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0001pO</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-11-06T14:29:59Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<hatDirektUnten xlink:href="urn:adv:oid:DEBYBDLMIR0006MQ"/>
+<position>
+<gml:LineString gml:id="o42003.id.1424719.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684745.70 5535961.39 684753.21 5535948.15 684760.36 5535935.33</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002AH">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002AH</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bf"/>
+<position>
+<gml:LineString gml:id="o42003.id.1455950.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684894.47 5535702.65 684924.35 5535689.89 684956.41 5535674.43</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002AK">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002AK</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006d1"/>
+<position>
+<gml:LineString gml:id="o42003.id.1458909.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684884.41 5535841.49 684888.73 5535857.21 684911.88 5535939.63</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">7.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002AL">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002AL</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2026-06-16T18:37:10Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006d1"/>
+<position>
+<gml:LineString gml:id="o42003.id.1458913.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684879.31 5535753.98 684880.25 5535758.60 684880.67 5535765.26 684880.46 5535772.14 684879.78 5535777.52 684878.48 5535785.16 684877.13 5535794.76 684876.66 5535801.11 684877.33 5535809.16 684880.22 5535824.27 684881.29 5535828.66 684884.41 5535841.49</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">7.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CE">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CE</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467828.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684921.44 5535963.82 684918.08 5535956.30 684911.88 5535939.63</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CF">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CF</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467832.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684933.18 5535990.60 684927.14 5535975.76</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CG">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CG</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467836.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684949.15 5536036.26 684940.42 5536014.99 684937.05 5536002.27 684933.18 5535990.60</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CH">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CH</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467840.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684958.04 5536058.53 684949.15 5536036.26</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002ci">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002ci</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XA"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467841.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684813.43 5536015.56 684820.59 5536013.66 684836.95 5536008.89 684851.31 5536004.00 684927.14 5535975.76</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CI">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CI</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467843.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684965.99 5536077.16 684958.04 5536058.53</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002cj">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002cj</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XA"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467844.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684749.04 5536032.49 684813.43 5536015.56</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CJ">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CJ</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467847.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684974.18 5536095.70 684965.99 5536077.16</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002ck">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002ck</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XB"/>
+<position>
+<gml:LineString gml:id="o42003.id.1467848.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685018.54 5535921.41 685015.29 5535914.54 685006.69 5535897.31</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CK">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CK</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470901.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684991.88 5536158.27 684989.42 5536143.36 684986.59 5536131.53 684980.95 5536113.83 684976.72 5536101.98 684974.18 5536095.70</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002cl">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002cl</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XB"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470902.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684933.18 5535990.60 684969.99 5535975.44 684978.19 5535971.41 685024.30 5535952.56 685027.21 5535951.30 685028.80 5535949.70 685029.39 5535947.20 685028.93 5535944.75 685027.83 5535942.29 685018.54 5535921.41</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CL">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CL</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470905.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684994.45 5536184.27 684991.88 5536158.27</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002cm">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002cm</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XC"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470906.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684742.17 5535777.03 684735.44 5535781.12 684680.23 5535804.75</gml:posList>
+</gml:LineString>
+</position>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CM">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CM</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470908.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684927.14 5535975.76 684921.44 5535963.82</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002co">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002co</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XC"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470912.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684864.79 5535720.83 684849.01 5535727.94 684801.30 5535749.60 684765.84 5535764.84 684752.71 5535770.91 684742.17 5535777.03</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002CP">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002CP</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000RA"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470919.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684998.79 5536412.25 684999.34 5536402.42 685000.40 5536393.02 685003.05 5536378.74 685008.73 5536339.98 685011.75 5536329.52 685016.23 5536307.16 685017.01 5536302.60 685018.31 5536295.02 685019.52 5536284.43 685019.26 5536272.37 685018.35 5536265.63 685016.75 5536257.83</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002cU">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002cU</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sK"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470933.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684728.21 5536184.30 684721.53 5536171.73 684713.59 5536154.11 684712.56 5536150.06 684712.48 5536145.30 684715.73 5536130.13 684719.23 5536115.85 684720.97 5536109.58 684722.56 5536106.72 684724.62 5536104.74 684727.08 5536103.07 684737.48 5536097.75 684741.61 5536096.08 684758.12 5536092.19 684764.18 5536091.23</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002cV">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002cV</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sL"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470937.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684813.43 5536015.56 684816.63 5536028.90 684818.05 5536031.67 684819.56 5536033.66 684822.98 5536036.75 684827.42 5536040.33 684839.40 5536049.13 684846.04 5536053.38</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002cW">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002cW</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sL"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470939.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684846.04 5536053.38 684855.28 5536056.67 684858.29 5536058.66 684860.75 5536061.75</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002cX">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002cX</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sL"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470943.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684949.15 5536036.26 684934.51 5536040.93 684909.94 5536049.65 684899.16 5536052.63 684860.75 5536061.75</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">3.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002Cx">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002Cx</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1470944.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684994.45 5536184.27 684999.16 5536203.58 685004.13 5536218.40 685013.10 5536243.94 685016.30 5536255.55 685016.75 5536257.83</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002dh">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002dh</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2025-05-07T07:11:38Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XX"/>
+<position>
+<gml:LineString gml:id="o42003.id.1473581.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684958.04 5536058.53 685014.35 5536036.26 685059.34 5536018.48</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">4.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002D7">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002D7</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kt"/>
+<position>
+<gml:LineString gml:id="o42003.id.1477048.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684962.50 5535672.36 684971.15 5535681.75 684979.17 5535694.49 685032.51 5535759.15 685042.67 5535770.48 685048.60 5535776.72 685054.74 5535782.33 685061.71 5535787.36</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002E9">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002E9</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000RT"/>
+<position>
+<gml:LineString gml:id="o42003.id.1485703.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685061.71 5535787.36 685086.10 5535800.81 685103.14 5535808.11 685111.29 5535811.18 685123.35 5535815.20 685134.36 5535818.27 685148.10 5535821.60</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002fv">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002fv</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000YF"/>
+<position>
+<gml:LineString gml:id="o42003.id.1488468.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684612.51 5536102.18 684511.16 5536155.87 684506.79 5536157.06 684499.99 5536158.63</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002fw">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002fw</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000YF"/>
+<position>
+<gml:LineString gml:id="o42003.id.1488471.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684612.51 5536102.18 684739.27 5536035.49 684749.04 5536032.49</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002GA">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002GA</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ni"/>
+<position>
+<gml:LineString gml:id="o42003.id.1491052.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685092.96 5536051.52 685086.66 5536052.48 685074.17 5536056.95</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002GB">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002GB</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ni"/>
+<position>
+<gml:LineString gml:id="o42003.id.1491055.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685164.68 5536066.03 685159.30 5536063.54 685153.14 5536061.23 685137.09 5536058.31</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002GC">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002GC</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ni"/>
+<position>
+<gml:LineString gml:id="o42003.id.1491057.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685187.57 5536218.58 685186.54 5536213.90 685185.19 5536206.28 685184.72 5536201.36 685185.03 5536192.79 685186.14 5536183.58 685195.17 5536128.09 685195.82 5536121.65 685195.74 5536117.08 685194.62 5536107.63 685193.87 5536104.26 685192.47 5536099.33 685191.12 5536095.59 685189.40 5536091.62 685185.56 5536084.38 685183.17 5536081.07 685179.67 5536077.04 685174.84 5536072.47 685168.16 5536067.97 685164.68 5536066.03</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002gp">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002gp</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-11-06T14:29:59Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<position>
+<gml:LineString gml:id="o42003.id.1491092.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684743.04 5535968.57 684745.70 5535961.39</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002G1">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002G1</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2025-05-07T07:11:38Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ni"/>
+<position>
+<gml:LineString gml:id="o42003.id.1493771.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685074.17 5536056.95 685047.42 5536067.06 685028.27 5536074.55 684974.18 5536095.70</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002HA">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002HA</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Rh"/>
+<position>
+<gml:LineString gml:id="o42003.id.1493788.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684507.40 5536271.69 684508.14 5536255.73 684507.83 5536248.43 684507.43 5536243.51 684506.32 5536233.58 684503.49 5536198.21 684499.99 5536158.63</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002H8">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002H8</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006br"/>
+<position>
+<gml:LineString gml:id="o42003.id.1499420.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684497.02 5536317.04 684497.74 5536311.85 684503.68 5536287.75</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002jG">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002jG</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-11-06T14:29:59Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000ZJ"/>
+<position>
+<gml:LineString gml:id="o42003.id.1505347.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685170.51 5536056.04 685171.93 5536053.36 685176.82 5536047.40 685180.59 5536043.24 685184.50 5536039.33 685189.03 5536035.34 685217.87 5536011.94 685222.07 5536009.16 685228.26 5536006.14 685232.55 5536004.95 685236.99 5536004.16 685241.26 5536003.89</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002lx">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002lx</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000aN"/>
+<position>
+<gml:LineString gml:id="o42003.id.1523001.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684564.94 5536011.58 684544.26 5535972.69 684536.70 5535958.76 684518.04 5535923.38 684516.14 5535920.44 684513.28 5535917.67 684509.34 5535915.68</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002ly">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002ly</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000aN"/>
+<position>
+<gml:LineString gml:id="o42003.id.1523005.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684574.63 5536030.06 684564.94 5536011.58</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002lz">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002lz</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000aN"/>
+<position>
+<gml:LineString gml:id="o42003.id.1523008.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684612.51 5536102.18 684574.63 5536030.06</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002m0">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002m0</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000aN"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528306.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684671.08 5536214.79 684647.55 5536168.68 684612.51 5536102.18</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002m1">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002m1</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0009LT"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528308.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684564.94 5536011.58 684641.77 5535975.93</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002m2">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002m2</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0009LT"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528310.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684641.77 5535975.93 684718.36 5535940.16</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">4.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002NA">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002NA</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000SV"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528324.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684883.73 5536108.80 684950.68 5536082.40 684965.99 5536077.16</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2001</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002NB">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002NB</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000SV"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528325.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684783.32 5536159.48 684802.02 5536150.26 684855.55 5536122.44 684875.40 5536112.59 684883.73 5536108.80</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2001</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002NC">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002NC</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000SV"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528327.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684728.21 5536184.30 684783.32 5536159.48</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2001</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002ND">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002ND</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000SV"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528331.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684671.08 5536214.79 684728.21 5536184.30</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2001</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002NG">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002NG</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006br"/>
+<position>
+<gml:LineString gml:id="o42003.id.1528342.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684503.68 5536287.75 684510.21 5536289.70 684514.41 5536291.21 684518.42 5536291.96</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2001</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002NV">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002NV</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006br"/>
+<position>
+<gml:LineString gml:id="o42003.id.1530994.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684518.42 5536291.96 684522.26 5536291.83 684526.05 5536290.48 684530.54 5536288.54 684532.53 5536287.50</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2001</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002n4">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002n4</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006d1"/>
+<position>
+<gml:LineString gml:id="o42003.id.1533561.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684879.31 5535753.98 684884.71 5535752.62 684889.12 5535753.49 684892.95 5535755.00 684896.12 5535757.12 684899.19 5535759.97 684901.02 5535763.28 684902.79 5535768.97 684916.58 5535822.62 684917.40 5535831.06</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">3.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002n5">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002n5</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006d1"/>
+<position>
+<gml:LineString gml:id="o42003.id.1533563.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684917.40 5535831.06 684932.93 5535896.45 684943.66 5535927.81</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">3.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002n6">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002n6</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008ks"/>
+<position>
+<gml:LineString gml:id="o42003.id.1533564.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684917.40 5535831.06 684911.93 5535833.31 684893.09 5535838.71 684884.41 5535841.49</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">3.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002n7">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002n7</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008ks"/>
+<position>
+<gml:LineString gml:id="o42003.id.1533566.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685061.71 5535787.36 685050.54 5535793.58 685045.38 5535796.05 685041.89 5535797.24 685027.28 5535800.81 684968.23 5535816.05 684917.40 5535831.06</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">3.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002n8">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002n8</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sB"/>
+<position>
+<gml:LineString gml:id="o42003.id.1533568.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684950.94 5536225.60 684912.82 5536200.51 684910.79 5536198.62 684909.32 5536195.96 684900.16 5536167.67</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002N9">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002N9</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000SV"/>
+<position>
+<gml:LineString gml:id="o42003.id.1533571.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684532.53 5536287.50 684626.56 5536238.32 684671.08 5536214.79</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2001</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">5.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002tP">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002tP</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000cY"/>
+<position>
+<gml:LineString gml:id="o42003.id.1560989.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684783.32 5536159.48 684793.35 5536191.46 684795.16 5536200.03 684828.40 5536302.54 684837.21 5536328.81 684839.77 5536336.00</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002UW">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002UW</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000FL"/>
+<position>
+<gml:LineString gml:id="o42003.id.1570224.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684883.73 5536108.80 684877.50 5536095.25 684862.74 5536066.12 684860.75 5536061.75</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002UX">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002UX</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1570227.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684991.88 5536158.27 685002.37 5536164.13 685022.77 5536172.70 685028.17 5536176.11 685030.63 5536178.32 685031.19 5536182.54 685030.95 5536187.94 685027.14 5536210.24</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002vh">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002vh</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000dk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1572524.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684611.52 5536388.46 684620.90 5536378.06 684628.73 5536369.70 684681.06 5536322.87 684687.52 5536318.00 684695.96 5536315.02</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002vi">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002vi</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000dl"/>
+<position>
+<gml:LineString gml:id="o42003.id.1572527.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684695.96 5536315.02 684690.99 5536292.29 684671.08 5536214.79</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002vj">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002vj</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000dl"/>
+<position>
+<gml:LineString gml:id="o42003.id.1572531.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684735.79 5536447.57 684732.18 5536443.95 684729.74 5536440.24 684728.05 5536436.54 684726.15 5536431.04 684700.55 5536330.91 684695.96 5536315.02</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002vl">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002vl</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1572539.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684505.75 5536280.22 684492.03 5536274.62 684472.11 5536265.97 684400.51 5536231.62 684300.81 5536184.09</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002vW">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002vW</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sm"/>
+<position>
+<gml:LineString gml:id="o42003.id.1575322.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684764.18 5536091.23 684771.30 5536089.77 684780.82 5536087.31 684823.53 5536070.80 684829.95 5536067.31 684834.21 5536064.21 684846.04 5536053.38</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002xD">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002xD</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sB"/>
+<position>
+<gml:LineString gml:id="o42003.id.1583068.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684950.94 5536225.60 684973.56 5536199.42 684978.53 5536194.02 684982.65 5536190.25 684986.07 5536187.54 684989.42 5536185.80 684994.45 5536184.27</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0002xE">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0002xE</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sB"/>
+<position>
+<gml:LineString gml:id="o42003.id.1583072.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684854.93 5536339.36 684859.98 5536333.41 684872.49 5536317.42 684930.88 5536249.40 684950.94 5536225.60</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027c">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027c</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1611138.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684488.22 5535753.85 684501.09 5535767.56 684507.76 5535774.35 684517.81 5535782.59 684529.93 5535791.41 684541.62 5535798.68 684550.20 5535803.02 684560.11 5535807.53 684568.12 5535810.77</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027f">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027f</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1611141.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684911.88 5535939.63 684888.35 5535946.09 684874.72 5535949.33 684863.94 5535950.98 684850.25 5535952.21 684836.18 5535952.43 684830.93 5535952.11 684818.88 5535950.87 684808.96 5535949.20 684798.40 5535946.58 684789.35 5535943.48 684780.31 5535939.59 684771.29 5535934.90</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027P">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027P</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1613903.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684662.54 5535854.86 684683.44 5535869.58 684695.53 5535879.14 684721.69 5535900.24 684745.57 5535918.16 684754.61 5535924.58</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027Q">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027Q</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1613905.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684943.66 5535927.81 684928.02 5535934.24 684923.70 5535935.86 684911.88 5535939.63</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027R">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027R</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1613906.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685006.69 5535897.31 684979.01 5535911.25 684943.66 5535927.81</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027S">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027S</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1613907.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685058.39 5535872.24 685006.69 5535897.31</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027U">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027U</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1613909.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685148.10 5535821.60 685139.13 5535827.22 685127.38 5535834.95 685121.35 5535838.65 685109.85 5535845.07 685098.70 5535851.04 685058.39 5535872.24</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00027W">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00027W</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Nb"/>
+<position>
+<gml:LineString gml:id="o42003.id.1613913.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685148.10 5535821.60 685154.92 5535815.58 685167.71 5535805.42 685214.26 5535766.19</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003EN">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003EN</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2025-09-30T12:48:35Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kh"/>
+<position>
+<gml:LineString gml:id="o42003.id.1629885.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685103.65 5535640.40 685089.66 5535646.11 685073.51 5535652.00 685054.72 5535659.24 685039.96 5535664.51 685029.36 5535669.09 685024.07 5535670.01 685004.56 5535668.96 684987.43 5535668.03 684979.62 5535668.29 684962.50 5535672.36</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">4.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003E0">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003E0</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008s6"/>
+<position>
+<gml:LineString gml:id="o42003.id.1632507.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684834.99 5536359.19 684834.03 5536358.23 684832.62 5536356.21 684831.58 5536353.98 684830.94 5536351.61 684830.73 5536349.16 684830.94 5536346.71 684831.58 5536344.33 684832.62 5536342.10 684834.03 5536340.08 684835.77 5536338.34 684837.79 5536336.93 684839.77 5536336.00</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">7.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003E1">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003E1</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008s6"/>
+<position>
+<gml:LineString gml:id="o42003.id.1632508.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684839.77 5536336.00 684842.39 5536335.25 684844.84 5536335.04 684847.30 5536335.25 684849.67 5536335.89 684851.90 5536336.93 684853.92 5536338.34 684854.93 5536339.36</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">7.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003FY">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003FY</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000OK"/>
+<position>
+<gml:LineString gml:id="o42003.id.1634855.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685214.26 5535766.19 685178.68 5535730.79 685128.62 5535681.68 685114.96 5535660.15 685111.08 5535654.25 685106.35 5535645.21 685103.65 5535640.40</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003PK">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003PK</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bf"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656976.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684960.45 5535525.26 684960.02 5535567.05 684965.68 5535600.67 684964.38 5535611.03 684960.57 5535641.43 684958.30 5535662.48 684956.41 5535674.43</gml:posList>
+</gml:LineString>
+</position>
+<breiteDerFahrbahn uom="m">7.5</breiteDerFahrbahn>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003Pn">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003Pn</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2026-10-19T10:46:17Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656981.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684630.42 5535681.73 684596.13 5535693.63 684571.51 5535696.02</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003PQ">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003PQ</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000mn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656987.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684512.98 5535734.77 684501.09 5535745.89 684488.22 5535753.85</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003Pr">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003Pr</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656988.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684637.21 5535679.37 684667.83 5535665.72 684692.29 5535649.88</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003PR">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003PR</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000mn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656989.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684557.70 5535695.30 684555.45 5535699.51 684548.49 5535704.62 684512.98 5535734.77</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003Pt">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003Pt</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656992.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684465.27 5535622.69 684481.65 5535637.87 684488.63 5535643.16 684503.45 5535654.93</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003Pu">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003Pu</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656994.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684538.45 5535681.26 684551.95 5535691.65 684557.70 5535695.30</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003Pv">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003Pv</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1656996.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684503.45 5535654.93 684525.05 5535670.86 684538.45 5535681.26</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003PX">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003PX</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2026-10-19T10:46:17Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008XW"/>
+<position>
+<gml:LineString gml:id="o42003.id.1659351.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684668.92 5535792.19 684668.84 5535786.00 684666.94 5535776.15 684656.14 5535747.90 684638.83 5535703.70 684630.42 5535681.73</gml:posList>
+</gml:LineString>
+</position>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003PZ">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003PZ</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kl"/>
+<position>
+<gml:LineString gml:id="o42003.id.1659355.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684585.18 5535782.25 684584.59 5535754.69 684580.22 5535724.39 684578.09 5535719.71 684571.51 5535696.02</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003QG">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003QG</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000n7"/>
+<position>
+<gml:LineString gml:id="o42003.id.1659364.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684538.45 5535681.26 684541.48 5535670.62 684548.76 5535651.57 684552.54 5535626.43</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003QJ">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003QJ</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000n1"/>
+<position>
+<gml:LineString gml:id="o42003.id.1659367.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684503.45 5535654.93 684509.98 5535640.91 684517.53 5535629.40 684528.06 5535614.00</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0003Q8">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0003Q8</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kp"/>
+<position>
+<gml:LineString gml:id="o42003.id.1659378.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684608.66 5535606.98 684612.07 5535620.10 684614.85 5535628.28 684619.29 5535638.36 684629.35 5535662.01 684637.21 5535679.37</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00030W">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00030W</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<position>
+<gml:LineString gml:id="o42003.id.1662516.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684718.36 5535940.16 684725.90 5535958.16 684730.47 5535967.24 684733.01 5535971.30 684734.72 5535972.64 684737.14 5535974.03 684741.02 5535975.75</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">3.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00030X">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00030X</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<position>
+<gml:LineString gml:id="o42003.id.1662518.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684783.32 5536159.48 684779.08 5536146.09 684764.18 5536091.23</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00030Y">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00030Y</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<position>
+<gml:LineString gml:id="o42003.id.1662520.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684764.18 5536091.23 684754.87 5536055.80 684752.57 5536047.92 684749.04 5536032.49</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00030Z">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00030Z</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<position>
+<gml:LineString gml:id="o42003.id.1662521.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684749.04 5536032.49 684746.82 5536020.73 684744.83 5536005.19 684741.46 5535985.00 684740.99 5535980.08 684741.02 5535975.75</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00035N">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00035N</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008sV"/>
+<position>
+<gml:LineString gml:id="o42003.id.1675008.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684574.63 5536030.06 684505.58 5536065.86 684493.09 5536070.71</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR000369">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR000369</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006br"/>
+<position>
+<gml:LineString gml:id="o42003.id.1677688.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684530.62 5536305.02 684518.42 5536291.96</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00037K">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00037K</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008si"/>
+<position>
+<gml:LineString gml:id="o42003.id.1680556.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684611.52 5536388.46 684598.46 5536378.27 684581.83 5536360.96 684563.40 5536340.65 684546.58 5536322.47 684536.02 5536311.44 684530.62 5536305.02</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007b1">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007b1</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2026-06-09T08:59:20Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0007gG"/>
+<position>
+<gml:LineString gml:id="o42003.id.1701715.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685228.94 5535651.04 685198.67 5535652.99 685192.23 5535652.26 685186.96 5535650.82 685183.00 5535649.08 685178.34 5535645.27 685174.32 5535637.54 685170.76 5535624.79 685170.09 5535622.41 685167.13 5535609.28 685160.25 5535591.22</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007cJ">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007cJ</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<position>
+<gml:LineString gml:id="o42003.id.1701739.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684760.36 5535935.33 684763.47 5535930.22</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007Mc">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007Mc</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006d1"/>
+<position>
+<gml:LineString gml:id="o42003.id.1706871.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684864.79 5535720.83 684871.15 5535731.37 684872.52 5535734.20 684876.65 5535744.52 684879.31 5535753.98</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">7.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007mW">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007mW</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000NX"/>
+<position>
+<gml:LineString gml:id="o42003.id.1706900.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685148.10 5535821.60 685182.27 5535831.01 685197.81 5535834.63 685218.75 5535839.15</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">12.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007na">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007na</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1709358.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684754.61 5535924.58 684758.56 5535927.29 684763.47 5535930.22</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007nb">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007nb</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1709360.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684771.29 5535934.90 684763.47 5535930.22</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007n6">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007n6</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-11-06T14:29:59Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bI"/>
+<position>
+<gml:LineString gml:id="o42003.id.1712010.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684741.02 5535975.75 684741.50 5535972.71 684743.04 5535968.57</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0007pj">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0007pj</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bf"/>
+<position>
+<gml:LineString gml:id="o42003.id.1712022.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684894.47 5535702.65 684880.32 5535709.94 684864.79 5535720.83</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008ca">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008ca</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bf"/>
+<position>
+<gml:LineString gml:id="o42003.id.1717183.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684962.50 5535672.36 684956.41 5535674.43</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008gd">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008gd</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000XX"/>
+<position>
+<gml:LineString gml:id="o42003.id.1719738.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685074.17 5536056.95 685059.34 5536018.48</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008jT">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008jT</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1729301.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684571.51 5535696.02 684557.70 5535695.30</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008oo">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008oo</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000aN"/>
+<position>
+<gml:LineString gml:id="o42003.id.1731706.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684509.34 5535915.68 684505.10 5535914.57 684498.04 5535914.46 684494.47 5535914.65 684490.26 5535915.29 684485.98 5535916.63 684474.42 5535921.45</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008o7">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008o7</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006br"/>
+<position>
+<gml:LineString gml:id="o42003.id.1731740.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684503.68 5536287.75 684505.75 5536280.22</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008pj">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008pj</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006br"/>
+<position>
+<gml:LineString gml:id="o42003.id.1734463.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684505.75 5536280.22 684506.79 5536275.73 684507.40 5536271.69</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008p7">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008p7</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-06-19T07:25:39Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008s6"/>
+<position>
+<gml:LineString gml:id="o42003.id.1737408.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684854.93 5536339.36 684855.66 5536340.08 684857.07 5536342.10 684858.11 5536344.33 684858.74 5536346.71 684858.96 5536349.16 684858.74 5536351.61 684858.11 5536353.98 684857.32 5536355.67</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">7.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008UC">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008UC</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000WH"/>
+<position>
+<gml:LineString gml:id="o42003.id.1740020.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684568.12 5535810.77 684580.88 5535809.59 684606.76 5535811.33 684619.46 5535811.97 684626.76 5535811.97 684632.23 5535811.23</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008UD">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008UD</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1740021.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684568.12 5535810.77 684619.09 5535831.91 684635.96 5535840.03 684646.74 5535845.65</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008UO">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008UO</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000WH"/>
+<position>
+<gml:LineString gml:id="o42003.id.1740032.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684632.23 5535811.23 684634.19 5535808.33 684636.97 5535805.05 684640.51 5535801.59 684644.21 5535798.47 684648.34 5535795.27 684651.80 5535793.33 684655.42 5535791.99 684658.87 5535791.40 684662.08 5535791.14 684665.78 5535791.48 684668.92 5535792.19</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008UP">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008UP</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000WH"/>
+<position>
+<gml:LineString gml:id="o42003.id.1740033.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684653.43 5535834.43 684649.68 5535832.60 684645.22 5535829.15 684640.25 5535824.68 684637.86 5535822.00 684636.24 5535819.48 684632.23 5535811.23</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008UQ">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008UQ</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008Xb"/>
+<position>
+<gml:LineString gml:id="o42003.id.1740034.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684646.74 5535845.65 684653.43 5535834.43</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008UX">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008UX</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000WH"/>
+<position>
+<gml:LineString gml:id="o42003.id.1740041.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684680.23 5535804.75 684681.15 5535806.71 684682.12 5535810.35 684682.45 5535814.11 684682.12 5535817.86 684681.44 5535820.42 684681.15 5535821.50 684679.55 5535824.92 684677.39 5535828.01 684674.72 5535830.67 684671.64 5535832.83 684668.22 5535834.43 684664.58 5535835.40 684660.82 5535835.73 684657.07 5535835.40 684653.43 5535834.43</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0008U8">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0008U8</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-04-09T06:56:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ng"/>
+<position>
+<gml:LineString gml:id="o42003.id.1740044.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684646.74 5535845.65 684662.54 5535854.86</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1000</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">14.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>4</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0009F4">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0009F4</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0006bk"/>
+<position>
+<gml:LineString gml:id="o42003.id.1761584.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685027.14 5536210.24 685021.72 5536247.84 685016.75 5536257.83</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0009PY">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0009PY</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-11-06T14:29:59Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000ZJ"/>
+<position>
+<gml:LineString gml:id="o42003.id.1770363.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685164.68 5536066.03 685170.51 5536056.04</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR0009rT">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR0009rT</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2026-10-19T10:46:17Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0008kn"/>
+<position>
+<gml:LineString gml:id="o42003.id.1770376.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684637.21 5535679.37 684630.42 5535681.73</gml:posList>
+</gml:LineString>
+</position>
+<funktion>1808</funktion>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00096V">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00096V</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2026-10-08T06:38:52Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000Ni"/>
+<position>
+<gml:LineString gml:id="o42003.id.1775518.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>685202.44 5536250.03 685196.41 5536241.44 685194.63 5536238.23 685192.27 5536232.63 685189.24 5536224.86 685187.57 5536218.58</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>1003</besondereVerkehrsbedeutung>
+<besondereFahrstreifen>1000</besondereFahrstreifen>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00097j">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00097j</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0009LT"/>
+<position>
+<gml:LineString gml:id="o42003.id.1777801.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684641.77 5535975.93 684633.79 5535961.03 684625.57 5535947.33 684616.72 5535928.65 684615.45 5535925.35 684614.46 5535921.41 684613.70 5535917.46</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">3.5</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>2</anzahlDerFahrstreifen>
+<fahrtrichtung>false</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+<wfs:member>
+<AX_Strassenachse gml:id="DEBYBDLMIR00099M">
+<gml:identifier codeSpace="http://www.adv-online.de/">urn:adv:oid:DEBYBDLMIR00099M</gml:identifier>
+<lebenszeitintervall>
+<AA_Lebenszeitintervall>
+<beginnt>2024-07-25T08:31:23Z</beginnt>
+</AA_Lebenszeitintervall>
+</lebenszeitintervall>
+<modellart>
+<AA_Modellart>
+<advStandardModell>Basis-DLM</advStandardModell>
+</AA_Modellart>
+</modellart>
+<modellart>
+<AA_Modellart>
+<advStandardModell>DTK25</advStandardModell>
+</AA_Modellart>
+</modellart>
+<istTeilVon xlink:href="urn:adv:oid:DEBYBDLMIR0000WH"/>
+<position>
+<gml:LineString gml:id="o42003.id.1782680.position.Geom_0" srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="2">
+<gml:posList>684668.92 5535792.19 684670.44 5535792.79 684673.05 5535794.24 684674.21 5535795.10 684676.32 5535797.63 684677.92 5535800.16 684680.23 5535804.75</gml:posList>
+</gml:LineString>
+</position>
+<besondereVerkehrsbedeutung>2002</besondereVerkehrsbedeutung>
+<breiteDerFahrbahn uom="m">6.0</breiteDerFahrbahn>
+<anzahlDerFahrstreifen>1</anzahlDerFahrstreifen>
+<fahrtrichtung>true</fahrtrichtung>
+</AX_Strassenachse>
+</wfs:member>
+</wfs:FeatureCollection>
