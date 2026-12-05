@@ -176,6 +176,7 @@ AKTUELL VORHANDENE DATEIEN
 - src/shared/GameConfig.lua
 - src/shared/Config/WorldConfig.lua
 - docs/BAYREUTH_MAP_BASELINE_V1.md
+- docs/BAYREUTH_DATA_SOURCES_V1.md
 
 BESTÄTIGT FUNKTIONIEREND
 - Rojo-Verbindung zwischen lokalem Projekt und Roblox Studio wurde eingerichtet.
@@ -782,6 +783,12 @@ Erledigt bzw. im tatsächlichen Test bestätigt:
 [x] Der Bus erreichte etwa 40 interne Studs/s; Bremsen reduzierte die Geschwindigkeit auf 0.
 [x] B löste den Ausstieg erfolgreich aus.
 
+Abgeschlossene Quellenprüfungen (2026-12-05; keine Geodaten heruntergeladen):
+[x] Stadt Bayreuth Stadtplan, Geoportal und 3-D-Viewer als visuelle Angebote untersucht; kommunale Download-/WFS-Endpunkte und Lizenzbedingungen für einzelne Ebenen bleiben offen.
+[x] BVV-Angebote DOP20, DOK, DGM5 und ATKIS Basis-DLM nach Datenart, Formaten, CRS, Aktualität und Lizenz dokumentiert.
+[x] OSM-Datenzugang, typische Straßen-/Gebäude-Tags, ODbL und notwendige Provenienz-Sicherung dokumentiert.
+[x] Amtlichen Referenzpunkt in der Wilhelminenaue geprüft: EPSG:25832 Easting 686487.54 m, Northing 5536244.43 m; Zonenkennung nicht Teil des Easting, nicht der ZOH-Ursprung.
+[x] Importweg für einen räumlich begrenzten ATKIS-Vektordatensatz vorbereitet; keine Daten abgerufen oder importiert.
 In Arbeit / noch visuell zu bestätigen:
 [~] rojo sourcemap --include-non-scripts default.project.json bildet ReplicatedStorage.Shared.Config.WorldConfig als ModuleScript ab; dies ist eine Rojo-Zuordnungsprüfung, kein Roblox-Studio-Laufzeittest.
 [~] Die tatsächliche sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und muss visuell verifiziert werden.
@@ -804,16 +811,16 @@ Noch offen:
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
 NÄCHSTER KONKRETER ARBEITSSCHRITT
-1. Offizielle Stadt-/Geoportal-Daten für ZOH, Maximilianstraße, Luitpoldplatz und Hauptbahnhof sichten.
-2. Ausschnittgrenzen, exakte ZOH-Koordinaten, vertikale Referenz und mindestens zwei Maßstabs-Referenzen anhand dieser Daten bestimmen.
-3. VGN-Unterlagen zu Linie 302 auf Gültigkeitsdatum und regulären Linienweg prüfen; Baustellenumleitungen separat erfassen.
-4. Erst danach die verifizierten Straßen- und Haltestelleninformationen als strukturierte Datenbasis vorbereiten.
-5. Die sichtbare Lenkwirkung in Roblox Studio separat prüfen und das Ergebnis dokumentieren.
+1. Einen ersten räumlichen Ausschnitt für ATKIS Basis-DLM ohne erfundene Koordinaten anhand verifizierter Kartendaten auswählen.
+2. Die FeatureTypes Straße und Straßenachse über WFS/DLK abrufen und Originalantwort, Query, Abrufzeit, CRS, Lizenz und Dienstmetadaten sichern.
+3. In QGIS Attribute und Geometrien prüfen und daraus einen EPSG:25832-Arbeitsbestand erzeugen; GeoJSON-Variante wegen RFC-7946-CRS-Grenze vorher festlegen.
+4. ATKIS-Geometrie gegen passende DOP20/DOK-Kacheln prüfen; OSM ergänzend für Einbahn- und Gebäude-Tags untersuchen.
+5. ZOH-Ursprung und Projektgrenzen erst nach Datenprüfung festlegen; die sichtbare Lenkwirkung separat im Roblox-Studio-Test verifizieren.
 
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Nächster Fokus: Geodaten, Ausschnittgrenzen und Ursprung prüfen; den Maßstab anhand realer Referenzen validieren.
+Nächster Fokus: Den ATKIS-Basis-DLM-WFS-Abruf für das Projektgebiet vorbereiten und den EPSG:25832-Importweg praktisch prüfen; Ursprung bleibt offen.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -843,4 +850,10 @@ Nächster Fokus: Geodaten, Ausschnittgrenzen und Ursprung prüfen; den Maßstab 
 - Projektgebiet, EPSG:25832, Maßstab und Achsenkonvention als Arbeitsbaseline dokumentiert; Ursprung bleibt offen.
 - Linie 302 nur als vorläufigen Kandidaten vermerkt; Fahrplan-/Liniengültigkeit und Baustellenumleitungen bleiben zu prüfen.
 - Rojo-Sourcemap bestätigt die Einordnung von WorldConfig als ModuleScript unter ReplicatedStorage.Shared.Config.
+
+2026-12-05 – GIS-Datenquellen für Phase 1 untersucht und dokumentiert.
+- Stadt-/BVV-/OSM-Angebote nach Viewer, Bilddienst, Vektordownload und Nutzungsrechten unterschieden.
+- Amtlichen Referenzpunkt Bayreuth in der Wilhelminenaue geprüft; Koordinaten- und Zonenpräfix-Regel festgehalten, ZOH-Ursprung nicht gesetzt.
+- ATKIS-Basis-DLM-WFS als ersten Kandidaten für einen Vektordatenabruf empfohlen; kein Datensatz heruntergeladen oder importiert.
+- RFC-7946-GeoJSON-CRS-Einschränkung und EPSG:25832-Arbeitsdatenweg dokumentiert.
 ENDE DES DOKUMENTS
