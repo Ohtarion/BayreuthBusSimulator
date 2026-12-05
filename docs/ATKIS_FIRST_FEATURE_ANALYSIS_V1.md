@@ -134,13 +134,19 @@ Lokale Referenzdokumentation: `docs/ATKIS_ROAD_SCHEMA_ANALYSIS_V1.md`. Relevante
 
 ## Naechster gezielter Abruf: referenzierte AX_Strasse
 
-Die WFS-Capabilities-Datei dokumentiert `fes:ResourceId` als unterstuetzten Filterausdruck. Ein gezielter Folgerequest kann `TYPENAMES=adv:AX_Strasse`, dieselbe `NAMESPACES`-Zuordnung und einen FES-2.0-`FILTER` mit `fes:ResourceId`-Eintraegen fuer die beobachteten Referenz-URNs verwenden. Fuer einen ersten kontrollierten Versuch sollte genau eine bereits beobachtete URN abgefragt und der zurueckgelieferte `gml:id`/`gml:identifier` mit dem Ziel verglichen werden; danach koennen die uebrigen 46 IDs im selben ResourceId-Filter gebuendelt werden. Ein BBOX ist bei einem exakten ResourceId-Filter nicht erforderlich. Dies ist nur ein Request-Entwurf; es wurde keine `AX_Strasse`-Abfrage gestartet.
+### GetFeature-ResourceId-Probe vorbereitet
 
-Dabei die originale Gross-/Kleinschreibung und vollstaendige URNs beibehalten. Nicht nach Strassennamen oder raeumlicher Naehe joinen. Nach erfolgreichem Lookup `name`, `widmung` und `strassenschluessel` des AX_Strasse-ZUSO gegen die zurueckgegebenen Referenz-IDs abgleichen. `numberMatched` kann bei diesem Dienst erneut `unknown` sein; die tatsaechlich gelieferten IDs muessen gezaehlt und mit der angefragten Menge verglichen werden.
+Die lokale `docs/source/atkis/GetCapabilities.xml` bestaetigt den FeatureType `adv:AX_Strasse` und unter `fes:Id_Capabilities` den Eintrag `<fes:ResourceIdentifier name="fes:ResourceId"/>`. Damit ist die ResourceId-Filterfaehigkeit des Dienstes dokumentiert. Die lokale Capabilities-Datei belegt jedoch nicht, wie der Dienst die konkrete ID-Serialisierung praktisch aufloest. Die vom Projekt vorgegebenen WFS-/FES-2.0-KVP-Regeln verwenden dafuer den Parameter `RESOURCEID`; die einschlaegigen Standardseiten wurden in diesem netzwerkfreien Schritt nicht erneut abgerufen.
+
+Das konkrete Identitaetsbeispiel aus den Achsen zeigt, warum drei Werte getrennt zu behandeln sind: `gml:id="DEBYBDLMIR0001nO"` ist die GML/WFS-Ressourcen-ID, `gml:identifier="urn:adv:oid:DEBYBDLMIR0001nO"` der zusaetzliche Objektidentifikator und `istTeilVon/@xlink:href="urn:adv:oid:DEBYBDLMIR0000FL"` die Referenz auf das Elternobjekt. Der erste experimentelle KVP-Wert ist deshalb das aus der Referenz abgeleitete ID-Kuerzel `DEBYBDLMIR0000FL` als `RESOURCEID`, nicht die vollstaendige URN. Diese Ableitung ist eine zu testende Hypothese, noch kein bestaetigtes Mapping.
+
+Das vollstaendige, noch nicht ausgefuehrte Skript `docs/source/atkis/getfeature/Get-AtkisAxStrasseResourceIdProbeV1.ps1` setzt `SERVICE=WFS`, `VERSION=2.0.0`, `REQUEST=GetFeature`, `TYPENAMES=adv:AX_Strasse`, explizites `NAMESPACES`, `RESOURCEID=DEBYBDLMIR0000FL` und `COUNT=1`. Es sendet weder BBOX noch FILTER. Der Request wird als GET mit URL-kodierten KVP-Werten erzeugt. Requestbeleg, HTTP-Header und rohe XML-Antwort werden getrennt mit neuem Zeitstempel/GUID und ohne Ueberschreiben gespeichert; die Rohantwort erhaelt zunaechst `.response.xml`. Nur eine echte WFS-2.0-FeatureCollection wird als erfolgreicher Abruf akzeptiert.
+
+Nach einem manuellen Lauf sind tatsaechliche `numberReturned`, `numberMatched`, `wfs:member`-Anzahl, Featuretypen, `gml:id`, `gml:identifier`, `name`, `widmung` und `strassenschluessel` zu vergleichen. Nur wenn `gml:id` exakt `DEBYBDLMIR0000FL` und `gml:identifier` exakt `urn:adv:oid:DEBYBDLMIR0000FL` zurueckliefern, ist diese einzelne Zuordnung bestaetigt. Bei leerem Ergebnis oder anderer Identitaet bleibt sie unbestaetigt und wird entsprechend dokumentiert. Danach koennen die uebrigen 46 Referenzen einzeln oder gebuendelt getestet werden. Keine Zuordnung anhand von Namen oder raeumlicher Naehe. Der Probeabruf wurde nicht ausgefuehrt.
 
 ## Offene Punkte
 
 - Ob alle 47 `istTeilVon`-Ziele tatsaechlich `AX_Strasse` sind, ist bis zum gezielten Folgeabruf unbestaetigt.
-- Ob der WFS `fes:ResourceId/@rid` mit der vollstaendigen `urn:adv:oid:...` oder mit der aus `gml:id` bekannten ID-Form aufloest, ist fuer diesen Dienst noch nicht praktisch getestet; deshalb zuerst nur ein Ziel testen.
+- Ob `RESOURCEID=DEBYBDLMIR0000FL` das referenzierte AX_Strasse-Objekt liefert und dessen `gml:id` dem Kuerzel entspricht, ist fuer diesen Dienst noch nicht praktisch getestet; deshalb zuerst nur ein Ziel testen.
 - `numberMatched=unknown` erlaubt keine Aussage ueber alle Achsen im Ausschnitt oder ueber Paging/Vollstaendigkeit.
 - Vollstaendige XSD-Validierung und Import nach Roblox sind noch offen.

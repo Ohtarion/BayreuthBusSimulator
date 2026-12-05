@@ -800,7 +800,7 @@ ATKIS-WFS-Schema- und GetFeature-Pruefung (2026-12-05; erste FeatureCollection e
 [x] Alle sechs gespeicherten DescribeFeatureType-XSDs auf Geometrie, Properties, Vererbung und Referenzen untersucht; Attributanalyse dokumentiert.
 [x] V3-Retry lieferte eine gueltige WFS-2.0-FeatureCollection mit 127 `AX_Strassenachse`-Mitgliedern (`numberMatched=unknown`); Rohantwort und Request-/Headerbelege sind unveraendert gespeichert.
 [x] Die 127 Instanzen wurden vollstaendig auf Geometrien, IDs, Referenzen und optionale Strassenattribute untersucht; Ergebnis in `docs/ATKIS_FIRST_FEATURE_ANALYSIS_V1.md`. XML ist wohlgeformt. Vollstaendige XSD-Validierung war mangels lokaler importierter Schemaabhaengigkeiten nicht moeglich.
-[ ] Die 47 eindeutigen `istTeilVon`-URNs gezielt gegen `adv:AX_Strasse` aufloesen; zuerst einen einzelnen `fes:ResourceId` testen, dann bei bestaetigter ID-Aufloesung die restlichen 46. Noch keine AX_Strasse-Instanzen abgerufen.
+[ ] Die 47 eindeutigen `istTeilVon`-URNs gezielt gegen `adv:AX_Strasse` aufloesen; zuerst `RESOURCEID=DEBYBDLMIR0000FL` (abgeleitetes `gml:id`, nicht volle URN) einzeln testen, dann bei bestaetigter Aufloesung die restlichen 46. Noch keine AX_Strasse-Instanzen abgerufen.
 In Arbeit / noch visuell zu bestätigen:
 [~] rojo sourcemap --include-non-scripts default.project.json bildet ReplicatedStorage.Shared.Config.WorldConfig als ModuleScript ab; dies ist eine Rojo-Zuordnungsprüfung, kein Roblox-Studio-Laufzeittest.
 [~] Die tatsächliche sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und muss visuell verifiziert werden.
@@ -823,14 +823,14 @@ Noch offen:
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
 NAECHSTER KONKRETER ARBEITSSCHRITT
-1. Einen gezielten `adv:AX_Strasse`-Abruf fuer genau eine der 47 beobachteten `istTeilVon`-URNs mit `fes:ResourceId` vorbereiten und manuell ausfuehren; Mapping von URN zu WFS-Ressourcen-ID anhand echter Antwort bestaetigen.
+1. Das vorbereitete Skript `docs/source/atkis/getfeature/Get-AtkisAxStrasseResourceIdProbeV1.ps1` manuell mit `RESOURCEID=DEBYBDLMIR0000FL` ausfuehren (Kuerzel als experimenteller `gml:id`-Wert, nicht volle URN); Rueckgabe anhand von `gml:id` und `gml:identifier` pruefen.
 2. Bei bestaetigter ID-Aufloesung die uebrigen 46 Referenzziele gezielt abrufen und IDs exakt abgleichen; keine Zuordnung anhand von Naehe oder Namen.
 3. Danach reale Strassennamen, Widmung und Strassenschluessel mit Achsen verbinden. Groessere Gebiete/weitere Objektarten und Roblox-Import bleiben nachgelagert; ZOH-Ursprung bleibt bis zur Koordinatenpruefung offen.
 
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Naechster Fokus: Einen manuellen Einzelabruf von `adv:AX_Strasse` fuer `urn:adv:oid:DEBYBDLMIR0000FL` per unterstuetztem FES-2.0-`ResourceId`-Filter vorbereiten und ausfuehren. Damit wird geprueft, ob der WFS die vollstaendige Referenz-URN als `rid` aufloest. Die 127 Achseninstanzen sind analysiert; 47 Strassenreferenzen und Roblox-Import bleiben offen.
+Naechster Fokus: Das vorbereitete `Get-AtkisAxStrasseResourceIdProbeV1.ps1` manuell ausfuehren. KVP `RESOURCEID=DEBYBDLMIR0000FL` nutzt als Experiment die aus `istTeilVon` abgeleitete Ressourcen-ID (Kuerzel der URN), nicht die volle URN. Ergebnis durch `gml:id` und `gml:identifier` bestaetigen. Die 127 Achseninstanzen sind analysiert; 47 Strassenreferenzen und Roblox-Import bleiben offen.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -903,3 +903,9 @@ ENDE DES DOKUMENTS
 - Vollstaendige Antwort lokal geparst: 127 eindeutige `gml:id`, 127 LineStrings in EPSG:25832, 127 `istTeilVon`-xlink-Referenzen mit 47 eindeutigen URNs. Attributbelegung und XSD-Abgleich stehen im Analysebericht.
 - XML-Wohlgeformtheit bestaetigt; vollstaendige XSD-Validierung wegen fehlender lokaler Imports nicht durchgefuehrt. Keine AX_Strasse-Abfrage, keine Geodaten nach Roblox importiert.
 - Erfolg des FeatureCollection-Abrufs und der Instanzanalyse dokumentiert; Aufloesung der 47 AX_Strasse-Referenzen bleibt offen. Phase 1 bleibt IN ARBEIT.
+
+
+2026-12-05 - Einzelprobe zur Aufloesung einer `istTeilVon`-Referenz vorbereitet.
+- Lokale GetCapabilities bestaetigt `adv:AX_Strasse` und `fes:ResourceId` in `fes:Id_Capabilities`; kein GetFeature ausgefuehrt.
+- KVP-Request-Skript fuer genau `RESOURCEID=DEBYBDLMIR0000FL`, `COUNT=1`, ohne BBOX und FILTER erstellt. Die Ressourcen-ID aus `gml:id` wird getrennt von `gml:identifier`/Referenz-URN behandelt.
+- Skript wurde nicht ausgefuehrt; 47 Referenzen bleiben ungelost. Naechster Schritt ist der manuelle Einzelabruf und Identitaetsabgleich anhand der echten Antwort.
