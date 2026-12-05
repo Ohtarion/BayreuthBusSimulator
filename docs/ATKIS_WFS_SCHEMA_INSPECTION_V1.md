@@ -1,42 +1,139 @@
-﻿# ATKIS Basis-DLM WFS: Schema-Pruefung, Version 1
+# ATKIS Basis-DLM WFS: Schema-Pruefung, Version 1
 
-Pruefdatum: 2026-12-05  
+Pruefdatum der lokalen Datei: 2026-12-05
+Capabilities-Datei: `docs/source/atkis/GetCapabilities.xml`
 Dienst: https://geoservices.bayern.de/wfs/v1/ogc_atkis_basisdlm.cgi?  
-Status: teilweise geprueft. Dienstbeschreibung und aktueller AdV-Objektartenkatalog wurden geoeffnet. GetCapabilities und DescribeFeatureType konnten aus dieser Laufzeit nicht direkt abgerufen werden; deshalb ist keine FeatureType-Liste als tatsaechliche WFS-Antwort bestaetigt.
+Abschnitt 1 enthaelt ausschliesslich Werte aus der gespeicherten GetCapabilities-XML. Katalogangaben sind separat als solche markiert.
 
-## 1. GetCapabilities: Ergebnis und Grenze
+## 1. GetCapabilities-Ergebnisse
 
-Anfrage versucht: `service=WFS&request=GetCapabilities&version=2.0.0`. Der WFS-CGI-Endpunkt war weder ueber den lokalen HTTPS-Aufruf noch ueber den Webzugriff erreichbar. Es liegt daher keine GetCapabilities-XML-Antwort vor. Die folgenden Dienstmerkmale stammen aus der offiziellen GeodatenOnline-Dienstbeschreibung und sind nicht als Auswertung des Capabilities-Dokuments auszugeben.
+- WFS-Version (Root-Attribut): `2.0.0`.
+- FeatureTypes: 80.
+- Die XML fuehrt je FeatureType dieselben CRS: `urn:ogc:def:crs:EPSG::25832`, `urn:ogc:def:crs:EPSG::25833`, `urn:ogc:def:crs:EPSG::3857`, `urn:ogc:def:crs:EPSG::4258`, `urn:ogc:def:crs:EPSG::4326`.
+- GetFeature-Ausgabeformate: `text/xml; subtype=gml/3.1.1`, `application/gml+xml; version=3.1`, `text/xml; subtype=gml/3.2.1`, `application/gml+xml; version=3.2`.
+- Operationen: `GetCapabilities`, `DescribeFeatureType`, `GetFeature`, `GetPropertyValue`, `ListStoredQueries`, `DescribeStoredQueries`.
 
-| Merkmal laut offizieller Dienstbeschreibung | Angabe |
+### Vollstaendige FeatureType-Liste (XML-Reihenfolge)
+
+| FeatureType-Name exakt aus XML | Title exakt aus XML |
 | --- | --- |
-| WFS-Version | OGC WFS 2.0.0 |
-| Ausgabeformate | `text/xml; subtype=gml/3.2`; `application/gml+xml; version=3.2` |
-| CRS | `urn:ogc:def:crs:EPSG::25832` (Standard/Datenhaltung), `urn:ogc:def:crs:EPSG::25833`, `urn:ogc:def:crs:EPSG::4258`, `urn:ogc:def:crs:EPSG::4326`, `urn:ogc:def:crs:EPSG::3857` |
-| Operationen | GetCapabilities, DescribeFeatureType, GetFeature, ListStoredQueries, DescribeStoredQueries, GetPropertyValue |
-| Zugriff | Keine Authentifizierung; TLS 1.2 erforderlich |
-| Aktualisierung / Lizenz | taeglich / CC BY 4.0 laut Dienstseite |
+| `adv:AX_Bahnstrecke` | Bahnstrecke |
+| `adv:AX_Bahnverkehr` | Bahnverkehr |
+| `adv:AX_Bahnverkehrsanlage` | Bahnverkehrsanlage |
+| `adv:AX_BauwerkImGewaesserbereich` | Bauwerk im Gewässerbereich |
+| `adv:AX_BauwerkImVerkehrsbereich` | Bauwerk im Verkehrsbereich |
+| `adv:AX_BauwerkOderAnlageFuerIndustrieUndGewerbe` | Bauwerk oder Anlage für Industrie und Gewerbe |
+| `adv:AX_BauwerkOderAnlageFuerSportFreizeitUndErholung` | Bauwerk oder Anlage für Sport, Freizeit und Erholung |
+| `adv:AX_Bergbaubetrieb` | Bergbaubetrieb |
+| `adv:AX_Bundesland` | Bundesland |
+| `adv:AX_DammWallDeich` | Damm, Wall, Deich |
+| `adv:AX_EinrichtungenFuerDenSchiffsverkehr` | Einrichtungen für den Schiffsverkehr |
+| `adv:AX_Einschnitt` | Einschnitt |
+| `adv:AX_Fahrbahnachse` | Fahrbahnachse |
+| `adv:AX_Fahrwegachse` | Fahrwegachse |
+| `adv:AX_FelsenFelsblockFelsnadel` | Felsen, Felsblock, Felsnadel |
+| `adv:AX_FlaecheBesondererFunktionalerPraegung` | Fläche besonderer funktionaler Prägung |
+| `adv:AX_FlaecheGemischterNutzung` | Fläche gemischter Nutzung |
+| `adv:AX_Fliessgewaesser` | Fließgewässer |
+| `adv:AX_Flugverkehr` | Flugverkehr |
+| `adv:AX_Flugverkehrsanlage` | Flugverkehrsanlage |
+| `adv:AX_Friedhof` | Friedhof |
+| `adv:AX_Gebiet_Bundesland` | Bundesland |
+| `adv:AX_Gebiet_Kreis` | Kreis/Region |
+| `adv:AX_Gebiet_Regierungsbezirk` | Regierungsbezirk |
+| `adv:AX_Gebiet_Verwaltungsgemeinschaft` | Verwaltungsgemeinschaft |
+| `adv:AX_Gebietsgrenze` | Gebietsgrenze |
+| `adv:AX_Gehoelz` | Gehölz |
+| `adv:AX_Gemeinde` | Gemeinde |
+| `adv:AX_Gewaesserachse` | Gewässerachse |
+| `adv:AX_Gewaessermerkmal` | Gewässermerkmal |
+| `adv:AX_Gewaesserstationierungsachse` | Gewässerstationierungsachse |
+| `adv:AX_Gleis` | Gleis |
+| `adv:AX_Hafen` | Hafen |
+| `adv:AX_Hafenbecken` | Hafenbecken |
+| `adv:AX_Halde` | Halde |
+| `adv:AX_Heide` | Heide |
+| `adv:AX_HistorischesBauwerkOderHistorischeEinrichtung` | Historisches Bauwerk oder historische Einrichtung |
+| `adv:AX_Hoehleneingang` | Höhleneingang |
+| `adv:AX_IndustrieUndGewerbeflaeche` | Industrie- und Gewerbefläche |
+| `adv:AX_Insel` | Insel |
+| `adv:AX_Kanal` | Kanal |
+| `adv:AX_KommunalesGebiet` | Kommunales Gebiet |
+| `adv:AX_KreisRegion` | Kreis/Region |
+| `adv:AX_Landwirtschaft` | Landwirtschaft |
+| `adv:AX_Leitung` | Leitung |
+| `adv:AX_Moor` | Moor |
+| `adv:AX_NaturUmweltOderBodenschutzrecht` | Natur-, Umwelt- oder Bodenschutzrecht |
+| `adv:AX_Ortslage` | Ortslage |
+| `adv:AX_Platz` | Platz |
+| `adv:AX_Polder` | Polder |
+| `adv:AX_Regierungsbezirk` | Regierungsbezirk |
+| `adv:AX_SchifffahrtslinieFaehrverkehr` | Schifffahrtslinie, Fährverkehr |
+| `adv:AX_Schiffsverkehr` | Schiffsverkehr |
+| `adv:AX_Schleuse` | Schleuse |
+| `adv:AX_SchutzgebietNachNaturUmweltOderBodenschutzrecht` | Schutzgebiet nach Natur-, Umwelt- oder Bodenschutzrecht |
+| `adv:AX_Schutzzone` | Schutzzone |
+| `adv:AX_SeilbahnSchwebebahn` | Seilbahn, Schwebebahn |
+| `adv:AX_Sickerstrecke` | Sickerstrecke |
+| `adv:AX_SonstigesBauwerkOderSonstigeEinrichtung` | Sonstiges Bauwerk oder sonstige Einrichtung |
+| `adv:AX_SonstigesRecht` | Sonstiges Recht |
+| `adv:AX_SportFreizeitUndErholungsflaeche` | Sport-, Freizeit- und Erholungsfläche |
+| `adv:AX_StehendesGewaesser` | Stehendes Gewässer |
+| `adv:AX_Strasse` | Straße |
+| `adv:AX_Strassenachse` | Straßenachse |
+| `adv:AX_Strassenverkehr` | Straßenverkehr |
+| `adv:AX_Strassenverkehrsanlage` | Straßenverkehrsanlage |
+| `adv:AX_Sumpf` | Sumpf |
+| `adv:AX_TagebauGrubeSteinbruch` | Tagebau, Grube, Steinbruch |
+| `adv:AX_Testgelaende` | Testgelände |
+| `adv:AX_Transportanlage` | Transportanlage |
+| `adv:AX_Turm` | Turm |
+| `adv:AX_UnlandVegetationsloseFlaeche` | Unland/Vegetationslose Fläche |
+| `adv:AX_Vegetationsmerkmal` | Vegetationsmerkmal |
+| `adv:AX_Verwaltungsgemeinschaft` | Verwaltungsgemeinschaft |
+| `adv:AX_VorratsbehaelterSpeicherbauwerk` | Vorratsbehälter, Speicherbauwerk |
+| `adv:AX_Wald` | Wald |
+| `adv:AX_Wasserlauf` | Wasserlauf |
+| `adv:AX_Wasserspiegelhoehe` | Wasserspiegelhöhe |
+| `adv:AX_WegPfadSteig` | Weg, Pfad, Steig |
+| `adv:AX_Wohnbauflaeche` | Wohnbaufläche |
 
-### FeatureTypes
+### Raeumliche Abfrageoptionen aus Filter_Capabilities
 
-Die auf der Produktseite verlinkte Liste vorhandener FeatureTypes ist ein separater Download, der in dieser Laufzeit ebenfalls nicht geladen werden konnte. Somit ist die tatsaechliche FeatureType-Liste dieses WFS hier **nicht verifiziert**. Es werden keine vollstaendige Liste und keine Bezeichnung als vom GetCapabilities-Aufruf zurueckgeliefert ausgegeben.
+Als SpatialOperator nennt die XML: `BBOX`, `Equals`, `Disjoint`, `Intersects`, `Touches`, `Crosses`, `Within`, `Contains`, `Overlaps`, `Beyond`, `DWithin`.
 
-Die vom Auftrag benannten Klassen sind nachfolgend ausschliesslich als zu untersuchende Objektarten aus dem offiziellen ATKIS-Basis-DLM-Objektartenkatalog aufgefuehrt. Dass sie im aktuellen Bayern-WFS unter genau diesen FeatureType-Namen ausgeliefert werden, ist noch durch GetCapabilities zu bestaetigen:
+Als GeometryOperand-Namen nennt sie: `gml:Point`, `gml:MultiPoint`, `gml:LineString`, `gml:Arc`, `gml:CubicSpline`, `gml:MultiLineString`, `gml:Curve`, `gml:MultiCurve`, `gml:Polygon`, `gml:MultiSurface`, `gml:Box`, `gml:Envelope`.
 
-| Kennung / Katalogname | Katalog-Objekttyp | Im aktuellen WFS bestaetigt? |
+`BBOX` ist ausdruecklich vorhanden. `ImplementsMinSpatialFilter` = `TRUE` und `ImplementsSpatialFilter` = `TRUE`. Die XML listet ausserdem `fes:ResourceId`, `wfs:Query` und `wfs:StoredQuery`; `ImplementsStandardFilter` = `TRUE`. Das sind deklarierte Optionen; es wurde keine GetFeature-Abfrage ausgefuehrt.
+
+### Strassenrelevante FeatureTypes aus der XML
+
+| XML-FeatureType-Name | XML-Title | Moegliche Relevanz |
 | --- | --- | --- |
-| 42002 / `AX_Strasse` | ZUSO | Nein, DescribeFeatureType fehlt |
-| 42003 / `AX_Strassenachse` | REO | Nein, DescribeFeatureType fehlt |
-| 42005 / `AX_Fahrbahnachse` | REO | Nein, DescribeFeatureType fehlt |
-| 42009 / `AX_Platz` | REO | Nein, DescribeFeatureType fehlt |
+| `adv:AX_Strassenachse` | Straßenachse | Strassenachsen-Geometrie |
+| `adv:AX_Fahrbahnachse` | Fahrbahnachse | Fahrbahnachsen, insbesondere bei getrennten Fahrbahnen |
+| `adv:AX_Fahrwegachse` | Fahrwegachse | Weitere befahrbare Wege |
+| `adv:AX_Strasse` | Straße | Zusammengesetztes Strassenobjekt; Geometrie im Schema zu klaeren |
+| `adv:AX_Strassenverkehr` | Straßenverkehr | Moegliche Strassenverkehrsflaechen |
+| `adv:AX_Platz` | Platz | Platz-/Verkehrsflaechen |
 
-### Raumabfragen
+## 2. Abgleich mit dem ATKIS-Objektartenkatalog 7.1.2
 
-Die Dienstbeschreibung nennt GetFeature und eine GDI-Downloadkomponente, die eine Gebietsauswahl sowie CRS und Ausgabeformat fuer den gewaehlten Dienst anbietet. Ein kleiner, raeumlich begrenzter GetFeature-Abruf ist damit der passende Test. Die genaue BBOX-/Filter-Syntax, moegliche Stored Queries und welche Spatial-Filter der konkrete WFS tatsaechlich annimmt, sind erst anhand seiner Capabilities, Beispielaufrufe und einem erfolgreichen Probeaufruf zu bestaetigen. Noch wurde keine GetFeature-Abfrage ausgefuehrt.
+Referenz: AdV Basis-DLM Objektartenkatalog 7.1.2, https://www.adv-online.de/sites/default/files/documents/2026-08/Objektartenkatalog_BasisDLM.html. Die XML-Namen und Titles stammen aus der Datei; Kennungen und Objektklassifikation aus dem Katalog. Es wurde kein FeatureType-Name aus dem Katalog in die XML-Liste uebernommen.
 
-## 2. Objektarten laut AdV-Katalog (nicht DescribeFeatureType)
+| XML-Name (tatsaechlich vorhanden) | Title | Katalogkennung | Katalogobjekttyp |
+| --- | --- | --- | --- |
+| `adv:AX_Strasse` | Straße | 42002 | ZUSO |
+| `adv:AX_Strassenachse` | Straßenachse | 42003 | REO |
+| `adv:AX_Fahrbahnachse` | Fahrbahnachse | 42005 | REO |
+| `adv:AX_Platz` | Platz | 42009 | REO |
+| `adv:AX_Strassenverkehr` | Straßenverkehr | 42001 | REO |
 
-Referenz: AdV, Anwendungsschema 7.1.2 / aktueller ATKIS Basis-DLM-Katalog: https://www.adv-online.de/sites/default/files/documents/2026-08/Objektartenkatalog_BasisDLM.html. Die Tabellen in diesem Abschnitt beschreiben das fachliche Anwendungsschema. Sie sind keine Behauptung ueber die konkrete XML-Schema-Antwort dieses Bayern-WFS.
+Die XML-Praefixe `adv:` bleiben Bestandteil der exakten FeatureType-Namen. Die Katalogbezeichnungen entsprechen diesen lokalen Namen ohne XML-Praefix. GetCapabilities bestaetigt Namen/Titel, aber nicht die konkreten GML-Geometrietypen oder Properties; dafuer sind DescribeFeatureType-Antworten erforderlich.
+
+## 3. Objektarten laut AdV-Katalog (nicht DescribeFeatureType)
+
+Referenz: AdV, Anwendungsschema 7.1.2 / aktueller ATKIS Basis-DLM-Katalog: https://www.adv-online.de/sites/default/files/documents/2026-08/Objektartenkatalog_BasisDLM.html. Die folgenden Katalogangaben sind fachliche Schema-Referenz und keine konkrete XML-Schema-Antwort des Bayern-WFS.
 
 ### AX_Strasse (42002) - ZUSO
 
@@ -85,12 +182,24 @@ Dies prueft PATH und den aktiven Python-Interpreter; es schliesst eine nicht reg
 5. Mit `ogr2ogr` nach GeoPackage konvertieren und EPSG:25832 explizit setzen/validieren. Beispiel nach Vorliegen eines konkreten GML-Dateinamens und erkannter Layernamen: `ogr2ogr -f GPKG roads.gpkg source.gml -t_srs EPSG:25832`. Bei bereits EPSG:25832 vorliegender Quelle keine unnoetige Transformation ausfuehren; CRS und Achsenreihenfolge anhand GML/QGIS kontrollieren. Strassen-, Fahrbahn- und Platz-Layer getrennt erhalten.
 6. Die Verarbeitung mit Befehl, Toolversion, Layernamen, Eingabe-Hash, Abrufmetadaten und Lizenz protokollieren. Erst danach optional RFC-7946-GeoJSON aus dem GeoPackage in CRS84/WGS84 exportieren; EPSG:25832-Meterkoordinaten nicht als RFC-7946-GeoJSON bezeichnen.
 
-## 6. Offene technische Fragen
+## 6. Naechste DescribeFeatureType-Abfragen und offene Fragen
 
-- Welche FeatureTypes listet die tatsaechliche GetCapabilities-Antwort dieses Dienstes, mit welchen exakten XML-Namen und Titles?
+Die folgenden exakten TypeNames stammen aus GetCapabilities. Es sind DescribeFeatureType-Abfragen, keine GetFeature-Abfragen:
+
+1. `typeNames=adv:AX_Strassenachse` - Geometrieelement, Attribute, IDs und ZUSO-Relation.
+2. `typeNames=adv:AX_Fahrbahnachse` - Geometrieelement, Fahrtrichtungs-/Fahrstreifen-Properties und Relation.
+3. `typeNames=adv:AX_Strasse` - ZUSO-Properties und Serialisierung der Teilobjekt-Relation.
+4. `typeNames=adv:AX_Strassenverkehr` - Geometrieelement und Properties der moeglichen Strassenverkehrsflaeche.
+5. `typeNames=adv:AX_Platz` - Geometrieelement und Platzattribute.
+6. Optional: `typeNames=adv:AX_Fahrwegachse` fuer angrenzende befahrbare Wege.
+
+Bei WFS 2.0.0 lautet der Parameter `typeNames`; den Prefix `adv` im Namespace-Kontext des Dienstes verwenden.
+
+
+
 - Bestaetigt DescribeFeatureType fuer die vier angefragten Katalogobjekte, dass der Dienst dieselben Namen bereitstellt? Welche GML-Geometrietypen und konkreten Schema-Properties liefert er?
 - Wie sind `istTeilVon` und die ZUSO-/REO-IDs genau in der Bayern-WFS-Antwort serialisiert?
-- Welche BBOX-Parameter, Filter-Encoding-Versionen und gespeicherten Abfragen funktionieren tatsaechlich? Welche Limits gelten fuer `count`/Paging?
+- Welche BBOX-Parameter und Filter-Encoding-Varianten funktionieren praktisch, und welche Limits gelten fuer `count`/Paging?
 - Welche FeatureTypes sind als kleinster Strassentest sinnvoll und welche Rueckgabegrenze/MaxFeatures erzwingt der Dienst?
 - Welches lokale QGIS/GDAL-Paket soll reproduzierbar verwendet werden?
 - Wie sieht eine konkrete GML-Antwort mit EPSG:25832-Achsenfolge aus und wie wird sie von GDAL interpretiert?
