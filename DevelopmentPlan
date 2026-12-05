@@ -164,6 +164,7 @@ Projektkonfiguration: default.project.json
 Rojo ordnet aktuell src/shared, src/server und src/client Roblox-Services zu.
 
 AKTUELL VORHANDENE DATEIEN
+- AGENTS.md
 - default.project.json
 - rokit.toml
 - .gitignore
@@ -173,6 +174,8 @@ AKTUELL VORHANDENE DATEIEN
 - src/client/Input/InputController.lua
 - src/client/Vehicles/VehicleInputClient.client.lua
 - src/shared/GameConfig.lua
+- src/shared/Config/WorldConfig.lua
+- docs/BAYREUTH_MAP_BASELINE_V1.md
 
 BESTÄTIGT FUNKTIONIEREND
 - Rojo-Verbindung zwischen lokalem Projekt und Roblox Studio wurde eingerichtet.
@@ -184,11 +187,15 @@ BESTÄTIGT FUNKTIONIEREND
 - Tastatureingaben für Gas, Bremse und Lenkung funktionieren.
 - Die Fahrzeugbewegung über einen LinearVelocity-Constraint funktioniert.
 - Der Bus kann beschleunigen und abbremsen.
-- Roblox erkennt einen verbundenen Gamepad-Controller.
-- Der Menü-/UI-Test mit dem Controller hat grundsätzlich funktioniert.
+- Der Xbox-Controller wurde im tatsächlichen Fahrtest erkannt.
+- Controller-Eingaben wurden erfolgreich zwischen Client und Server übertragen; RT lieferte Throttle bis 1.0, LT Brake bis 1.0 und der linke Stick Steering von -1.0 bis +1.0.
+- Der Bus erreichte etwa 40 interne Studs/s und wurde durch Bremsen bis zum Stillstand abgebremst.
+- B löste den Ausstieg erfolgreich aus.
+- Die sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und bleibt visuell zu verifizieren.
+- Eine separate Asset-Type-Warnung wurde protokolliert, aber nicht als Ursache des Controller-Tests identifiziert.
 
 NOCH NICHT BESTÄTIGT / NOCH NICHT IMPLEMENTIERT
-- Xbox-Controller steuert das Fahrzeug vollständig und ausschließlich.
+- Die sichtbare Lenkwirkung des Xbox-Controllers ist im Log nicht direkt gemessen und muss noch visuell verifiziert werden.
 - Zuverlässiges Rückwärtsfahren.
 - Feststellbremse.
 - Realistische Lenkgeometrie und Wendekreis.
@@ -756,7 +763,7 @@ Wenn der bestehende Code von diesem Plan abweicht, wird zuerst festgestellt, ob 
 LETZTER BESTÄTIGTER PROJEKTSTAND
 Datum: 2026-12-05
 
-Erledigt:
+Erledigt bzw. im tatsächlichen Test bestätigt:
 [x] Roblox-Studio-Projekt eingerichtet.
 [x] GitHub-Repository und lokaler Projektordner eingerichtet.
 [x] Rokit und Rojo installiert.
@@ -767,40 +774,46 @@ Erledigt:
 [x] Tastatursteuerung funktioniert.
 [x] Server empfängt und validiert die Fahrereingaben.
 [x] LinearVelocity-basierte Fahrzeugbewegung funktioniert.
+[x] Xbox-Gamepad wurde im tatsächlichen Fahrtest erkannt.
+[x] Einsteigen über den Fahrersitz funktionierte.
+[x] Client und Server tauschten Fahrzeug-Eingaben erfolgreich aus.
+[x] RT lieferte Throttle-Werte bis 1.0; LT lieferte Brake-Werte bis 1.0.
+[x] Linker Stick lieferte Steering-Werte von -1.0 bis +1.0.
+[x] Der Bus erreichte etwa 40 interne Studs/s; Bremsen reduzierte die Geschwindigkeit auf 0.
+[x] B löste den Ausstieg erfolgreich aus.
 
-In Arbeit / noch zu bestätigen:
-[~] Xbox-Controller erkennt Roblox; vollständige Fahrzeugsteuerung muss ohne Tastatur getestet werden.
-[~] Projektstruktur ist vorhanden, aber Welt-/Map-Ordner sind noch nicht vollständig in Rojo eingebunden.
-[~] Fahrzeugphysik ist ein funktionierender Prototyp, aber noch stark vereinfacht.
+In Arbeit / noch visuell zu bestätigen:
+[~] rojo sourcemap --include-non-scripts default.project.json bildet ReplicatedStorage.Shared.Config.WorldConfig als ModuleScript ab; dies ist eine Rojo-Zuordnungsprüfung, kein Roblox-Studio-Laufzeittest.
+[~] Die tatsächliche sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und muss visuell verifiziert werden.
+[~] Fahrzeugphysik ist ein funktionierender, aber stark vereinfachter Prototyp.
+[~] WorldConfig und Baseline definieren Maßstab und Konvention; geografischer Ursprung und Geodaten sind noch nicht festgelegt bzw. geprüft.
+
+Testnotiz:
+Eine separate Asset-Type-Warnung wurde während des Tests protokolliert. Sie wurde nicht als Ursache des Controller-Tests identifiziert. Daraus wird keine Aussage über ihre anderweitige Relevanz abgeleitet.
 
 Noch offen:
-[ ] Maßstab und Koordinatenkonvention für Bayreuth festlegen.
-[ ] Startgebiet ZOH / Hauptbahnhof / Innenstadt exakt abgrenzen.
-[ ] Eine erste reale Buslinie anhand offizieller Daten auswählen.
+[ ] Exakte Koordinaten für den bevorzugten Ursprung ZOH und vertikale Referenzhöhe bestimmen.
+[ ] Projektgebiet anhand der Geodaten endgültig abgrenzen und den Maßstab mit mindestens zwei realen Referenzabständen prüfen.
+[ ] Offizielle Straßen- und Geodaten für den Ausschnitt erfassen und Quellen-/Gültigkeitsdaten dokumentieren.
+[ ] Linie 302 als Kandidat anhand gültiger offizieller Unterlagen prüfen und regulären Verlauf von zeitlich begrenzten Baustellenumleitungen trennen.
 [ ] Straßen- und Haltestellendaten erfassen.
 [ ] Logisches Straßennetz entwickeln.
 [ ] Straßen aus dem Netz in Roblox darstellen.
-[ ] Xbox-only-Fahrtest durchführen.
+[ ] Sichtbare Lenkwirkung im Roblox-Studio-Test verifizieren.
 [ ] Rückwärtsgang und Feststellbremse planen und implementieren.
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
 NÄCHSTER KONKRETER ARBEITSSCHRITT
-1. Xbox-Controller-only-Test des bestehenden Fahrzeugprototyps:
-   - Einsteigen,
-   - RT zum Beschleunigen,
-   - linker Stick zum Lenken,
-   - LT zum Bremsen,
-   - B zum Aussteigen,
-   - während des Tests keine Tastatur verwenden.
-2. Ergebnis dokumentieren und bei Bedarf InputController korrigieren.
-3. Anschließend Weltmaßstab, Referenzpunkte und Kartenausschnitt für Bayreuth festlegen.
-4. Danach das logische Straßennetz für den ersten Kartenausschnitt entwerfen.
+1. Offizielle Stadt-/Geoportal-Daten für ZOH, Maximilianstraße, Luitpoldplatz und Hauptbahnhof sichten.
+2. Ausschnittgrenzen, exakte ZOH-Koordinaten, vertikale Referenz und mindestens zwei Maßstabs-Referenzen anhand dieser Daten bestimmen.
+3. VGN-Unterlagen zu Linie 302 auf Gültigkeitsdatum und regulären Linienweg prüfen; Baustellenumleitungen separat erfassen.
+4. Erst danach die verifizierten Straßen- und Haltestelleninformationen als strukturierte Datenbasis vorbereiten.
+5. Die sichtbare Lenkwirkung in Roblox Studio separat prüfen und das Ergebnis dokumentieren.
 
 AKTUELLER MEILENSTEIN
-PHASE 0 – PROJEKTSTEUERUNG UND TECHNISCHE BASIS
+PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Nächster Fokus: Controller-Test abschließen und danach die Datenbasis für den ersten Bayreuther Kartenausschnitt festlegen.
-
+Nächster Fokus: Geodaten, Ausschnittgrenzen und Ursprung prüfen; den Maßstab anhand realer Referenzen validieren.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -824,4 +837,10 @@ Nächster Fokus: Controller-Test abschließen und danach die Datenbasis für den
 - Entwicklungsphasen für Karte, Physik, Linien, Fahrgäste, UI und Release festgelegt.
 - Arbeitsablauf für zukünftige Entwicklungssitzungen festgelegt.
 
+2026-12-05 – Xbox-Controller-Fahrtest dokumentiert; Phase 1 begonnen; Kartengrundlage und WorldConfig ergänzt.
+- Eingabeübertragung, Gas, Bremse, Busstillstand und Ausstieg im tatsächlichen Controller-Test als bestanden dokumentiert.
+- Sichtbare Lenkwirkung bleibt ungeprüft; separate Asset-Type-Warnung wurde nicht als Testursache identifiziert.
+- Projektgebiet, EPSG:25832, Maßstab und Achsenkonvention als Arbeitsbaseline dokumentiert; Ursprung bleibt offen.
+- Linie 302 nur als vorläufigen Kandidaten vermerkt; Fahrplan-/Liniengültigkeit und Baustellenumleitungen bleiben zu prüfen.
+- Rojo-Sourcemap bestätigt die Einordnung von WorldConfig als ModuleScript unter ReplicatedStorage.Shared.Config.
 ENDE DES DOKUMENTS
