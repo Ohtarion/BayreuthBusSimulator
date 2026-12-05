@@ -1,0 +1,4 @@
+Method: GET
+URL: https://geoservices.bayern.de/wfs/v1/ogc_atkis_basisdlm.cgi?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=adv%3AAX_Strasse&NAMESPACES=xmlns(adv%2Chttp%3A%2F%2Fwww.adv-online.de%2Fnamespaces%2Fadv%2Fgid%2F7.1)&RESOURCEID=DEBYBDLMIR0000FL&COUNT=1
+Body: (none; parameters are in the URL query string)
+CreatedAtLocal: 2026-12-05T23:32:54.8040748+01:00
