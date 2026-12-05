@@ -1,6 +1,6 @@
 # ATKIS GetFeature-Probe: `AX_Strassenachse`
 
-**Status: nicht ausgeführt – der WFS war aus der verfügbaren Laufzeit nicht erreichbar.**
+**Status: fehlgeschlagen.** Ein lokaler Abruf erhielt HTTP 200, aber der WFS lieferte einen OWS-ExceptionReport statt einer FeatureCollection. Es sind keine Feature-Instanzen nachgewiesen.
 
 ## Vorgesehene Anfrage
 
@@ -42,3 +42,36 @@ Die zuvor analysierten XSDs beschreiben mögliche Eigenschaften, belegen aber ni
 ## Nächster Schritt
 
 Den exakt angegebenen begrenzten Request aus einer Umgebung mit Zugriff auf den offiziellen WFS erneut ausführen. Die Antwortbytes unverändert am oben genannten Rohdatenpfad sichern, HTTP-Metadaten notieren und zuerst XML sowie mögliche WFS-Ausnahmeelemente prüfen. Erst bei gültiger FeatureCollection `numberMatched`/`numberReturned` mit den tatsächlich geparsten Mitgliedern vergleichen und danach die gelieferten Instanzen untersuchen. Vor Kenntnis der `istTeilVon`-Referenzserialisierung keine `AX_Strasse`-Abfrage durchführen.
+
+
+## Nachtrag: tatsaechliche lokale Serverantwort
+
+Die zuvor beschriebene Verbindungsstoerung war ein eigener Abrufversuch aus der damaligen Laufzeit. Bei der spaeteren Pruefung der inzwischen lokal vorliegenden Dateien wurde ein weiterer Abruf vom **2026-12-05 16:53:24 UTC** gefunden. Rohantwort und Headerdatei blieben unveraendert.
+Die beiden zeitgestempelten Dateien unten sind die gespeicherten Belege dieses Abrufs. Der zunaechst vorgesehene unversionierte Dateiname `probe_AX_Strassenachse_zoh-hbf_epsg25832.gml` liegt weiterhin nicht vor.
+
+| Beleg | Befund |
+| --- | --- |
+| `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_165324.response.xml` | 698 Bytes; XML parsebar; Root `{http://www.opengis.net/ows/1.1}ExceptionReport`; Version `2.0.0` |
+| `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_165324.headers.txt` | `HTTP/1.1 200`; `Content-Type: text/xml; charset=utf-8`; `Content-Length: 698`, passend zur lokalen Antwortgroesse |
+
+Die Antwort enthaelt ein OWS-1.1-Element `Exception` mit `exceptionCode="InvalidParameterValue"` und `locator="FILTER"`. `ExceptionText` lautet:
+
+```text
+Request rejected due to errors.
+InternalExceptionCode: iiOperationParsingFailed.
+Reason:
+Error in filter expression: Prefix 'adv' in qname 'adv:position' is unknown (FeatureTypeContext: adv:AX_Strassenachse).
+```
+
+### Diagnose und Sicherheit der Aussage
+
+- **Bestaetigt:** Der Server hat eine WFS/OWS-Fehlermeldung im XML-Body geliefert. Es handelt sich nicht um eine leere FeatureCollection.
+- **Bestaetigt:** Die Antwort ist vollstaendig gemaess gespeicherter Headerlaenge (698 Bytes), syntaktisch parsebares XML und enthaelt einen konkreten Filter-Parsingfehler. HTTP 200 bedeutet hier nicht, dass die Operation erfolgreich war.
+- **Fehlerursache auf Anfrageebene:** Der vom Server geparste `FILTER` referenziert `adv:position`, aber der Prefix `adv` ist im Kontext dieses Filterausdrucks unbekannt. Die gespeicherten Belege enthalten Antwort-Header und Antwort-Body, jedoch **nicht** die tatsaechlich gesendete Request-URL bzw. den Request-Body. Daher laesst sich nicht belegen, wie dieser Filter erzeugt wurde oder ob er im Client-Skript zusaetzlich zur dokumentierten BBOX-Anfrage angefuegt wurde. BBOX-, Typnamen- und Ausgabeparameter lassen sich anhand dieser Dateien nicht auf Korrektheit pruefen.
+- **XML-Pruefungsskript:** Die Meldung `Keine gueltige FeatureCollection` ist als Klassifikation des Resultats zutreffend, aber zu allgemein, falls sie den bereits vorhandenen ExceptionReport nicht als WFS-Fehler ausgewiesen hat. Die XML-Antwort selbst ist nicht fehlerhaft oder unvollstaendig; der Dienst meldet einen abgelehnten Filter. Der genaue Skriptpfad bzw. die Parserlogik ist in den gespeicherten Abrufbelegen nicht enthalten und wurde damit nicht geprueft.
+
+Es liegen weiterhin **keine Features** vor. `numberMatched`, `numberReturned`, Geometrien, IDs, `istTeilVon` und weitere Instanzattribute sind nicht verfuegbar. Die XSD-Konformitaet von Instanzen ist somit ungeprueft; ein gezielter Abruf der referenzierten `AX_Strasse`-Objekte ist auf Basis dieser Antwort nicht moeglich.
+
+### Naechster technischer Schritt
+
+Vor einem erneuten Request das lokale Abrufskript und dessen tatsaechlich gesendete URL/Parameter bzw. POST-Body pruefen und zusammen mit Zeitstempel sichern. Den unnoetigen oder fehlerhaft namespace-qualifizierten `FILTER` korrigieren bzw. fuer den vorgesehenen BBOX-Test weglassen. Die Fehlerbehandlung sollte OWS-`ExceptionReport` vor der `FeatureCollection`-Pruefung erkennen und `exceptionCode`, `locator` und `ExceptionText` ausgeben. Erst ein neuer, erfolgreicher Abruf mit parsebarer FeatureCollection und gepruefter Featureanzahl gilt als erfolgreicher Feature-Test.
