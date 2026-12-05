@@ -764,7 +764,7 @@ Wenn der bestehende Code von diesem Plan abweicht, wird zuerst festgestellt, ob 
 ======================================================================
 
 LETZTER BESTÄTIGTER PROJEKTSTAND
-Datum: 2026-12-05
+Datum: 2026-12-06
 
 Erledigt bzw. im tatsächlichen Test bestätigt:
 [x] Roblox-Studio-Projekt eingerichtet.
@@ -801,7 +801,8 @@ ATKIS-WFS-Schema- und GetFeature-Pruefung (2026-12-05; erste FeatureCollection e
 [x] V3-Retry lieferte eine gueltige WFS-2.0-FeatureCollection mit 127 `AX_Strassenachse`-Mitgliedern (`numberMatched=unknown`); Rohantwort und Request-/Headerbelege sind unveraendert gespeichert.
 [x] Die 127 Instanzen wurden vollstaendig auf Geometrien, IDs, Referenzen und optionale Strassenattribute untersucht; Ergebnis in `docs/ATKIS_FIRST_FEATURE_ANALYSIS_V1.md`. XML ist wohlgeformt. Vollstaendige XSD-Validierung war mangels lokaler importierter Schemaabhaengigkeiten nicht moeglich.
 [x] `tools/import_atkis_road_axes.py` mit Python-Standardbibliothek ausgefuehrt und 127 eindeutige Achsen mit 651 numerischen EPSG:25832-Koordinatenpaaren in `src/shared/Data/ATKISRoadAxesData.lua` ueberfuehrt; Rohkoordinaten-Tokens unveraendert.
-[~] `src/server/Map/RoadAxisPreview.server.lua` erstellt; Vorschau berechnet temporaeren Ausdehnungsmittelpunkt zur Laufzeit. Sichtbarkeit und Luau-Laufzeit in Roblox Studio noch nicht getestet.
+[x] `src/server/Map/RoadAxisPreview.server.lua` in Roblox Studio manuell bestaetigt: 127 Features, 524 Segmente, 651 Koordinatenpaare; Workspace-Ordner erstellt und Liniennetz in Top-down-Debug-Kamera sichtbar. Kamera-/Linienverbreiterung war nur temporaer im Client-Test und wurde nicht in Projektdateien uebernommen.
+[~] `src/server/Map/RoadSurfacePreview.server.lua` erstellt, aber UNGETESTET in Roblox Studio; Asphalt und Breiten werden nur aus den 74 gelieferten positiven Meterwerten abgeleitet, 53 Features ohne Breite werden ausgelassen.
 [x] Eine `istTeilVon`-Referenz per `RESOURCEID=DEBYBDLMIR0000FL` aufgeloest: AX_Strasse `gml:id` und `gml:identifier` stimmen exakt mit dem Referenzziel ueberein; `widmung=1307`, `name`/`strassenschluessel` fehlen, `bestehtAus` verweist auf `urn:adv:oid:DEBYBDLMIR0002UW`.
 [ ] Die uebrigen 46 eindeutigen `istTeilVon`-URNs gezielt gegen `adv:AX_Strasse` aufloesen; noch offen, keine weiteren Abfragen in diesem Arbeitsschritt.
 In Arbeit / noch visuell zu bestätigen:
@@ -826,14 +827,14 @@ Noch offen:
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
 NAECHSTER KONKRETER ARBEITSSCHRITT
-1. Projekt in Roblox Studio ueber Rojo synchronisieren und `ATKISRoadAxesPreview` visuell pruefen; Fehler, Lage und sichtbare Linien dokumentieren. Debug-Preview bleibt temporaer und ist keine Fahrbahn.
+1. `ATKISRoadSurfacePreview` in Roblox Studio testen: Laufzeitzahlen, Asphaltsegmente, runde Verbindungen und Ueberlagerung/Befahrbarkeit mit Busspawn beobachten. Der Servergenerator ist noch UNGETESTET.
 2. Danach die uebrigen 46 `istTeilVon`-Referenzen mit gezielten ResourceId-Abfragen aufloesen und Identitaeten exakt vergleichen; keine Zuordnung anhand von Naehe oder Namen.
 3. Danach reale Strassennamen, Widmung und Strassenschluessel mit Achsen verbinden. Endgueltiger ZOH-Ursprung und echte Strassenmodelle bleiben offen.
 
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Naechster Fokus: Die neue ATKIS-Achsen-Preview in Roblox Studio synchronisieren und ihre Sichtbarkeit testen. Der Standardbibliothek-Konverter hat 127 Features/651 Koordinatenpaare erzeugt; Preview-Laufzeit ist ungetestet. Eine von 47 AX_Strasse-Referenzen ist bestaetigt, 46 bleiben offen; Phase 1 bleibt IN ARBEIT.
+Naechster Fokus: Den neuen Asphaltoberflaechen-Generator in Roblox Studio testen. Die Achsen-Preview ist mit 127 Features/524 Segmenten/651 Koordinatenpaaren visuell bestaetigt; die Kameravergroesserung war ein temporaerer Client-Test. Der Asphaltgenerator bleibt UNGETESTET; Phase 1 bleibt IN ARBEIT.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -921,3 +922,10 @@ ENDE DES DOKUMENTS
 - Python-Standardbibliothek-Konverter erzeugte aus der unveraenderten Rohantwort ein Shared-Luau-Modul mit 127 eindeutigen Features und 651 EPSG:25832-Koordinatenpaaren; erzeugte numerische Koordinatenliterale stimmen exakt mit den GML-Token ueberein.
 - Server-Preview verwendet WorldConfig-Massstab und temporaeren Mittelpunkt der Daten-Ausdehnung; keine endgueltigen Ursprungskoordinaten oder Fahrbahngeometrie hinzugefuegt.
 - `default.project.json` blieb unveraendert; JSON-Zuordnung geprueft. Rojo-Sourcemap-Aufruf scheiterte in der Umgebung mit `ERROR home directory not found`; Luau-Compiler und Roblox-Studio-Test waren nicht verfuegbar/nicht ausgefuehrt. Sichtbarer Preview-Test bleibt offen. Phase 1 bleibt IN ARBEIT.
+
+
+2026-12-06 - ATKIS-Achsen-Preview im Roblox-Studio manuell bestaetigt; Asphaltvorschau vorbereitet.
+- Entwickler bestaetigt, dass der Server 127 Features, 524 Segmente und 651 Koordinatenpaare erzeugte, den Workspace-Ordner anlegte und das Netz in einer Top-down-Debug-Kamera sichtbar war. Kamera-/Linienverbreiterung war nur temporaer clientseitig und wurde nicht in Projektdateien uebernommen.
+- `RoadAxisPreview.server.lua` nur in der Hoehe auf 0.19 Studs angepasst, knapp ueber der geplanten Asphaltoberkante Y=0.11.
+- `RoadSurfacePreview.server.lua` erstellt: nur 74 vorhandene positive Meterbreiten; 53 Features ohne Breitenangabe werden protokolliert und uebersprungen. Laufzeitstatus bleibt UNGETESTET. Kein Roblox-Studio-Test des Oberflaechengenerators in dieser Sitzung.
+- angenommene Default-Grundebene Y=0 und Busspawn-Unterkante Y=0 dokumentiert; Asphaltoberkante Y=0.11 und Dicke 0.10 Studs. Keine Fahrzeugdatei, Projektkonfiguration, Geodaten-Rohdatei, weitere WFS-Anfrage oder Commit geaendert. Phase 1 IN ARBEIT.
