@@ -1,19 +1,16 @@
 
 -- Bayreuth Bus Simulator
 -- Vehicle Prototype
--- Session 04
+-- Session 04 - Debug Version 1.0
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
-local vehicleInput = ReplicatedStorage
-    :WaitForChild("Remotes")
-    :WaitForChild("VehicleInput")
-
-local vehicleExit = ReplicatedStorage
-    :WaitForChild("Remotes")
-    :WaitForChild("VehicleExit")
+-- Remote Events
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local vehicleInput = remotes:WaitForChild("VehicleInput")
+local vehicleExit = remotes:WaitForChild("VehicleExit")
 
 -- Configuration
 local MAX_SPEED = 40
@@ -22,7 +19,10 @@ local BRAKE_FORCE = 45
 local COAST_DECELERATION = 2.5
 local TURN_RATE = math.rad(32)
 
--- Create vehicle
+-- =========================================
+-- CREATE VEHICLE
+-- =========================================
+
 local bus = Instance.new("Model")
 bus.Name = "BusPrototype"
 
@@ -41,7 +41,10 @@ chassis.Parent = bus
 
 bus.PrimaryPart = chassis
 
--- Create welded body parts
+-- =========================================
+-- CREATE BODY PARTS
+-- =========================================
+
 local function addPart(
     name,
     size,
@@ -79,7 +82,7 @@ end
 local white = Color3.fromRGB(235, 235, 225)
 local dark = Color3.fromRGB(35, 35, 40)
 
--- Bus body
+-- Right wall
 addPart(
     "RightWall",
     Vector3.new(0.4, 3.5, 20),
@@ -89,7 +92,7 @@ addPart(
     true
 )
 
--- Left wall with an entrance gap
+-- Left wall with entrance gap
 addPart(
     "LeftWallFront",
     Vector3.new(0.4, 3.5, 3),
@@ -127,7 +130,7 @@ addPart(
     true
 )
 
--- Decorative wheels
+-- Wheels
 for _, x in ipairs({-4.1, 4.1}) do
     for _, z in ipairs({-6.5, 6.5}) do
         addPart(
@@ -142,7 +145,10 @@ for _, x in ipairs({-4.1, 4.1}) do
     end
 end
 
--- Driver seat
+-- =========================================
+-- DRIVER SEAT
+-- =========================================
+
 local driverSeat = Instance.new("Seat")
 driverSeat.Name = "DriverSeat"
 driverSeat.Size = Vector3.new(2, 1, 2)
@@ -157,7 +163,7 @@ seatWeld.Part0 = chassis
 seatWeld.Part1 = driverSeat
 seatWeld.Parent = driverSeat
 
--- Boarding interaction
+-- Boarding prompt
 local prompt = Instance.new("ProximityPrompt")
 prompt.Name = "EnterBusPrompt"
 prompt.ActionText = "Einsteigen"
@@ -170,6 +176,7 @@ prompt.RequiresLineOfSight = false
 prompt.Parent = driverSeat
 
 prompt.Triggered:Connect(function(player)
+
     if driverSeat.Occupant then
         return
     end
@@ -187,40 +194,21 @@ prompt.Triggered:Connect(function(player)
     end
 end)
 
--- Server-authoritative bus exit
-vehicleExit.OnServerEvent:Connect(function(player)
-    local occupant = driverSeat.Occupant
-
-    if not occupant then
-        return
-    end
-
-    if Players:GetPlayerFromCharacter(occupant.Parent) ~= player then
-        warn("[Vehicle] Invalid exit request:", player.Name)
-        return
-    end
-
-    print("[Vehicle] Exit:", player.Name)
-
-    -- Remove Roblox's seat attachment
-    local seatWeld = driverSeat:FindFirstChild("SeatWeld")
-
-    if seatWeld then
-        seatWeld:Destroy()
-    end
-
-    occupant.Sit = false
-    occupant:ChangeState(Enum.HumanoidStateType.GettingUp)
-end)
+-- =========================================
+-- BUS SETUP
+-- =========================================
 
 bus.Parent = workspace
 
--- Keep physics authority on the server
+-- Keep physics authority on server
 chassis:SetNetworkOwner(nil)
 
 print("[Vehicle] Bus prototype created")
 
--- Control state
+-- =========================================
+-- CONTROL STATE
+-- =========================================
+
 local controls = {
     Steering = 0,
     Throttle = 0,
@@ -228,8 +216,10 @@ local controls = {
 }
 
 local controlsOwner = nil
+local receivedFirstPacket = false
 
 local function resetControls()
+
     controls = {
         Steering = 0,
         Throttle = 0,
@@ -239,23 +229,32 @@ local function resetControls()
     controlsOwner = nil
 end
 
+-- =========================================
+-- SEAT OCCUPANCY
+-- =========================================
+
 driverSeat:GetPropertyChangedSignal("Occupant"):Connect(function()
+
     resetControls()
 
     local occupant = driverSeat.Occupant
 
     if occupant then
+
         local driver = Players:GetPlayerFromCharacter(occupant.Parent)
 
         print(
             "[Vehicle] Driver seated:",
             driver and driver.Name or "Unknown"
         )
+
     else
+
         print("[Vehicle] Driver left seat")
+
     end
 
-    -- Keep physics simulation on the server
+    -- Keep physics simulation on server
     local canSetOwnership = chassis:CanSetNetworkOwnership()
 
     if canSetOwnership then
@@ -263,21 +262,11 @@ driverSeat:GetPropertyChangedSignal("Occupant"):Connect(function()
     end
 end)
 
+-- =========================================
+-- EXIT VEHICLE
+-- =========================================
 
-local receivedFirstPacket = false
-
--- Receive control input
-vehicleInput.OnServerEvent:Connect(function(
-    player,
-    steering,
-    throttle,
-    brake
-)
-    if typeof(steering) ~= "number"
-        or typeof(throttle) ~= "number"
-        or typeof(brake) ~= "number" then
-        return
-    end
+vehicleExit.OnServerEvent:Connect(function(player)
 
     local occupant = driverSeat.Occupant
 
@@ -285,33 +274,119 @@ vehicleInput.OnServerEvent:Connect(function(
         return
     end
 
-    if Players:GetPlayerFromCharacter(occupant.Parent) ~= player then
+    local occupantPlayer =
+        Players:GetPlayerFromCharacter(occupant.Parent)
+
+    if occupantPlayer ~= player then
+        warn("[Vehicle] Invalid exit request:", player.Name)
+        return
+    end
+
+    print("[Vehicle] Exit:", player.Name)
+
+    -- Remove Roblox seat weld
+    local currentSeatWeld = driverSeat:FindFirstChild("SeatWeld")
+
+    if currentSeatWeld then
+        currentSeatWeld:Destroy()
+    end
+
+    occupant.Sit = false
+    occupant:ChangeState(Enum.HumanoidStateType.GettingUp)
+
+end)
+
+-- =========================================
+-- RECEIVE VEHICLE INPUT
+-- =========================================
+
+vehicleInput.OnServerEvent:Connect(function(
+    player,
+    steering,
+    throttle,
+    brake
+)
+
+    -- Validate incoming data
+    if typeof(steering) ~= "number"
+        or typeof(throttle) ~= "number"
+        or typeof(brake) ~= "number" then
+
+        warn("[Vehicle] Invalid input data:", player.Name)
+        return
+    end
+
+    -- Validate current driver
+    local occupant = driverSeat.Occupant
+
+    if not occupant then
+        return
+    end
+
+    local occupantPlayer =
+        Players:GetPlayerFromCharacter(occupant.Parent)
+
+    if occupantPlayer ~= player then
         return
     end
 
     controlsOwner = player
 
-    -- Confirm first received control packet
+    -- First received packet
     if not receivedFirstPacket then
+
         receivedFirstPacket = true
-        print("[Vehicle] First control packet received from:", player.Name)
+
+        print(
+            "[Vehicle] First control packet received from:",
+            player.Name
+        )
     end
 
-    controls.Steering = math.clamp(steering, -1, 1)
-    controls.Throttle = math.clamp(throttle, 0, 1)
-    controls.Brake = math.clamp(brake, 0, 1)
+    -- Sanitize input values
+    local newSteering = math.clamp(steering, -1, 1)
+    local newThrottle = math.clamp(throttle, 0, 1)
+    local newBrake = math.clamp(brake, 0, 1)
+
+    -- Debug input changes
+    if controls.Steering ~= newSteering
+        or controls.Throttle ~= newThrottle
+        or controls.Brake ~= newBrake then
+
+        print(string.format(
+            "[SERVER INPUT] Steering=%.2f | Throttle=%.2f | Brake=%.2f",
+            newSteering,
+            newThrottle,
+            newBrake
+        ))
+    end
+
+    controls.Steering = newSteering
+    controls.Throttle = newThrottle
+    controls.Brake = newBrake
+
 end)
 
--- Reset controls when player leaves
+-- =========================================
+-- PLAYER DISCONNECT
+-- =========================================
+
 Players.PlayerRemoving:Connect(function(player)
+
     if controlsOwner == player then
         resetControls()
     end
+
 end)
 
+-- =========================================
+-- VEHICLE PHYSICS
+-- =========================================
 
--- Vehicle physics
+local physicsDebugTimer = 0
+
 RunService.Heartbeat:Connect(function(deltaTime)
+
     local dt = math.min(deltaTime, 0.1)
 
     local occupant = driverSeat.Occupant
@@ -321,47 +396,68 @@ RunService.Heartbeat:Connect(function(deltaTime)
 
     local activeControls = controls
 
+    -- No driver or no valid control owner
     if not driver or driver ~= controlsOwner then
+
         activeControls = {
             Steering = 0,
             Throttle = 0,
             Brake = 1
         }
+
     end
 
+    -- Current velocity
     local velocity = chassis.AssemblyLinearVelocity
+
     local forward = chassis.CFrame.LookVector
 
     local forwardSpeed = velocity:Dot(forward)
 
-    -- Braking
+    -- =====================================
+    -- BRAKING
+    -- =====================================
+
     if activeControls.Brake > 0 then
+
         forwardSpeed = math.max(
             0,
             forwardSpeed - activeControls.Brake * BRAKE_FORCE * dt
         )
 
-    -- Acceleration
+    -- =====================================
+    -- ACCELERATION
+    -- =====================================
+
     elseif activeControls.Throttle > 0 then
+
         forwardSpeed = math.min(
             MAX_SPEED,
             forwardSpeed + activeControls.Throttle * ACCELERATION * dt
         )
 
-    -- Natural drag
+    -- =====================================
+    -- NATURAL DRAG
+    -- =====================================
+
     else
+
         forwardSpeed = math.max(
             0,
             forwardSpeed - COAST_DECELERATION * dt
         )
+
     end
 
-    -- Apply movement
+    -- Apply linear movement
     chassis.AssemblyLinearVelocity =
         forward * forwardSpeed
         + Vector3.new(0, velocity.Y, 0)
 
-    -- Speed-sensitive steering
+    -- =====================================
+    -- STEERING
+    -- =====================================
+
     local speedFactor = math.clamp(forwardSpeed / 8, 0, 1)
 
     local yawSpeed =
@@ -369,6 +465,27 @@ RunService.Heartbeat:Connect(function(deltaTime)
 
     chassis.AssemblyAngularVelocity =
         Vector3.new(0, yawSpeed, 0)
+
+    -- =====================================
+    -- PHYSICS DEBUG
+    -- =====================================
+
+    physicsDebugTimer += dt
+
+    if physicsDebugTimer >= 1 then
+
+        physicsDebugTimer = 0
+
+        print(string.format(
+            "[PHYSICS DEBUG] Speed=%.2f | Throttle=%.2f | Brake=%.2f | Owner=%s",
+            forwardSpeed,
+            activeControls.Throttle,
+            activeControls.Brake,
+            controlsOwner and controlsOwner.Name or "None"
+        ))
+
+    end
+
 end)
 
 print("[Vehicle] Physics controller initialized")

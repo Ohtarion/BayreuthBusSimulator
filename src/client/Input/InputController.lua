@@ -91,6 +91,14 @@ local function update(previous)
         or previous.InputDevice ~= current.InputDevice then
 
         changedEvent:Fire(current)
+
+print(string.format(
+    "[INPUT DEBUG] Device=%s | Steering=%.2f | Throttle=%.2f | Brake=%.2f",
+    current.InputDevice,
+    current.Steering,
+    current.Throttle,
+    current.Brake
+))
     end
 end
 
