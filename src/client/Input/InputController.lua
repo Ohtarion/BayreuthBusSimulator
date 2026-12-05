@@ -89,6 +89,7 @@ local function update()
     end
 end
 
+
 function InputController.Start()
     UserInputService.InputBegan:Connect(function(input, processed)
         if processed then return end
