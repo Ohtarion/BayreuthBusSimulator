@@ -1,13 +1,16 @@
 
 -- Bayreuth Bus Simulator
 -- Central Input Controller
+-- Version 0.2.0
 
 local UserInputService = game:GetService("UserInputService")
 
 local InputController = {}
 
 local DEADZONE = 0.15
+local started = false
 
+-- Current input state
 local state = {
     Steering = 0,
     Throttle = 0,
@@ -15,6 +18,7 @@ local state = {
     InputDevice = "Keyboard"
 }
 
+-- Keyboard state
 local keys = {
     Forward = false,
     Backward = false,
@@ -22,12 +26,32 @@ local keys = {
     Right = false
 }
 
+-- Gamepad state
 local gamepadSteering = 0
 local gamepadThrottle = 0
 local gamepadBrake = 0
 
+-- Event for other systems
 local changedEvent = Instance.new("BindableEvent")
 InputController.Changed = changedEvent.Event
+
+local keyMap = {
+    [Enum.KeyCode.W] = "Forward",
+    [Enum.KeyCode.S] = "Backward",
+    [Enum.KeyCode.A] = "Left",
+    [Enum.KeyCode.D] = "Right"
+}
+
+local function getState()
+    return {
+        Steering = state.Steering,
+        Throttle = state.Throttle,
+        Brake = state.Brake,
+        InputDevice = state.InputDevice
+    }
+end
+
+InputController.GetState = getState
 
 local function applyDeadzone(value)
     if math.abs(value) < DEADZONE then
@@ -37,17 +61,8 @@ local function applyDeadzone(value)
     return value
 end
 
-function InputController.GetState()
-    return {
-        Steering = state.Steering,
-        Throttle = state.Throttle,
-        Brake = state.Brake,
-        InputDevice = state.InputDevice
-    }
-end
-
-local function update()
-    local old = InputController.GetState()
+local function update(previous)
+    previous = previous or getState()
 
     local keyboardSteering = 0
     local keyboardThrottle = 0
@@ -68,81 +83,79 @@ local function update()
         state.Brake = keyboardBrake
     end
 
-    local new = InputController.GetState()
+    local current = getState()
 
-    if old.Steering ~= new.Steering
-        or old.Throttle ~= new.Throttle
-        or old.Brake ~= new.Brake
-        or old.InputDevice ~= new.InputDevice then
+    if previous.Steering ~= current.Steering
+        or previous.Throttle ~= current.Throttle
+        or previous.Brake ~= current.Brake
+        or previous.InputDevice ~= current.InputDevice then
 
-        changedEvent:Fire(new)
+        changedEvent:Fire(current)
     end
 end
 
-local function useGamepad()
-    if state.InputDevice ~= "Gamepad" then
-        state.InputDevice = "Gamepad"
-    end
+local function isGamepad(input)
+    return string.match(input.UserInputType.Name, "^Gamepad") ~= nil
 end
 
 function InputController.Start()
+    if started then
+        warn("[InputController] Already started")
+        return
+    end
 
-    -- Check already connected controllers
+    started = true
+
     local connected = UserInputService:GetConnectedGamepads()
 
-    print("[InputController] Connected gamepads:", #connected)
+    print("[InputController] Started")
+    print("[InputController] Gamepads connected:", #connected)
 
-    -- Keyboard
+    -- Keyboard input
     UserInputService.InputBegan:Connect(function(input, processed)
         if processed then return end
 
-        if input.UserInputType == Enum.UserInputType.Keyboard then
+        local key = keyMap[input.KeyCode]
+
+        if key then
+            local previous = getState()
+
             state.InputDevice = "Keyboard"
+            keys[key] = true
 
-            if input.KeyCode == Enum.KeyCode.W then
-                keys.Forward = true
-            elseif input.KeyCode == Enum.KeyCode.S then
-                keys.Backward = true
-            elseif input.KeyCode == Enum.KeyCode.A then
-                keys.Left = true
-            elseif input.KeyCode == Enum.KeyCode.D then
-                keys.Right = true
-            end
-
-            update()
+            update(previous)
         end
     end)
 
     UserInputService.InputEnded:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.Keyboard then
-            if input.KeyCode == Enum.KeyCode.W then
-                keys.Forward = false
-            elseif input.KeyCode == Enum.KeyCode.S then
-                keys.Backward = false
-            elseif input.KeyCode == Enum.KeyCode.A then
-                keys.Left = false
-            elseif input.KeyCode == Enum.KeyCode.D then
-                keys.Right = false
-            end
+        local key = keyMap[input.KeyCode]
 
-            update()
+        if key then
+            local previous = getState()
+
+            keys[key] = false
+            update(previous)
         end
     end)
 
-    -- Gamepad
+    -- Gamepad buttons
     UserInputService.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.Gamepad1 then
-            useGamepad()
-            update()
-        end
+        if not isGamepad(input) then return end
+
+        local previous = getState()
+
+        state.InputDevice = "Gamepad"
+
+        update(previous)
     end)
 
+    -- Analog sticks and triggers
     UserInputService.InputChanged:Connect(function(input)
-        if input.UserInputType ~= Enum.UserInputType.Gamepad1 then
-            return
-        end
+        if not isGamepad(input) then return end
 
-        useGamepad()
+        local previous = getState()
+
+        state.InputDevice = "Gamepad"
 
         if input.KeyCode == Enum.KeyCode.Thumbstick1 then
             gamepadSteering = applyDeadzone(input.Position.X)
@@ -154,24 +167,45 @@ function InputController.Start()
             gamepadBrake = math.clamp(input.Position.Z, 0, 1)
         end
 
-        update()
+        update(previous)
     end)
 
+    -- Reset triggers when released
     UserInputService.InputEnded:Connect(function(input)
-        if input.UserInputType ~= Enum.UserInputType.Gamepad1 then
-            return
-        end
+        if not isGamepad(input) then return end
+
+        local previous = getState()
+
+        state.InputDevice = "Gamepad"
 
         if input.KeyCode == Enum.KeyCode.ButtonR2 then
             gamepadThrottle = 0
+
         elseif input.KeyCode == Enum.KeyCode.ButtonL2 then
             gamepadBrake = 0
         end
 
-        update()
+        update(previous)
     end)
 
-    print("[InputController] Input system started")
+    -- Reset input if controller disconnects
+    UserInputService.GamepadDisconnected:Connect(function(gamepad)
+        local previous = getState()
+
+        gamepadSteering = 0
+        gamepadThrottle = 0
+        gamepadBrake = 0
+
+        state.InputDevice = "Keyboard"
+
+        update(previous)
+
+        print("[InputController] Disconnected:", gamepad.Name)
+    end)
+
+    UserInputService.GamepadConnected:Connect(function(gamepad)
+        print("[InputController] Connected:", gamepad.Name)
+    end)
 end
 
 return InputController

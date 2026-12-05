@@ -1,64 +1,28 @@
-print("!!! INPUT TEST SCRIPT IS RUNNING !!!")
+
 -- Bayreuth Bus Simulator
--- Raw Gamepad Diagnostics
--- Temporary diagnostic script
+-- Input System Test
 
-local UserInputService = game:GetService("UserInputService")
+print("================================")
+print("[INPUT TEST] Starting")
+print("================================")
 
-print("====================================")
-print("[GAMEPAD TEST] Diagnostic started")
-print("====================================")
+local InputController = require(
+    script.Parent:WaitForChild("InputController")
+)
 
--- Check connected controllers
-local connected = UserInputService:GetConnectedGamepads()
+-- Listen for input changes
+InputController.Changed:Connect(function(input)
 
-print("[GAMEPAD TEST] Connected controllers:", #connected)
+    print("--------------------------------")
+    print("Device:   ", input.InputDevice)
+    print("Steering: ", input.Steering)
+    print("Throttle: ", input.Throttle)
+    print("Brake:    ", input.Brake)
+    print("--------------------------------")
 
-for _, gamepad in ipairs(connected) do
-    print("[GAMEPAD TEST] Controller:", gamepad.Name)
-end
-
--- Controller connection events
-UserInputService.GamepadConnected:Connect(function(gamepad)
-    print("[GAMEPAD TEST] CONNECTED:", gamepad.Name)
 end)
 
-UserInputService.GamepadDisconnected:Connect(function(gamepad)
-    print("[GAMEPAD TEST] DISCONNECTED:", gamepad.Name)
-end)
+-- Start central input system
+InputController.Start()
 
--- Every gamepad button press
-UserInputService.InputBegan:Connect(function(input, processed)
-    if input.UserInputType == Enum.UserInputType.Gamepad1 then
-        print(
-            "[GAMEPAD TEST] PRESSED:",
-            input.KeyCode.Name,
-            "Processed:",
-            processed
-        )
-    end
-end)
-
--- Every gamepad button release
-UserInputService.InputEnded:Connect(function(input, processed)
-    if input.UserInputType == Enum.UserInputType.Gamepad1 then
-        print(
-            "[GAMEPAD TEST] RELEASED:",
-            input.KeyCode.Name
-        )
-    end
-end)
-
--- Analog sticks and triggers
-UserInputService.InputChanged:Connect(function(input, processed)
-    if input.UserInputType ~= Enum.UserInputType.Gamepad1 then
-        return
-    end
-
-    print(
-        "[GAMEPAD TEST] CHANGED:",
-        input.KeyCode.Name,
-        "Position:",
-        input.Position
-    )
-end)
+print("[INPUT TEST] Ready")
