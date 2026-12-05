@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:adv="http://www.adv-online.de/namespaces/adv/gid/7.1" xmlns:gml="http://www.opengis.net/gml/3.2" targetNamespace="http://www.adv-online.de/namespaces/adv/gid/7.1" elementFormDefault="qualified">
+  <import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd" />
+  <element name="AX_Fahrbahnachse" substitutionGroup="adv:TA_CurveComponent" type="adv:AX_FahrbahnachseType" />
+  <element abstract="true" name="TA_CurveComponent" substitutionGroup="adv:AG_ObjektMitGemeinsamerGeometrie" type="adv:TA_CurveComponentType" />
+  <complexType name="AX_FahrbahnachseType">
+    <complexContent>
+      <extension base="adv:TA_CurveComponentType">
+        <sequence>
+          <element minOccurs="0" name="besondereFahrstreifen" type="adv:AX_BesondereFahrstreifenType" />
+          <element minOccurs="0" name="breiteDerFahrbahn" type="gml:LengthType" />
+          <element minOccurs="0" name="funktion" type="adv:AX_Funktion_FahrbahnachseType" />
+          <element minOccurs="0" name="anzahlDerFahrstreifen" type="integer" />
+          <element minOccurs="0" name="zustand" type="adv:AX_ZustandType" />
+          <element minOccurs="0" name="oberflaechenmaterial" type="adv:AX_Oberflaechenmaterial_StrasseType" />
+          <element minOccurs="0" name="fahrtrichtung" type="boolean" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <element abstract="true" name="AG_ObjektMitGemeinsamerGeometrie" substitutionGroup="adv:AA_REO" type="adv:AG_ObjektMitGemeinsamerGeometrieType" />
+  <complexType abstract="true" name="TA_CurveComponentType">
+    <complexContent>
+      <extension base="adv:AG_ObjektMitGemeinsamerGeometrieType">
+        <sequence>
+          <element name="position" type="gml:CurvePropertyType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <simpleType name="AX_BesondereFahrstreifenType">
+    <restriction base="string">
+      <enumeration value="1000" />
+      <enumeration value="2000" />
+      <enumeration value="3000" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_Funktion_FahrbahnachseType">
+    <restriction base="string">
+      <enumeration value="1808" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_ZustandType">
+    <restriction base="string">
+      <enumeration value="2100" />
+      <enumeration value="4000" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_Oberflaechenmaterial_StrasseType">
+    <restriction base="string">
+      <enumeration value="1220" />
+      <enumeration value="1230" />
+      <enumeration value="1240" />
+      <enumeration value="1250" />
+    </restriction>
+  </simpleType>
+  <element abstract="true" name="AA_REO" substitutionGroup="adv:AA_Objekt" type="adv:AA_REOType" />
+  <complexType abstract="true" name="AG_ObjektMitGemeinsamerGeometrieType">
+    <complexContent>
+      <extension base="adv:AA_REOType">
+        <sequence />
+      </extension>
+    </complexContent>
+  </complexType>
+  <element abstract="true" name="AA_Objekt" substitutionGroup="gml:AbstractFeature" type="adv:AA_ObjektType" />
+  <complexType abstract="true" name="AA_REOType">
+    <complexContent>
+      <extension base="adv:AA_ObjektType">
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="traegtBeiZu" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="istAbgeleitetAus" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_hatDirektUnten" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="hatDirektUnten" type="gml:ReferenceType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType abstract="true" name="AA_ObjektType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element name="lebenszeitintervall" type="adv:AA_LebenszeitintervallPropertyType" />
+          <element maxOccurs="unbounded" name="modellart" type="adv:AA_ModellartPropertyType" />
+          <element maxOccurs="2" minOccurs="0" name="anlass" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="zeigtAufExternes" type="adv:AA_FachdatenverbindungPropertyType" />
+          <element minOccurs="0" name="quellobjektID" type="string" />
+          <element maxOccurs="unbounded" minOccurs="0" name="istTeilVon" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_Darstellung" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AX_Gestaltung3D" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_FPO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_KPO_3D" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_LPO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_PTO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_LTO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_PPO" type="gml:ReferenceType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="AA_LebenszeitintervallPropertyType">
+    <sequence>
+      <element ref="adv:AA_Lebenszeitintervall" />
+    </sequence>
+  </complexType>
+  <complexType name="AA_ModellartPropertyType">
+    <sequence>
+      <element ref="adv:AA_Modellart" />
+    </sequence>
+  </complexType>
+  <complexType name="AA_FachdatenverbindungPropertyType">
+    <sequence>
+      <element ref="adv:AA_Fachdatenverbindung" />
+    </sequence>
+  </complexType>
+  <element name="AA_Lebenszeitintervall" substitutionGroup="gml:AbstractObject" type="adv:AA_LebenszeitintervallType" />
+  <element name="AA_Modellart" substitutionGroup="gml:AbstractObject" type="adv:AA_ModellartType" />
+  <element name="AA_Fachdatenverbindung" substitutionGroup="gml:AbstractObject" type="adv:AA_FachdatenverbindungType" />
+  <complexType name="AA_LebenszeitintervallType">
+    <sequence>
+      <element name="beginnt" type="dateTime" />
+      <element minOccurs="0" name="endet" type="dateTime" />
+    </sequence>
+  </complexType>
+  <complexType name="AA_ModellartType">
+    <choice>
+      <element name="advStandardModell" type="adv:AA_AdVStandardModellType" />
+      <element name="sonstigesModell" type="gml:ReferenceType" />
+    </choice>
+  </complexType>
+  <complexType name="AA_FachdatenverbindungType">
+    <sequence>
+      <element name="art" type="anyURI" />
+      <element name="fachdatenobjekt" type="adv:AA_FachdatenobjektPropertyType" />
+    </sequence>
+  </complexType>
+  <simpleType name="AA_AdVStandardModellType">
+    <restriction base="string">
+      <enumeration value="DLKM" />
+      <enumeration value="DKKM500" />
+      <enumeration value="DKKM1000" />
+      <enumeration value="DKKM2000" />
+      <enumeration value="DKKM5000" />
+      <enumeration value="Basis-DLM" />
+      <enumeration value="DLM50" />
+      <enumeration value="DLM250" />
+      <enumeration value="DLM1000" />
+      <enumeration value="DTK10" />
+      <enumeration value="DTK25" />
+      <enumeration value="DTK50" />
+      <enumeration value="DTK100" />
+      <enumeration value="DTK250" />
+      <enumeration value="DTK1000" />
+      <enumeration value="DFGM" />
+      <enumeration value="DHM" />
+      <enumeration value="LoD1" />
+      <enumeration value="LoD2" />
+      <enumeration value="LoD3" />
+      <enumeration value="GeoBasis-DE" />
+      <enumeration value="GVM" />
+      <enumeration value="BRM" />
+    </restriction>
+  </simpleType>
+  <complexType name="AA_FachdatenobjektPropertyType">
+    <sequence>
+      <element ref="adv:AA_Fachdatenobjekt" />
+    </sequence>
+  </complexType>
+  <element name="AA_Fachdatenobjekt" substitutionGroup="gml:AbstractObject" type="adv:AA_FachdatenobjektType" />
+  <complexType name="AA_FachdatenobjektType">
+    <choice>
+      <element name="name" type="string" />
+      <element name="uri" type="anyURI" />
+    </choice>
+  </complexType>
+</schema>

@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:adv="http://www.adv-online.de/namespaces/adv/gid/7.1" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gml="http://www.opengis.net/gml/3.2" targetNamespace="http://www.adv-online.de/namespaces/adv/gid/7.1" elementFormDefault="qualified">
+  <import namespace="http://www.isotc211.org/2005/gco" schemaLocation="http://schemas.opengis.net/iso/19139/20070417/gco/gco.xsd" />
+  <import namespace="http://www.isotc211.org/2005/gmd" schemaLocation="http://schemas.opengis.net/iso/19139/20070417/gmd/gmd.xsd" />
+  <import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd" />
+  <element name="AX_Strassenverkehr" substitutionGroup="adv:AX_TatsaechlicheNutzung" type="adv:AX_StrassenverkehrType" />
+  <element abstract="true" name="AX_TatsaechlicheNutzung" substitutionGroup="adv:TA_SurfaceComponent" type="adv:AX_TatsaechlicheNutzungType" />
+  <complexType name="AX_StrassenverkehrType">
+    <complexContent>
+      <extension base="adv:AX_TatsaechlicheNutzungType">
+        <sequence>
+          <element minOccurs="0" name="funktion" type="adv:AX_Funktion_StrasseType" />
+          <element minOccurs="0" name="name" type="adv:AX_LagebezeichnungPropertyType" />
+          <element minOccurs="0" name="zweitname" type="string" />
+          <element minOccurs="0" name="zustand" type="adv:AX_Zustand_StrasseType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <element abstract="true" name="TA_SurfaceComponent" substitutionGroup="adv:AG_ObjektMitGemeinsamerGeometrie" type="adv:TA_SurfaceComponentType" />
+  <complexType abstract="true" name="AX_TatsaechlicheNutzungType">
+    <complexContent>
+      <extension base="adv:TA_SurfaceComponentType">
+        <sequence>
+          <element minOccurs="0" name="datumDerLetztenUeberpruefung" type="dateTime" />
+          <element minOccurs="0" name="qualitaetsangaben" type="adv:AX_DQMitDatenerhebungPropertyType" />
+          <element minOccurs="0" name="istWeitereNutzung" type="adv:AX_WeitereNutzung_TatsaechlicheNutzungType" />
+          <element minOccurs="0" name="ergebnisDerUeberpruefung" type="adv:AX_ErgebnisDerUeberpruefung_TatsaechlicheNutzungType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <simpleType name="AX_Funktion_StrasseType">
+    <restriction base="string">
+      <enumeration value="2311" />
+      <enumeration value="2312" />
+      <enumeration value="2313" />
+      <enumeration value="2314" />
+      <enumeration value="2315" />
+      <enumeration value="5130" />
+    </restriction>
+  </simpleType>
+  <complexType name="AX_LagebezeichnungPropertyType">
+    <sequence>
+      <element ref="adv:AX_Lagebezeichnung" />
+    </sequence>
+  </complexType>
+  <simpleType name="AX_Zustand_StrasseType">
+    <restriction base="string">
+      <enumeration value="2100" />
+      <enumeration value="4000" />
+      <enumeration value="8000" />
+    </restriction>
+  </simpleType>
+  <element abstract="true" name="AG_ObjektMitGemeinsamerGeometrie" substitutionGroup="adv:AA_REO" type="adv:AG_ObjektMitGemeinsamerGeometrieType" />
+  <complexType abstract="true" name="TA_SurfaceComponentType">
+    <complexContent>
+      <extension base="adv:AG_ObjektMitGemeinsamerGeometrieType">
+        <sequence>
+          <element name="position" type="gml:SurfacePropertyType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="AX_DQMitDatenerhebungPropertyType">
+    <sequence>
+      <element ref="adv:AX_DQMitDatenerhebung" />
+    </sequence>
+  </complexType>
+  <simpleType name="AX_WeitereNutzung_TatsaechlicheNutzungType">
+    <restriction base="string">
+      <enumeration value="1000" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_ErgebnisDerUeberpruefung_TatsaechlicheNutzungType">
+    <restriction base="string">
+      <enumeration value="1000" />
+      <enumeration value="2000" />
+      <enumeration value="3000" />
+      <enumeration value="4000" />
+    </restriction>
+  </simpleType>
+  <element name="AX_Lagebezeichnung" substitutionGroup="gml:AbstractObject" type="adv:AX_LagebezeichnungType" />
+  <element abstract="true" name="AA_REO" substitutionGroup="adv:AA_Objekt" type="adv:AA_REOType" />
+  <complexType abstract="true" name="AG_ObjektMitGemeinsamerGeometrieType">
+    <complexContent>
+      <extension base="adv:AA_REOType">
+        <sequence />
+      </extension>
+    </complexContent>
+  </complexType>
+  <element name="AX_DQMitDatenerhebung" substitutionGroup="gml:AbstractObject" type="adv:AX_DQMitDatenerhebungType" />
+  <complexType name="AX_LagebezeichnungType">
+    <choice>
+      <element name="unverschluesselt" type="string" />
+      <element name="verschluesselt" type="adv:AX_VerschluesselteLagebezeichnungPropertyType" />
+    </choice>
+  </complexType>
+  <element abstract="true" name="AA_Objekt" substitutionGroup="gml:AbstractFeature" type="adv:AA_ObjektType" />
+  <complexType abstract="true" name="AA_REOType">
+    <complexContent>
+      <extension base="adv:AA_ObjektType">
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="traegtBeiZu" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="istAbgeleitetAus" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_hatDirektUnten" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="hatDirektUnten" type="gml:ReferenceType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="AX_DQMitDatenerhebungType">
+    <sequence>
+      <element name="herkunft" type="gmd:LI_Lineage_PropertyType" />
+    </sequence>
+  </complexType>
+  <complexType name="AX_VerschluesselteLagebezeichnungPropertyType">
+    <sequence>
+      <element ref="adv:AX_VerschluesselteLagebezeichnung" />
+    </sequence>
+  </complexType>
+  <complexType abstract="true" name="AA_ObjektType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element name="lebenszeitintervall" type="adv:AA_LebenszeitintervallPropertyType" />
+          <element maxOccurs="unbounded" name="modellart" type="adv:AA_ModellartPropertyType" />
+          <element maxOccurs="2" minOccurs="0" name="anlass" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="zeigtAufExternes" type="adv:AA_FachdatenverbindungPropertyType" />
+          <element minOccurs="0" name="quellobjektID" type="string" />
+          <element maxOccurs="unbounded" minOccurs="0" name="istTeilVon" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_Darstellung" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AX_Gestaltung3D" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_FPO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_KPO_3D" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_LPO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_PTO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_LTO" type="gml:ReferenceType" />
+          <element maxOccurs="unbounded" minOccurs="0" name="inversZu_dientZurDarstellungVon_AP_PPO" type="gml:ReferenceType" />
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <element name="AX_VerschluesselteLagebezeichnung" substitutionGroup="gml:AbstractObject" type="adv:AX_VerschluesselteLagebezeichnungType" />
+  <complexType name="AA_LebenszeitintervallPropertyType">
+    <sequence>
+      <element ref="adv:AA_Lebenszeitintervall" />
+    </sequence>
+  </complexType>
+  <complexType name="AA_ModellartPropertyType">
+    <sequence>
+      <element ref="adv:AA_Modellart" />
+    </sequence>
+  </complexType>
+  <complexType name="AA_FachdatenverbindungPropertyType">
+    <sequence>
+      <element ref="adv:AA_Fachdatenverbindung" />
+    </sequence>
+  </complexType>
+  <complexType name="AX_VerschluesselteLagebezeichnungType">
+    <sequence>
+      <element name="land" type="string" />
+      <element minOccurs="0" name="regierungsbezirk" type="string" />
+      <element name="kreis" type="string" />
+      <element name="gemeinde" type="string" />
+      <element name="lage" type="string" />
+    </sequence>
+  </complexType>
+  <element name="AA_Lebenszeitintervall" substitutionGroup="gml:AbstractObject" type="adv:AA_LebenszeitintervallType" />
+  <element name="AA_Modellart" substitutionGroup="gml:AbstractObject" type="adv:AA_ModellartType" />
+  <element name="AA_Fachdatenverbindung" substitutionGroup="gml:AbstractObject" type="adv:AA_FachdatenverbindungType" />
+  <complexType name="AA_LebenszeitintervallType">
+    <sequence>
+      <element name="beginnt" type="dateTime" />
+      <element minOccurs="0" name="endet" type="dateTime" />
+    </sequence>
+  </complexType>
+  <complexType name="AA_ModellartType">
+    <choice>
+      <element name="advStandardModell" type="adv:AA_AdVStandardModellType" />
+      <element name="sonstigesModell" type="gml:ReferenceType" />
+    </choice>
+  </complexType>
+  <complexType name="AA_FachdatenverbindungType">
+    <sequence>
+      <element name="art" type="anyURI" />
+      <element name="fachdatenobjekt" type="adv:AA_FachdatenobjektPropertyType" />
+    </sequence>
+  </complexType>
+  <simpleType name="AA_AdVStandardModellType">
+    <restriction base="string">
+      <enumeration value="DLKM" />
+      <enumeration value="DKKM500" />
+      <enumeration value="DKKM1000" />
+      <enumeration value="DKKM2000" />
+      <enumeration value="DKKM5000" />
+      <enumeration value="Basis-DLM" />
+      <enumeration value="DLM50" />
+      <enumeration value="DLM250" />
+      <enumeration value="DLM1000" />
+      <enumeration value="DTK10" />
+      <enumeration value="DTK25" />
+      <enumeration value="DTK50" />
+      <enumeration value="DTK100" />
+      <enumeration value="DTK250" />
+      <enumeration value="DTK1000" />
+      <enumeration value="DFGM" />
+      <enumeration value="DHM" />
+      <enumeration value="LoD1" />
+      <enumeration value="LoD2" />
+      <enumeration value="LoD3" />
+      <enumeration value="GeoBasis-DE" />
+      <enumeration value="GVM" />
+      <enumeration value="BRM" />
+    </restriction>
+  </simpleType>
+  <complexType name="AA_FachdatenobjektPropertyType">
+    <sequence>
+      <element ref="adv:AA_Fachdatenobjekt" />
+    </sequence>
+  </complexType>
+  <element name="AA_Fachdatenobjekt" substitutionGroup="gml:AbstractObject" type="adv:AA_FachdatenobjektType" />
+  <complexType name="AA_FachdatenobjektType">
+    <choice>
+      <element name="name" type="string" />
+      <element name="uri" type="anyURI" />
+    </choice>
+  </complexType>
+  <element name="AX_BezugspunktDach" substitutionGroup="gco:CharacterString" type="adv:AX_BezugspunktDach_Type" />
+  <element name="AX_Datenerhebung" substitutionGroup="gco:CharacterString" type="adv:AX_Datenerhebung_Type" />
+  <element name="AX_Datenerhebung3D" substitutionGroup="gco:CharacterString" type="adv:AX_Datenerhebung3D_Type" />
+  <element name="AX_Datenerhebung_Punktort" substitutionGroup="gco:CharacterString" type="adv:AX_Datenerhebung_Punktort_Type" />
+  <element name="AX_LI_ProcessStep3D_Description" substitutionGroup="gco:CharacterString" type="adv:AX_LI_ProcessStep3D_Description_Type" />
+  <element name="AX_LI_ProcessStep_Bodenhoehe_Description" substitutionGroup="gco:CharacterString" type="adv:AX_LI_ProcessStep_Bodenhoehe_Description_Type" />
+  <element name="AX_LI_ProcessStep_Dachhoehe_Source" substitutionGroup="gco:CharacterString" type="adv:AX_LI_ProcessStep_Dachhoehe_Source_Type" />
+  <element name="AX_LI_ProcessStep_MitDatenerhebung_Description" substitutionGroup="gco:CharacterString" type="adv:AX_LI_ProcessStep_MitDatenerhebung_Description_Type" />
+  <element name="AX_LI_ProcessStep_OhneDatenerhebung_Description" substitutionGroup="gco:CharacterString" type="adv:AX_LI_ProcessStep_OhneDatenerhebung_Description_Type" />
+  <element name="AX_LI_ProcessStep_Punktort_Description" substitutionGroup="gco:CharacterString" type="adv:AX_LI_ProcessStep_Punktort_Description_Type" />
+  <simpleType name="AX_BezugspunktDach_Type">
+    <restriction base="string">
+      <enumeration value="1000" />
+      <enumeration value="2000" />
+      <enumeration value="2100" />
+      <enumeration value="2200" />
+      <enumeration value="2300" />
+      <enumeration value="3000" />
+      <enumeration value="9998" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_Datenerhebung_Type">
+    <restriction base="string">
+      <enumeration value="1000" />
+      <enumeration value="1100" />
+      <enumeration value="1200" />
+      <enumeration value="1900" />
+      <enumeration value="2000" />
+      <enumeration value="4000" />
+      <enumeration value="4100" />
+      <enumeration value="4200" />
+      <enumeration value="4210" />
+      <enumeration value="4220" />
+      <enumeration value="4230" />
+      <enumeration value="4240" />
+      <enumeration value="4250" />
+      <enumeration value="4300" />
+      <enumeration value="4310" />
+      <enumeration value="4320" />
+      <enumeration value="4330" />
+      <enumeration value="4340" />
+      <enumeration value="4350" />
+      <enumeration value="4360" />
+      <enumeration value="4370" />
+      <enumeration value="4380" />
+      <enumeration value="4390" />
+      <enumeration value="9998" />
+      <enumeration value="9999" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_Datenerhebung3D_Type">
+    <restriction base="string">
+      <enumeration value="5000" />
+      <enumeration value="5001" />
+      <enumeration value="5010" />
+      <enumeration value="5020" />
+      <enumeration value="5021" />
+      <enumeration value="5022" />
+      <enumeration value="5030" />
+      <enumeration value="5040" />
+      <enumeration value="5060" />
+      <enumeration value="9999" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_Datenerhebung_Punktort_Type">
+    <restriction base="string">
+      <enumeration value="0100" />
+      <enumeration value="0110" />
+      <enumeration value="0120" />
+      <enumeration value="0130" />
+      <enumeration value="0200" />
+      <enumeration value="0210" />
+      <enumeration value="0220" />
+      <enumeration value="1000" />
+      <enumeration value="1010" />
+      <enumeration value="1020" />
+      <enumeration value="1030" />
+      <enumeration value="1040" />
+      <enumeration value="1050" />
+      <enumeration value="1060" />
+      <enumeration value="1070" />
+      <enumeration value="1080" />
+      <enumeration value="1100" />
+      <enumeration value="1200" />
+      <enumeration value="1300" />
+      <enumeration value="1400" />
+      <enumeration value="1500" />
+      <enumeration value="1600" />
+      <enumeration value="1610" />
+      <enumeration value="1620" />
+      <enumeration value="1630" />
+      <enumeration value="1640" />
+      <enumeration value="1650" />
+      <enumeration value="1700" />
+      <enumeration value="1710" />
+      <enumeration value="1720" />
+      <enumeration value="1800" />
+      <enumeration value="1900" />
+      <enumeration value="2000" />
+      <enumeration value="3000" />
+      <enumeration value="3100" />
+      <enumeration value="3200" />
+      <enumeration value="3300" />
+      <enumeration value="4000" />
+      <enumeration value="4100" />
+      <enumeration value="4200" />
+      <enumeration value="4210" />
+      <enumeration value="4220" />
+      <enumeration value="4230" />
+      <enumeration value="4240" />
+      <enumeration value="4250" />
+      <enumeration value="4260" />
+      <enumeration value="4270" />
+      <enumeration value="4280" />
+      <enumeration value="4290" />
+      <enumeration value="4300" />
+      <enumeration value="4310" />
+      <enumeration value="4320" />
+      <enumeration value="4330" />
+      <enumeration value="4340" />
+      <enumeration value="4350" />
+      <enumeration value="4360" />
+      <enumeration value="4370" />
+      <enumeration value="4380" />
+      <enumeration value="4390" />
+      <enumeration value="5000" />
+      <enumeration value="5010" />
+      <enumeration value="5020" />
+      <enumeration value="5030" />
+      <enumeration value="5100" />
+      <enumeration value="5110" />
+      <enumeration value="5120" />
+      <enumeration value="5130" />
+      <enumeration value="5140" />
+      <enumeration value="5200" />
+      <enumeration value="5500" />
+      <enumeration value="6000" />
+      <enumeration value="6100" />
+      <enumeration value="6200" />
+      <enumeration value="7000" />
+      <enumeration value="8000" />
+      <enumeration value="8100" />
+      <enumeration value="8200" />
+      <enumeration value="8300" />
+      <enumeration value="8310" />
+      <enumeration value="8320" />
+      <enumeration value="9998" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_LI_ProcessStep3D_Description_Type">
+    <restriction base="string">
+      <enumeration value="Erhebung" />
+      <enumeration value="Berechnung" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_LI_ProcessStep_Bodenhoehe_Description_Type">
+    <restriction base="string">
+      <enumeration value="1000" />
+      <enumeration value="1100" />
+      <enumeration value="1200" />
+      <enumeration value="1300" />
+      <enumeration value="1400" />
+      <enumeration value="1500" />
+      <enumeration value="1600" />
+      <enumeration value="1700" />
+      <enumeration value="1800" />
+      <enumeration value="2000" />
+      <enumeration value="3000" />
+      <enumeration value="4000" />
+      <enumeration value="9998" />
+      <enumeration value="9999" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_LI_ProcessStep_Dachhoehe_Source_Type">
+    <restriction base="string">
+      <enumeration value="1000" />
+      <enumeration value="2000" />
+      <enumeration value="3000" />
+      <enumeration value="4000" />
+      <enumeration value="5000" />
+      <enumeration value="6000" />
+      <enumeration value="9998" />
+      <enumeration value="9999" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_LI_ProcessStep_MitDatenerhebung_Description_Type">
+    <restriction base="string">
+      <enumeration value="Erhebung" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_LI_ProcessStep_OhneDatenerhebung_Description_Type">
+    <restriction base="string">
+      <enumeration value="Erhebung" />
+      <enumeration value="Übernahme" />
+    </restriction>
+  </simpleType>
+  <simpleType name="AX_LI_ProcessStep_Punktort_Description_Type">
+    <restriction base="string">
+      <enumeration value="Erhebung" />
+      <enumeration value="Berechnung" />
+    </restriction>
+  </simpleType>
+</schema>
