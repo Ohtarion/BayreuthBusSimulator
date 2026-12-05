@@ -792,14 +792,14 @@ Abgeschlossene Quellenprüfungen (2026-12-05; keine Geodaten heruntergeladen):
 [x] Amtlichen Referenzpunkt in der Wilhelminenaue geprüft: EPSG:25832 Easting 686487.54 m, Northing 5536244.43 m; Zonenkennung nicht Teil des Easting, nicht der ZOH-Ursprung.
 [x] Importweg für einen räumlich begrenzten ATKIS-Vektordatensatz vorbereitet; keine Daten abgerufen oder importiert.
 
-ATKIS-WFS-Schema-Pruefung (2026-12-05; teilweise, kein GetFeature-Abruf):
+ATKIS-WFS-Schema-Pruefung (2026-12-05; teilweise, GetFeature-Probes ohne gueltige FeatureCollection):
 [~] Offizielle Dienstbeschreibung geprueft: WFS 2.0.0, dokumentierte GML-3.2-Formate, fuenf CRS, Operationen, taegliche Aktualitaet und CC BY 4.0.
 [~] ATKIS Basis-DLM Objektartenkatalog 7.1.2 fuer AX_Strasse (42002), AX_Strassenachse (42003), AX_Fahrbahnachse (42005) und AX_Platz (42009) ausgewertet; dies bestaetigt nicht ihre tatsaechlichen FeatureType-Namen oder Schema-Properties im Bayern-WFS.
 [~] Lokale PATH-/Python-Pruefung: QGIS, GDAL/OGR und geeignete Python-GIS-Bibliotheken nicht verfuegbar.
 [x] Gespeicherte docs/source/atkis/GetCapabilities.xml geprueft: 80 FeatureTypes, CRS, GetFeature-Formate und raeumliche Filteroptionen dokumentiert.
 [x] Alle sechs gespeicherten DescribeFeatureType-XSDs auf Geometrie, Properties, Vererbung und Referenzen untersucht; Attributanalyse dokumentiert.
 [ ] Konkrete Feature-Instanzen und Serialisierung der GML-Referenzen mit einem spaeteren GetFeature-Test pruefen. Ein lokaler Abruf am 2026-12-05 erhielt HTTP 200, aber einen OWS-ExceptionReport wegen eines unbekannten `adv`-Prefix in `adv:position` im FILTER; keine Instanzen.
-[ ] V3 mit NAMESPACES manuell pruefen und ausfuehren; gueltige FeatureCollection sowie numberMatched/numberReturned gegen die geparste Anzahl pruefen. V2 wurde ausgefuehrt und erhielt erneut einen OWS-ExceptionReport; keine Features.
+[ ] Unveraenderte V3-Parameter mit `docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3Retry.ps1` manuell wiederholen und Antwort auswerten. V3 wurde ausgefuehrt, erhielt HTTP 200 mit `ServiceExceptionReport`/`iiServerError`; keine Features.
 In Arbeit / noch visuell zu bestätigen:
 [~] rojo sourcemap --include-non-scripts default.project.json bildet ReplicatedStorage.Shared.Config.WorldConfig als ModuleScript ab; dies ist eine Rojo-Zuordnungsprüfung, kein Roblox-Studio-Laufzeittest.
 [~] Die tatsächliche sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und muss visuell verifiziert werden.
@@ -830,7 +830,7 @@ NAECHSTER KONKRETER ARBEITSSCHRITT
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Naechster Fokus: V3 mit explizitem `NAMESPACES=xmlns(adv,http://www.adv-online.de/namespaces/adv/gid/7.1)` manuell pruefen und ausfuehren. V2 ohne clientseitigen FILTER fehlgeschlagen; Feature-Instanzen bleiben ungeprueft.
+Naechster Fokus: Den V3-Request mit unveraenderten Parametern ueber `Get-AtkisStrassenachseProbeV3Retry.ps1` manuell wiederholen. V3 endete mit `ServiceExceptionReport`/`iiServerError`; Feature-Instanzen bleiben ungeprueft.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -889,11 +889,11 @@ Naechster Fokus: V3 mit explizitem `NAMESPACES=xmlns(adv,http://www.adv-online.d
 - GetFeature-Meilenstein bleibt offen; keine `AX_Strasse`-Abfrage und kein Roblox-Import.
 - Naechster Schritt: tatsaechlich gesendeten Filter im lokalen Skript feststellen, OWS-Ausnahmen ausgeben und begrenzten Abruf nach Korrektur wiederholen.
 
-2026-12-05 - Begrenzten V2-BBOX-only-GetFeature-Abruf ausgefuehrt; V3 vorbereitet.
-- Gespeicherter Request-Beleg bestaetigt GET, keinen Body, keinen clientseitigen FILTER und keine NAMESPACES-Zuordnung; Typ, BBOX, CRS, count=500 und GML-Format entsprechen dem Probeaufbau.
-- HTTP 200, 698-Byte-OWS-ExceptionReport mit `locator=FILTER`; `adv:position` bleibt im serverseitigen Filterpfad unbekannt. Keine Features geliefert.
-- Alle sechs XSDs und GetCapabilities bestaetigen Namespace-URI `http://www.adv-online.de/namespaces/adv/gid/7.1`. Fehlendes NAMESPACES ist eine Hypothese, kein bestaetigter Fix.
-- `docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3.ps1` als V2-Kopie mit alleiniger NAMESPACES-Ergaenzung vorbereitet; nicht ausgefuehrt.
-- GetFeature-Meilenstein bleibt offen; naechster Schritt ist der manuelle V3-Test.
+2026-12-05 - V2- und V3-GetFeature-Probes dokumentiert; Retry-Version vorbereitet.
+- V2 erhielt mit GET/BBOX ohne clientseitigen FILTER HTTP 200 und einen OWS-ExceptionReport (`locator=FILTER`, `adv:position` unbekannt); keine Features.
+- V3 wurde mit NAMESPACES und ansonsten unveraenderten Parametern ausgefuehrt. HTTP 200, Content-Type `application/vnd.ogc.se_xml`, 416-Byte-`ServiceExceptionReport`, `iiServerError`: Dienst laut Meldung nicht erreichbar oder antwortet nicht.
+- V3-Antwort ist ein anderer Fehler als der V2-FILTER-Fehler. Ob NAMESPACES den V2-Fehler behebt, bleibt ungeprueft; keine Feature-Instanzen geliefert.
+- `docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3Retry.ps1` auf Basis V3 vorbereitet: OWS- und Legacy-ServiceException-Auswertung, DOCTYPE-Verarbeitung ohne externen Resolver, identische Request-Parameter. Nicht ausgefuehrt.
+- GetFeature-Meilenstein bleibt offen; naechster Schritt ist die manuelle parameteridentische Wiederholung von V3.
 
 ENDE DES DOKUMENTS

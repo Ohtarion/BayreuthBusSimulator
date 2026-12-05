@@ -1,6 +1,6 @@
 # ATKIS GetFeature-Probe: `AX_Strassenachse`
 
-**Status: fehlgeschlagen.** Ein lokaler Abruf erhielt HTTP 200, aber der WFS lieferte einen OWS-ExceptionReport statt einer FeatureCollection. Es sind keine Feature-Instanzen nachgewiesen.
+**Status: fehlgeschlagen.** V2 erhielt einen OWS-ExceptionReport trotz clientseitig fehlendem FILTER; V3 erhielt einen `ServiceExceptionReport` mit `iiServerError`. Keiner der Abrufe lieferte Feature-Instanzen.
 
 ## Vorgesehene Anfrage
 
@@ -101,14 +101,28 @@ Das Fehlen von `NAMESPACES` ist derzeit die **fuehrende, aber unbestaetigte Erkl
 
 Der angegebene OGC-WFS-2.0-Standard (Abschnitt 6.3 und 7.6.6, `https://docs.ogc.org/is/09-025r2/09-025r2.html`) wurde in diesem Arbeitsschritt **nicht online abgerufen**, weil keine Netzwerkaufrufe erlaubt waren. Eine lokale Kopie der Standarddatei liegt im Repository nicht vor. Die Normative Aussage zu diesen Abschnitten bleibt daher hier ungeprueft; V3 setzt die vom Projekt vorgegebene `NAMESPACES`-KVP-Syntax als gezielten Test ein.
 
-### V3 vorbereitet, noch nicht ausgefuehrt
+### V3-Ausfuehrung und Retry-Vorbereitung
 
-`docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3.ps1` wurde bytebasiert aus der vollstaendigen V2-Datei erzeugt. Die einzige Quelltextaenderung ist der Hashtable-Eintrag:
+Der V3-Abruf vom **2026-12-05 22:57:02 +01:00** ist durch diese drei lokalen Dateien belegt:
 
-```powershell
-NAMESPACES   = 'xmlns(adv,http://www.adv-online.de/namespaces/adv/gid/7.1)'
+- `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_225702_045_539591e013a84f24bbb5049edcf3045a.request.txt`
+- `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_225702_045_539591e013a84f24bbb5049edcf3045a.headers.txt`
+- `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_225702_045_539591e013a84f24bbb5049edcf3045a.response.xml`
+
+Der gespeicherte Request bestaetigt GET ohne Body. Er enthaelt `NAMESPACES=xmlns(adv,http://www.adv-online.de/namespaces/adv/gid/7.1)`; der Wert ist in der URL percent-encoded. Es wurde kein `FILTER` gesendet. Typename, BBOX, CRS, count=500 und GML-Ausgabeformat entsprechen V2.
+
+Die Headerdatei bestaetigt HTTP 200, `Content-Type: application/vnd.ogc.se_xml` und `Content-Length: 416`, passend zur Groesse der gespeicherten Antwort. Das XML-Root ist `ServiceExceptionReport` (Version `1.1.0`); enthalten ist `ServiceException code="iiServerError"` mit folgendem Meldungstext:
+
+```text
+An error occured connecting to the requested service or the service is not responding. Please try again in a few minutes.
 ```
 
-V2s vorhandene `ConvertTo-QueryValue`-Funktion kodiert den gesamten Wert fuer die URL. Alle uebrigen Parameter und die sichere getrennte Speicherung von Request, Headern und unveraendertem XML-Antwortkoerper mit neuen Dateinamen bleiben gleich. V3 wurde nicht ausgefuehrt. Es gibt weiterhin keine Feature-Instanzen; der GetFeature-Meilenstein bleibt offen.
+Dies ist eine andere Antwort als der V2-OWS-ExceptionReport. Laut Antwort konnte der angeforderte Dienst nicht erreicht werden oder antwortete nicht. Dieser Befund ist **kein erneuter FILTER- oder Namespace-Fehler**. Ob `NAMESPACES` den vorherigen FILTER-Fehler beseitigt haette, bleibt ungekl?rt, weil der V3-Request mit einem Backendfehler endete. Es wurden keine Feature-Instanzen geliefert; der GetFeature-Meilenstein bleibt offen.
 
-Naechster Schritt: V3 manuell pruefen und danach den begrenzten Request ausfuehren. Bei Erfolg zuerst XML-/WFS-Fehlerfreiheit und `numberMatched`/`numberReturned` gegen die geparste Feature-Anzahl pruefen. Bei erneutem Fehler Request-Beleg und Exception vergleichen; keine `AX_Strasse`-Abfrage starten, bevor reale Referenzen vorliegen.
+### Retry-Skript vorbereitet
+
+`docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3Retry.ps1` basiert vollstaendig auf V3 und behaelt dessen Request-Parameter unveraendert. Die Belegspeicherung fuer Request, Header und rohe XML-Antwort bleibt getrennt und verwendet timestamp-/GUID-basierte neue Dateinamen mit `CreateNew`.
+
+Die Fehlerauswertung erkennt weiterhin OWS-`ExceptionReport` und erkennt zusaetzlich ein `ServiceExceptionReport`; fuer jedes `ServiceException` gibt sie `code` und den vollstaendigen `InnerText` aus. Zum XML-Lesen setzt sie `XmlReaderSettings.DtdProcessing` auf `Ignore` und `XmlResolver` auf `null`, damit externe DOCTYPE-Definitionen nicht aufgeloest werden. Als erfolgreicher Abruf gilt ausschliesslich HTTP 2xx mit Root `{http://www.opengis.net/wfs/2.0}FeatureCollection`. Das Retry-Skript wurde **nicht** ausgefuehrt.
+
+Naechster Schritt: Den V3-Request mit dem Retry-Skript und unveraenderten Parametern manuell wiederholen, um zu pruefen, ob der Backendfehler temporaer war. Danach nur die tatsaechlich gespeicherte Antwort auswerten. Bis gueltige Features vorliegen, keine Instanzanalyse und keine `AX_Strasse`-Abfrage.
