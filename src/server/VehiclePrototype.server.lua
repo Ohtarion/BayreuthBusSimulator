@@ -1,13 +1,16 @@
 
 -- Bayreuth Bus Simulator
 -- Vehicle Prototype
--- Session 04 - Physics Fix 1.1
+-- Session 04 - Physics Version 1.2
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
--- Remote Events
+-- =========================================
+-- REMOTE EVENTS
+-- =========================================
+
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local vehicleInput = remotes:WaitForChild("VehicleInput")
 local vehicleExit = remotes:WaitForChild("VehicleExit")
@@ -39,15 +42,46 @@ chassis.CFrame = baseCFrame
 chassis.Color = Color3.fromRGB(65, 65, 70)
 chassis.Material = Enum.Material.Metal
 chassis.Anchored = false
+chassis.CanCollide = true
 
--- Chassis must not scrape along the ground
-chassis.CanCollide = false
-
+-- Very low friction for prototype movement
 chassis.CustomPhysicalProperties =
-    PhysicalProperties.new(1, 0, 0, 1, 1)
+    PhysicalProperties.new(1, 0, 0, 100, 1)
 
 chassis.Parent = bus
 bus.PrimaryPart = chassis
+
+-- =========================================
+-- MOVEMENT CONSTRAINT
+-- =========================================
+
+local movementAttachment = Instance.new("Attachment")
+movementAttachment.Name = "MovementAttachment"
+movementAttachment.Parent = chassis
+
+local movementConstraint = Instance.new("LinearVelocity")
+movementConstraint.Name = "MovementConstraint"
+
+movementConstraint.Attachment0 = movementAttachment
+
+movementConstraint.RelativeTo =
+    Enum.ActuatorRelativeTo.World
+
+movementConstraint.VelocityConstraintMode =
+    Enum.VelocityConstraintMode.Plane
+
+-- Horizontal movement plane
+movementConstraint.PrimaryTangentAxis =
+    Vector3.new(1, 0, 0)
+
+movementConstraint.SecondaryTangentAxis =
+    Vector3.new(0, 0, 1)
+
+-- Let the physics solver apply the required force
+movementConstraint.ForceLimitsEnabled = false
+
+movementConstraint.PlaneVelocity = Vector2.zero
+movementConstraint.Parent = chassis
 
 -- =========================================
 -- BODY PART CREATION
@@ -94,7 +128,6 @@ local dark = Color3.fromRGB(35, 35, 40)
 -- BUS BODY
 -- =========================================
 
--- Right wall
 addPart(
     "RightWall",
     Vector3.new(0.4, 3.5, 20),
@@ -104,7 +137,6 @@ addPart(
     false
 )
 
--- Left wall with entrance gap
 addPart(
     "LeftWallFront",
     Vector3.new(0.4, 3.5, 3),
@@ -123,7 +155,6 @@ addPart(
     false
 )
 
--- Front panel
 addPart(
     "FrontPanel",
     Vector3.new(8, 3.5, 0.4),
@@ -133,7 +164,6 @@ addPart(
     false
 )
 
--- Rear panel
 addPart(
     "RearPanel",
     Vector3.new(8, 3.5, 0.4),
@@ -144,28 +174,22 @@ addPart(
 )
 
 -- =========================================
--- WHEELS
+-- DECORATIVE WHEELS
 -- =========================================
-
--- Wheels now support the bus.
--- Larger diameter lifts the chassis above the floor.
 
 for _, x in ipairs({-4.1, 4.1}) do
     for _, z in ipairs({-6.5, 6.5}) do
 
-        local wheel = addPart(
+        addPart(
             "Wheel",
             Vector3.new(1.1, 3, 3),
             CFrame.new(x, -0.05, z),
             dark,
             Enum.Material.Rubber,
-            true,
+            false,
             Enum.PartType.Cylinder
         )
 
-        -- Reduce ground friction
-        wheel.CustomPhysicalProperties =
-            PhysicalProperties.new(1, 0.02, 0, 1, 1)
     end
 end
 
@@ -174,24 +198,29 @@ end
 -- =========================================
 
 local driverSeat = Instance.new("Seat")
+
 driverSeat.Name = "DriverSeat"
 driverSeat.Size = Vector3.new(2, 1, 2)
-driverSeat.CFrame = baseCFrame * CFrame.new(-2, 1.55, -5.3)
+driverSeat.CFrame =
+    baseCFrame * CFrame.new(-2, 1.55, -5.3)
+
 driverSeat.Anchored = false
 driverSeat.CanCollide = false
 driverSeat.Massless = true
 driverSeat.Parent = bus
 
 local seatWeld = Instance.new("WeldConstraint")
+
 seatWeld.Part0 = chassis
 seatWeld.Part1 = driverSeat
 seatWeld.Parent = driverSeat
 
 -- =========================================
--- BOARDING
+-- BOARDING PROMPT
 -- =========================================
 
 local prompt = Instance.new("ProximityPrompt")
+
 prompt.Name = "EnterBusPrompt"
 prompt.ActionText = "Einsteigen"
 prompt.ObjectText = "Fahrersitz"
@@ -214,15 +243,17 @@ prompt.Triggered:Connect(function(player)
         return
     end
 
-    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    local humanoid =
+        character:FindFirstChildOfClass("Humanoid")
 
     if humanoid and humanoid.Health > 0 then
         driverSeat:Sit(humanoid)
     end
+
 end)
 
 -- =========================================
--- BUS SETUP
+-- INSERT INTO WORLD
 -- =========================================
 
 bus.Parent = workspace
@@ -230,7 +261,7 @@ bus.Parent = workspace
 chassis:SetNetworkOwner(nil)
 
 print("[Vehicle] Bus prototype created")
-print("[Vehicle] Wheel-based ground contact enabled")
+print("[Vehicle] LinearVelocity constraint enabled")
 
 -- =========================================
 -- CONTROL STATE
@@ -254,6 +285,9 @@ local function resetControls()
     }
 
     controlsOwner = nil
+
+    movementConstraint.PlaneVelocity = Vector2.zero
+
 end
 
 -- =========================================
@@ -268,7 +302,8 @@ driverSeat:GetPropertyChangedSignal("Occupant"):Connect(function()
 
     if occupant then
 
-        local driver = Players:GetPlayerFromCharacter(occupant.Parent)
+        local driver =
+            Players:GetPlayerFromCharacter(occupant.Parent)
 
         print(
             "[Vehicle] Driver seated:",
@@ -281,7 +316,8 @@ driverSeat:GetPropertyChangedSignal("Occupant"):Connect(function()
 
     end
 
-    local canSetOwnership = chassis:CanSetNetworkOwnership()
+    local canSetOwnership =
+        chassis:CanSetNetworkOwnership()
 
     if canSetOwnership then
         chassis:SetNetworkOwner(nil)
@@ -312,14 +348,18 @@ vehicleExit.OnServerEvent:Connect(function(player)
 
     resetControls()
 
-    local currentSeatWeld = driverSeat:FindFirstChild("SeatWeld")
+    local currentSeatWeld =
+        driverSeat:FindFirstChild("SeatWeld")
 
     if currentSeatWeld then
         currentSeatWeld:Destroy()
     end
 
     occupant.Sit = false
-    occupant:ChangeState(Enum.HumanoidStateType.GettingUp)
+
+    occupant:ChangeState(
+        Enum.HumanoidStateType.GettingUp
+    )
 
 end)
 
@@ -338,7 +378,7 @@ vehicleInput.OnServerEvent:Connect(function(
         or typeof(throttle) ~= "number"
         or typeof(brake) ~= "number" then
 
-        warn("[Vehicle] Invalid input data:", player.Name)
+        warn("[Vehicle] Invalid input:", player.Name)
         return
     end
 
@@ -362,32 +402,20 @@ vehicleInput.OnServerEvent:Connect(function(
         receivedFirstPacket = true
 
         print(
-            "[Vehicle] First control packet received from:",
+            "[Vehicle] First control packet received:",
             player.Name
         )
 
     end
 
-    local newSteering = math.clamp(steering, -1, 1)
-    local newThrottle = math.clamp(throttle, 0, 1)
-    local newBrake = math.clamp(brake, 0, 1)
+    controls.Steering =
+        math.clamp(steering, -1, 1)
 
-    if controls.Steering ~= newSteering
-        or controls.Throttle ~= newThrottle
-        or controls.Brake ~= newBrake then
+    controls.Throttle =
+        math.clamp(throttle, 0, 1)
 
-        print(string.format(
-            "[SERVER INPUT] Steering=%.2f | Throttle=%.2f | Brake=%.2f",
-            newSteering,
-            newThrottle,
-            newBrake
-        ))
-
-    end
-
-    controls.Steering = newSteering
-    controls.Throttle = newThrottle
-    controls.Brake = newBrake
+    controls.Brake =
+        math.clamp(brake, 0, 1)
 
 end)
 
@@ -430,28 +458,61 @@ RunService.Heartbeat:Connect(function(deltaTime)
 
     end
 
+    -- Horizontal forward direction
+    local lookVector = chassis.CFrame.LookVector
+
+    local forward = Vector3.new(
+        lookVector.X,
+        0,
+        lookVector.Z
+    )
+
+    if forward.Magnitude > 0 then
+        forward = forward.Unit
+    else
+        forward = Vector3.new(0, 0, -1)
+    end
+
+    -- Current horizontal speed
     local velocity = chassis.AssemblyLinearVelocity
-    local forward = chassis.CFrame.LookVector
 
-    local forwardSpeed = velocity:Dot(forward)
+    local horizontalVelocity = Vector3.new(
+        velocity.X,
+        0,
+        velocity.Z
+    )
 
-    -- Braking
+    local forwardSpeed =
+        horizontalVelocity:Dot(forward)
+
+    -- =====================================
+    -- BRAKING
+    -- =====================================
+
     if activeControls.Brake > 0 then
 
         forwardSpeed = math.max(
             0,
-            forwardSpeed - activeControls.Brake * BRAKE_FORCE * dt
+            forwardSpeed
+                - activeControls.Brake * BRAKE_FORCE * dt
         )
 
-    -- Acceleration
+    -- =====================================
+    -- ACCELERATION
+    -- =====================================
+
     elseif activeControls.Throttle > 0 then
 
         forwardSpeed = math.min(
             MAX_SPEED,
-            forwardSpeed + activeControls.Throttle * ACCELERATION * dt
+            forwardSpeed
+                + activeControls.Throttle * ACCELERATION * dt
         )
 
-    -- Natural drag
+    -- =====================================
+    -- NATURAL DRAG
+    -- =====================================
+
     else
 
         forwardSpeed = math.max(
@@ -461,13 +522,23 @@ RunService.Heartbeat:Connect(function(deltaTime)
 
     end
 
-    -- Apply movement
-    chassis.AssemblyLinearVelocity =
-        forward * forwardSpeed
-        + Vector3.new(0, velocity.Y, 0)
+    -- =====================================
+    -- APPLY HORIZONTAL VELOCITY
+    -- =====================================
 
-    -- Steering
-    local speedFactor = math.clamp(forwardSpeed / 8, 0, 1)
+    local targetVelocity = forward * forwardSpeed
+
+    movementConstraint.PlaneVelocity = Vector2.new(
+        targetVelocity.X,
+        targetVelocity.Z
+    )
+
+    -- =====================================
+    -- STEERING
+    -- =====================================
+
+    local speedFactor =
+        math.clamp(forwardSpeed / 8, 0, 1)
 
     local yawSpeed =
         -activeControls.Steering * TURN_RATE * speedFactor
@@ -475,7 +546,10 @@ RunService.Heartbeat:Connect(function(deltaTime)
     chassis.AssemblyAngularVelocity =
         Vector3.new(0, yawSpeed, 0)
 
-    -- Physics debug
+    -- =====================================
+    -- PHYSICS DEBUG
+    -- =====================================
+
     physicsDebugTimer += dt
 
     if physicsDebugTimer >= 1 then
@@ -483,7 +557,8 @@ RunService.Heartbeat:Connect(function(deltaTime)
         physicsDebugTimer = 0
 
         print(string.format(
-            "[PHYSICS DEBUG] Speed=%.2f | Throttle=%.2f | Brake=%.2f | Owner=%s",
+            "[PHYSICS DEBUG] Speed=%.2f | Target=%.2f | Throttle=%.2f | Brake=%.2f | Owner=%s",
+            horizontalVelocity.Magnitude,
             forwardSpeed,
             activeControls.Throttle,
             activeControls.Brake,
