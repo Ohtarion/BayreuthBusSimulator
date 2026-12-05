@@ -1,0 +1,13 @@
+HTTP/1.1 200 
+Vary: Accept-Encoding
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: POST, GET, OPTIONS
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Headers: Content-Type, Authorization
+Content-Security-Policy: script-src 'none'
+Strict-Transport-Security: max-age=31536000
+Connection: close
+Content-Length: 698
+Content-Type: text/xml; charset=utf-8
+Date: Sat, 05 Dec 2026 21:45:51 GMT
+Server: CERN httpd
