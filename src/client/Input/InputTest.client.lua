@@ -1,4 +1,4 @@
-
+print("!!! INPUT TEST SCRIPT IS RUNNING !!!")
 -- Bayreuth Bus Simulator
 -- Raw Gamepad Diagnostics
 -- Temporary diagnostic script
