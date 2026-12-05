@@ -1,6 +1,6 @@
 # ATKIS GetFeature-Probe: `AX_Strassenachse`
 
-**Status: fehlgeschlagen.** V2 erhielt einen OWS-ExceptionReport trotz clientseitig fehlendem FILTER; V3 erhielt einen `ServiceExceptionReport` mit `iiServerError`. Keiner der Abrufe lieferte Feature-Instanzen.
+**Aktueller Status: erfolgreicher GetFeature-Abruf und Instanzanalyse abgeschlossen.** V2 und V3 scheiterten wie unten historisch dokumentiert. Der anschliessende V3-Retry lieferte 127 echte `AX_Strassenachse`-Features; die vollstaendige Analyse steht in `docs/ATKIS_FIRST_FEATURE_ANALYSIS_V1.md`. AX_Strasse-Referenzen und Roblox-Import bleiben offen.
 
 ## Vorgesehene Anfrage
 
@@ -119,10 +119,20 @@ An error occured connecting to the requested service or the service is not respo
 
 Dies ist eine andere Antwort als der V2-OWS-ExceptionReport. Laut Antwort konnte der angeforderte Dienst nicht erreicht werden oder antwortete nicht. Dieser Befund ist **kein erneuter FILTER- oder Namespace-Fehler**. Ob `NAMESPACES` den vorherigen FILTER-Fehler beseitigt haette, bleibt ungekl?rt, weil der V3-Request mit einem Backendfehler endete. Es wurden keine Feature-Instanzen geliefert; der GetFeature-Meilenstein bleibt offen.
 
-### Retry-Skript vorbereitet
+### Retry-Skript und historischer Status
 
-`docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3Retry.ps1` basiert vollstaendig auf V3 und behaelt dessen Request-Parameter unveraendert. Die Belegspeicherung fuer Request, Header und rohe XML-Antwort bleibt getrennt und verwendet timestamp-/GUID-basierte neue Dateinamen mit `CreateNew`.
+Zum damaligen Zeitpunkt war das Retry-Skript vorbereitet; anschliessend wurde es manuell ausgefuehrt und lieferte die oben im aktuellen Status beschriebene erfolgreiche FeatureCollection. `docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3Retry.ps1` basiert vollstaendig auf V3 und behaelt dessen Request-Parameter unveraendert. Die Belegspeicherung fuer Request, Header und rohe XML-Antwort bleibt getrennt und verwendet timestamp-/GUID-basierte neue Dateinamen mit `CreateNew`.
 
-Die Fehlerauswertung erkennt weiterhin OWS-`ExceptionReport` und erkennt zusaetzlich ein `ServiceExceptionReport`; fuer jedes `ServiceException` gibt sie `code` und den vollstaendigen `InnerText` aus. Zum XML-Lesen setzt sie `XmlReaderSettings.DtdProcessing` auf `Ignore` und `XmlResolver` auf `null`, damit externe DOCTYPE-Definitionen nicht aufgeloest werden. Als erfolgreicher Abruf gilt ausschliesslich HTTP 2xx mit Root `{http://www.opengis.net/wfs/2.0}FeatureCollection`. Das Retry-Skript wurde **nicht** ausgefuehrt.
+Die Fehlerauswertung erkennt weiterhin OWS-`ExceptionReport` und erkennt zusaetzlich ein `ServiceExceptionReport`; fuer jedes `ServiceException` gibt sie `code` und den vollstaendigen `InnerText` aus. Zum XML-Lesen setzt sie `XmlReaderSettings.DtdProcessing` auf `Ignore` und `XmlResolver` auf `null`, damit externe DOCTYPE-Definitionen nicht aufgeloest werden. Als erfolgreicher Abruf gilt ausschliesslich HTTP 2xx mit Root `{http://www.opengis.net/wfs/2.0}FeatureCollection`. Diese Aussagen beschreiben den damaligen Stand vor dem spaeter dokumentierten Retry und sind durch den folgenden Abschnitt ueberholt.
 
-Naechster Schritt: Den V3-Request mit dem Retry-Skript und unveraenderten Parametern manuell wiederholen, um zu pruefen, ob der Backendfehler temporaer war. Danach nur die tatsaechlich gespeicherte Antwort auswerten. Bis gueltige Features vorliegen, keine Instanzanalyse und keine `AX_Strasse`-Abfrage.
+
+## Erfolgreicher V3-Retry und Instanzanalyse
+
+Der V3-Retry vom **2026-12-05 23:05:19 +01:00** ist durch die Request-, Header- und Antwortdateien mit dem Stamm `probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_230519_680_2f504287aeb7487e9be47cf9e62d2d5f` belegt. Der Request war GET, WFS 2.0.0, BBOX-only ohne FILTER, mit expliziter URL-kodierter `NAMESPACES`-Zuordnung. HTTP 200 und `Content-Type: application/gml+xml;version=3.2.1;charset=utf-8`; das XML-Root ist `wfs:FeatureCollection`.
+
+- **FeatureCollection erfolgreich erhalten: ERLEDIGT.** `numberReturned=127`, 127 `wfs:member`; `numberMatched=unknown`.
+- **Tatsaechliche Instanzen analysiert: ERLEDIGT.** XML wohlgeformt; Geometrien, IDs, Referenzen, optionale Attribute und lokaler XSD-Abgleich sind im Analysebericht dokumentiert. Eine vollstaendige XSD-Validierung war mangels lokaler Abhaengigkeiten nicht moeglich.
+- **AX_Strasse-Referenzen aufgeloest: OFFEN.** 127 Links enthalten 47 unterschiedliche `xlink:href`-URNs. Zieltypen sind noch nicht bestaetigt.
+- **Geodaten nach Roblox importiert: OFFEN / nicht erfolgt.**
+
+Die unveraenderte Rohantwort liegt unter `docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_230519_680_2f504287aeb7487e9be47cf9e62d2d5f.response.xml`. Details und die vollstaendige Liste der 47 Referenzen: `docs/ATKIS_FIRST_FEATURE_ANALYSIS_V1.md`. Naechster manueller Schritt ist ein gezielter `adv:AX_Strasse`-ResourceId-Test mit genau einer beobachteten URN (`urn:adv:oid:DEBYBDLMIR0000FL`), um die Aufloesung zu bestaetigen; erst danach die restlichen 46 IDs abrufen. Der Request wurde konzeptionell vorbereitet, aber nicht ausgefuehrt.

@@ -792,14 +792,15 @@ Abgeschlossene Quellenprüfungen (2026-12-05; keine Geodaten heruntergeladen):
 [x] Amtlichen Referenzpunkt in der Wilhelminenaue geprüft: EPSG:25832 Easting 686487.54 m, Northing 5536244.43 m; Zonenkennung nicht Teil des Easting, nicht der ZOH-Ursprung.
 [x] Importweg für einen räumlich begrenzten ATKIS-Vektordatensatz vorbereitet; keine Daten abgerufen oder importiert.
 
-ATKIS-WFS-Schema-Pruefung (2026-12-05; teilweise, GetFeature-Probes ohne gueltige FeatureCollection):
+ATKIS-WFS-Schema- und GetFeature-Pruefung (2026-12-05; erste FeatureCollection erfolgreich):
 [~] Offizielle Dienstbeschreibung geprueft: WFS 2.0.0, dokumentierte GML-3.2-Formate, fuenf CRS, Operationen, taegliche Aktualitaet und CC BY 4.0.
 [~] ATKIS Basis-DLM Objektartenkatalog 7.1.2 fuer AX_Strasse (42002), AX_Strassenachse (42003), AX_Fahrbahnachse (42005) und AX_Platz (42009) ausgewertet; dies bestaetigt nicht ihre tatsaechlichen FeatureType-Namen oder Schema-Properties im Bayern-WFS.
 [~] Lokale PATH-/Python-Pruefung: QGIS, GDAL/OGR und geeignete Python-GIS-Bibliotheken nicht verfuegbar.
 [x] Gespeicherte docs/source/atkis/GetCapabilities.xml geprueft: 80 FeatureTypes, CRS, GetFeature-Formate und raeumliche Filteroptionen dokumentiert.
 [x] Alle sechs gespeicherten DescribeFeatureType-XSDs auf Geometrie, Properties, Vererbung und Referenzen untersucht; Attributanalyse dokumentiert.
-[ ] Konkrete Feature-Instanzen und Serialisierung der GML-Referenzen mit einem spaeteren GetFeature-Test pruefen. Ein lokaler Abruf am 2026-12-05 erhielt HTTP 200, aber einen OWS-ExceptionReport wegen eines unbekannten `adv`-Prefix in `adv:position` im FILTER; keine Instanzen.
-[ ] Unveraenderte V3-Parameter mit `docs/source/atkis/getfeature/Get-AtkisStrassenachseProbeV3Retry.ps1` manuell wiederholen und Antwort auswerten. V3 wurde ausgefuehrt, erhielt HTTP 200 mit `ServiceExceptionReport`/`iiServerError`; keine Features.
+[x] V3-Retry lieferte eine gueltige WFS-2.0-FeatureCollection mit 127 `AX_Strassenachse`-Mitgliedern (`numberMatched=unknown`); Rohantwort und Request-/Headerbelege sind unveraendert gespeichert.
+[x] Die 127 Instanzen wurden vollstaendig auf Geometrien, IDs, Referenzen und optionale Strassenattribute untersucht; Ergebnis in `docs/ATKIS_FIRST_FEATURE_ANALYSIS_V1.md`. XML ist wohlgeformt. Vollstaendige XSD-Validierung war mangels lokaler importierter Schemaabhaengigkeiten nicht moeglich.
+[ ] Die 47 eindeutigen `istTeilVon`-URNs gezielt gegen `adv:AX_Strasse` aufloesen; zuerst einen einzelnen `fes:ResourceId` testen, dann bei bestaetigter ID-Aufloesung die restlichen 46. Noch keine AX_Strasse-Instanzen abgerufen.
 In Arbeit / noch visuell zu bestätigen:
 [~] rojo sourcemap --include-non-scripts default.project.json bildet ReplicatedStorage.Shared.Config.WorldConfig als ModuleScript ab; dies ist eine Rojo-Zuordnungsprüfung, kein Roblox-Studio-Laufzeittest.
 [~] Die tatsächliche sichtbare Lenkwirkung wurde im Log nicht direkt gemessen und muss visuell verifiziert werden.
@@ -822,15 +823,14 @@ Noch offen:
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
 NAECHSTER KONKRETER ARBEITSSCHRITT
-1. Projektgebiet/kleine BBOX anhand verifizierter Kartendaten festlegen; keine Koordinaten erfinden.
-2. Danach einen kleinen GetFeature-Abruf fuer `adv:AX_Strassenachse` und zugehoerige `adv:AX_Strasse`-Referenzen vorbereiten; Roh-GML und Beziehungen erhalten.
-3. An realen Features GML-Geometrie, gml:id, ZUSO-REO-Referenzen und optionale Attributbelegung pruefen.
-4. Erst danach weitere Flaechen-/Fahrbahnobjekte oder groessere Gebiete abrufen; ZOH-Ursprung bleibt bis zur Koordinatenpruefung offen.
+1. Einen gezielten `adv:AX_Strasse`-Abruf fuer genau eine der 47 beobachteten `istTeilVon`-URNs mit `fes:ResourceId` vorbereiten und manuell ausfuehren; Mapping von URN zu WFS-Ressourcen-ID anhand echter Antwort bestaetigen.
+2. Bei bestaetigter ID-Aufloesung die uebrigen 46 Referenzziele gezielt abrufen und IDs exakt abgleichen; keine Zuordnung anhand von Naehe oder Namen.
+3. Danach reale Strassennamen, Widmung und Strassenschluessel mit Achsen verbinden. Groessere Gebiete/weitere Objektarten und Roblox-Import bleiben nachgelagert; ZOH-Ursprung bleibt bis zur Koordinatenpruefung offen.
 
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Naechster Fokus: Den V3-Request mit unveraenderten Parametern ueber `Get-AtkisStrassenachseProbeV3Retry.ps1` manuell wiederholen. V3 endete mit `ServiceExceptionReport`/`iiServerError`; Feature-Instanzen bleiben ungeprueft.
+Naechster Fokus: Einen manuellen Einzelabruf von `adv:AX_Strasse` fuer `urn:adv:oid:DEBYBDLMIR0000FL` per unterstuetztem FES-2.0-`ResourceId`-Filter vorbereiten und ausfuehren. Damit wird geprueft, ob der WFS die vollstaendige Referenz-URN als `rid` aufloest. Die 127 Achseninstanzen sind analysiert; 47 Strassenreferenzen und Roblox-Import bleiben offen.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -897,3 +897,9 @@ Naechster Fokus: Den V3-Request mit unveraenderten Parametern ueber `Get-AtkisSt
 - GetFeature-Meilenstein bleibt offen; naechster Schritt ist die manuelle parameteridentische Wiederholung von V3.
 
 ENDE DES DOKUMENTS
+
+2026-12-05 - Erster erfolgreicher ATKIS-GetFeature-Abruf und vollstaendige lokale Instanzanalyse.
+- V3-Retry erhielt HTTP 200 und eine echte WFS-2.0-FeatureCollection: 127 `AX_Strassenachse`-Features, `numberMatched=unknown`; keine Filterparameter, explizite Namespace-Deklaration.
+- Vollstaendige Antwort lokal geparst: 127 eindeutige `gml:id`, 127 LineStrings in EPSG:25832, 127 `istTeilVon`-xlink-Referenzen mit 47 eindeutigen URNs. Attributbelegung und XSD-Abgleich stehen im Analysebericht.
+- XML-Wohlgeformtheit bestaetigt; vollstaendige XSD-Validierung wegen fehlender lokaler Imports nicht durchgefuehrt. Keine AX_Strasse-Abfrage, keine Geodaten nach Roblox importiert.
+- Erfolg des FeatureCollection-Abrufs und der Instanzanalyse dokumentiert; Aufloesung der 47 AX_Strasse-Referenzen bleibt offen. Phase 1 bleibt IN ARBEIT.
