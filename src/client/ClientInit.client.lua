@@ -1,0 +1,1 @@
+print("Bayreuth Bus Simulator - Client initialized!")
