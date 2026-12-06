@@ -9,13 +9,22 @@ local WorldConfig = require(Shared:WaitForChild("Config"):WaitForChild("WorldCon
 local ATKISRoadAxesData = require(Shared:WaitForChild("Data"):WaitForChild("ATKISRoadAxesData"))
 
 local PREVIEW_FOLDER_NAME = "ATKISRoadSurfacePreview"
-local SURFACE_TOP_Y_STUDS = 0.02
+local SURFACE_TOP_Y_STUDS = 0.11
 local SURFACE_THICKNESS_STUDS = 0.1
 local SURFACE_CENTER_Y_STUDS = SURFACE_TOP_Y_STUDS - SURFACE_THICKNESS_STUDS / 2
 local SURFACE_COLOR = Color3.fromRGB(58, 59, 61)
 local SOURCE_PROVIDER = "Bayerische Vermessungsverwaltung"
 local SOURCE_LICENSE = "CC BY 4.0"
 local SOURCE_FILE = "docs/source/atkis/getfeature/probe_AX_Strassenachse_zoh-hbf_epsg25832_20261205_230519_680_2f504287aeb7487e9be47cf9e62d2d5f.response.xml"
+
+-- Isolated collision-edge experiment: one verified straight feature/segment only.
+local EDGE_TEST_FOLDER_NAME = "ATKISEdgeTransitionTest"
+local EDGE_TEST_FEATURE_ID = "DEBYBDLMIR0002N9"
+local EDGE_TEST_SEGMENT_START_INDEX = 2
+local EDGE_TEST_BASEPLATE_TOP_Y_STUDS = 0
+local EDGE_TEST_TRANSITION_WIDTH_STUDS = 2
+local EDGE_TEST_STEP_COUNT = 5
+local EDGE_TEST_TRANSITION_TYPE = "SteppedSideShoulder"
 
 assert(ATKISRoadAxesData.epsg == WorldConfig.EPSG, "ATKIS road axis EPSG does not match WorldConfig")
 assert(type(ATKISRoadAxesData.features) == "table", "ATKISRoadAxesData.features must be a table")
@@ -200,4 +209,122 @@ print(string.format(
     originEasting,
     originNorthing,
     WorldConfig.StudsPerMeter
+))
+
+-- Keep the experiment in its own folder so its collision parts can be inspected
+-- and removed independently of the complete road-surface preview.
+local previousEdgeTest = Workspace:FindFirstChild(EDGE_TEST_FOLDER_NAME)
+if previousEdgeTest then
+    previousEdgeTest:Destroy()
+end
+
+local edgeTestFolder = Instance.new("Folder")
+edgeTestFolder.Name = EDGE_TEST_FOLDER_NAME
+edgeTestFolder:SetAttribute("FeatureId", EDGE_TEST_FEATURE_ID)
+edgeTestFolder:SetAttribute("OriginalRoadWidthMeters", 5.0)
+edgeTestFolder:SetAttribute("TransitionWidthStuds", EDGE_TEST_TRANSITION_WIDTH_STUDS)
+edgeTestFolder:SetAttribute("TransitionType", EDGE_TEST_TRANSITION_TYPE)
+edgeTestFolder:SetAttribute("SourceProvider", SOURCE_PROVIDER)
+edgeTestFolder:SetAttribute("SourceLicense", SOURCE_LICENSE)
+edgeTestFolder:SetAttribute("SourceFile", SOURCE_FILE)
+edgeTestFolder:SetAttribute("SourceTimestamp", ATKISRoadAxesData.source.retrievedAt)
+edgeTestFolder:SetAttribute("EPSG", ATKISRoadAxesData.epsg)
+edgeTestFolder:SetAttribute("AssumedBaseplateTopYStuds", EDGE_TEST_BASEPLATE_TOP_Y_STUDS)
+edgeTestFolder:SetAttribute("SurfaceTopYStuds", SURFACE_TOP_Y_STUDS)
+edgeTestFolder:SetAttribute("StepCount", EDGE_TEST_STEP_COUNT)
+edgeTestFolder:SetAttribute("SegmentStartCoordinateIndex", EDGE_TEST_SEGMENT_START_INDEX)
+edgeTestFolder.Parent = Workspace
+
+local edgeTestFeature = nil
+for _, feature in ipairs(ATKISRoadAxesData.features) do
+    if feature.id == EDGE_TEST_FEATURE_ID then
+        edgeTestFeature = feature
+        break
+    end
+end
+
+assert(edgeTestFeature ~= nil, "Edge-transition test feature was not found in ATKISRoadAxesData")
+local edgeTestWidth = edgeTestFeature.attributes
+    and edgeTestFeature.attributes.breiteDerFahrbahn
+assert(type(edgeTestWidth) == "table", "Edge-transition test feature has no delivered road width")
+assert(edgeTestWidth.uom == "m", "Edge-transition test feature width is not in meters")
+local edgeTestWidthMeters = tonumber(edgeTestWidth.value)
+assert(edgeTestWidthMeters == 5, "Edge-transition test feature width differs from the documented 5.0 m source value")
+assert(
+    #edgeTestFeature.coordinates >= EDGE_TEST_SEGMENT_START_INDEX + 1,
+    "Edge-transition test segment indices are outside the feature geometry"
+)
+
+local edgeTestStartCoordinate = edgeTestFeature.coordinates[EDGE_TEST_SEGMENT_START_INDEX]
+local edgeTestEndCoordinate = edgeTestFeature.coordinates[EDGE_TEST_SEGMENT_START_INDEX + 1]
+local edgeTestStartPosition = toWorldPosition(edgeTestStartCoordinate)
+local edgeTestEndPosition = toWorldPosition(edgeTestEndCoordinate)
+local edgeTestDelta = edgeTestEndPosition - edgeTestStartPosition
+local edgeTestLength = edgeTestDelta.Magnitude
+assert(edgeTestLength > 0, "Edge-transition test segment has zero length")
+
+local edgeTestWidthStuds = edgeTestWidthMeters * WorldConfig.StudsPerMeter
+local edgeTestBandWidthStuds = EDGE_TEST_TRANSITION_WIDTH_STUDS / EDGE_TEST_STEP_COUNT
+local edgeTestFrame = CFrame.lookAt(
+    (edgeTestStartPosition + edgeTestEndPosition) / 2,
+    edgeTestEndPosition,
+    Vector3.yAxis
+)
+
+edgeTestFolder:SetAttribute("OriginalRoadWidthMeters", edgeTestWidthMeters)
+edgeTestFolder:SetAttribute("OriginalRoadWidthStuds", edgeTestWidthStuds)
+edgeTestFolder:SetAttribute("TransitionBandWidthStuds", edgeTestBandWidthStuds)
+edgeTestFolder:SetAttribute("SegmentLengthStuds", edgeTestLength)
+
+local edgeTransitionPartCount = 0
+for _, sideSign in ipairs({ -1, 1 }) do
+    for stepIndex = 1, EDGE_TEST_STEP_COUNT do
+        -- The source-width road deck ends at +/- width/2. Transition strips begin
+        -- at that boundary and remain entirely outside the nominal paved width.
+        local topY = SURFACE_TOP_Y_STUDS
+            * (EDGE_TEST_STEP_COUNT - stepIndex + 1)
+            / (EDGE_TEST_STEP_COUNT + 1)
+        local centerX = sideSign * (
+            edgeTestWidthStuds / 2
+                + (stepIndex - 0.5) * edgeTestBandWidthStuds
+        )
+        local partHeight = topY - EDGE_TEST_BASEPLATE_TOP_Y_STUDS
+
+        local transitionPart = Instance.new("Part")
+        transitionPart.Name = string.format("SideStep_%s_%d", sideSign < 0 and "Left" or "Right", stepIndex)
+        transitionPart.Size = Vector3.new(edgeTestBandWidthStuds, partHeight, edgeTestLength)
+        transitionPart.CFrame = edgeTestFrame * CFrame.new(
+            centerX,
+            (EDGE_TEST_BASEPLATE_TOP_Y_STUDS + topY) / 2 - SURFACE_CENTER_Y_STUDS,
+            0
+        )
+        transitionPart.Anchored = true
+        transitionPart.CanCollide = true
+        transitionPart.CanTouch = false
+        transitionPart.CanQuery = true
+        transitionPart.CastShadow = false
+        transitionPart.Material = Enum.Material.Asphalt
+        transitionPart.Color = SURFACE_COLOR
+        transitionPart:SetAttribute("FeatureId", edgeTestFeature.id)
+        transitionPart:SetAttribute("OriginalRoadWidthMeters", edgeTestWidthMeters)
+        transitionPart:SetAttribute("OriginalRoadWidthStuds", edgeTestWidthStuds)
+        transitionPart:SetAttribute("TransitionWidthStuds", EDGE_TEST_TRANSITION_WIDTH_STUDS)
+        transitionPart:SetAttribute("TransitionType", EDGE_TEST_TRANSITION_TYPE)
+        transitionPart:SetAttribute("TransitionStepIndex", stepIndex)
+        transitionPart:SetAttribute("TransitionTopYStuds", topY)
+        transitionPart:SetAttribute("SourceProvider", SOURCE_PROVIDER)
+        transitionPart:SetAttribute("SourceLicense", SOURCE_LICENSE)
+        transitionPart:SetAttribute("SourceFile", SOURCE_FILE)
+        transitionPart.Parent = edgeTestFolder
+        edgeTransitionPartCount += 1
+    end
+end
+
+print(string.format(
+    "[RoadSurfacePreview] Isolated edge test: feature=%s | width=%.2f m | segment=%.2f studs | transition parts=%d | two stepped shoulders, %.2f studs wide each",
+    edgeTestFeature.id,
+    edgeTestWidthMeters,
+    edgeTestLength,
+    edgeTransitionPartCount,
+    EDGE_TEST_TRANSITION_WIDTH_STUDS
 ))

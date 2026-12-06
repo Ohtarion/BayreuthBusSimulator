@@ -4,7 +4,7 @@ DEVELOPMENT PLAN – VERSION 1
 
 Dokument: DEVELOPMENT_PLAN_V1.txt
 Projekt: Ohtarion/BayreuthBusSimulator
-Stand: 2026-12-05
+Stand: 2026-12-06
 Ziel: Ein spielbarer, glaubwürdiger Bussimulator mit einer geografisch wiedererkennbaren und datenbasierten Spielwelt von Bayreuth.
 
 WICHTIG
@@ -802,7 +802,7 @@ ATKIS-WFS-Schema- und GetFeature-Pruefung (2026-12-05; erste FeatureCollection e
 [x] Die 127 Instanzen wurden vollstaendig auf Geometrien, IDs, Referenzen und optionale Strassenattribute untersucht; Ergebnis in `docs/ATKIS_FIRST_FEATURE_ANALYSIS_V1.md`. XML ist wohlgeformt. Vollstaendige XSD-Validierung war mangels lokaler importierter Schemaabhaengigkeiten nicht moeglich.
 [x] `tools/import_atkis_road_axes.py` mit Python-Standardbibliothek ausgefuehrt und 127 eindeutige Achsen mit 651 numerischen EPSG:25832-Koordinatenpaaren in `src/shared/Data/ATKISRoadAxesData.lua` ueberfuehrt; Rohkoordinaten-Tokens unveraendert.
 [x] `src/server/Map/RoadAxisPreview.server.lua` in Roblox Studio manuell bestaetigt: 127 Features, 524 Segmente, 651 Koordinatenpaare; Workspace-Ordner erstellt und Liniennetz in Top-down-Debug-Kamera sichtbar. Kamera-/Linienverbreiterung war nur temporaer im Client-Test und wurde nicht in Projektdateien uebernommen.
-[~] `src/server/Map/RoadSurfacePreview.server.lua` erstellt, aber UNGETESTET in Roblox Studio; Asphalt und Breiten werden nur aus den 74 gelieferten positiven Meterwerten abgeleitet, 53 Features ohne Breite werden ausgelassen. Nach beobachteten Schwierigkeiten beim seitlichen Auffahren (Haengenbleiben an der Kante, schwieriger Uebergang) und einem einmaligen Physik-Ausreisser wurde die vorgesehene Oberkante gezielt von Y=0.11 auf Y=0.02 Studs abgesenkt; die Dicke bleibt 0.10 Studs. Dies ist eine Hypothese und erst nach erneutem Studio-Test bestaetigt oder verworfen.
+[~] `src/server/Map/RoadSurfacePreview.server.lua` erstellt, aber Asphaltvorschau und neuer Kantenprototyp sind nicht in Roblox Studio getestet. Gemeldeter Teststand: Y=0.11 war sichtbar, aber seitlich schwer befahrbar; Y=0.02 verbesserte den Uebergang, war aber kaum sichtbar. Die komplette Vorschau ist fuer den isolierten Test auf Y=0.11 zurueckgestellt. Nur Feature `DEBYBDLMIR0002N9` (gelieferte Breite 5.0 m) erhaelt im separaten Ordner `ATKISEdgeTransitionTest` kollidierbare, abgestufte Seitenstreifen ausserhalb seiner nominalen Breite. Keine Fahrzeugphysik oder Geometriedaten geaendert. Test noch offen.
 [x] Eine `istTeilVon`-Referenz per `RESOURCEID=DEBYBDLMIR0000FL` aufgeloest: AX_Strasse `gml:id` und `gml:identifier` stimmen exakt mit dem Referenzziel ueberein; `widmung=1307`, `name`/`strassenschluessel` fehlen, `bestehtAus` verweist auf `urn:adv:oid:DEBYBDLMIR0002UW`.
 [ ] Die uebrigen 46 eindeutigen `istTeilVon`-URNs gezielt gegen `adv:AX_Strasse` aufloesen; noch offen, keine weiteren Abfragen in diesem Arbeitsschritt.
 In Arbeit / noch visuell zu bestätigen:
@@ -826,15 +826,22 @@ Noch offen:
 [ ] Rückwärtsgang und Feststellbremse planen und implementieren.
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
-NAECHSTER KONKRETER ARBEITSSCHRITT
-1. `ATKISRoadSurfacePreview` in Roblox Studio erneut testen: bei niedriger Geschwindigkeit seitlich von der Baseplate auf eine Asphaltstrasse auffahren und anschliessend eine Kurve fahren. Haengenbleiben, Kantenuebergang, Lage der Achsen und erneutes Springen/Schleudern beobachten. Die Absenkung der Asphaltoberkante von Y=0.11 auf Y=0.02 ist eine unbestaetigte Hypothese; der Servergenerator bleibt IN ARBEIT.
-2. Danach die uebrigen 46 `istTeilVon`-Referenzen mit gezielten ResourceId-Abfragen aufloesen und Identitaeten exakt vergleichen; keine Zuordnung anhand von Naehe oder Namen.
-3. Danach reale Strassennamen, Widmung und Strassenschluessel mit Achsen verbinden. Endgueltiger ZOH-Ursprung und echte Strassenmodelle bleiben offen.
+NAECHSTER KONKRETER ARBEITSSCHRITT UND REIHENFOLGE
+1. Strassenkanten und Kollisionsuebergang stabilisieren: zuerst den einzelnen Abschnitt in `ATKISEdgeTransitionTest` in Roblox Studio pruefen; erst nach bestaetigtem Uebergang den Prototyp beurteilen und ueber eine Ausweitung entscheiden.
+2. DGM5 beziehungsweise ein geeignetes Hoehenmodell fuer einen begrenzten Bayreuther Ausschnitt beschaffen und konkretes Format, CRS, Hoehenbezug, Lizenz, Aktualitaet und Rasterabdeckung pruefen.
+3. Nach belegtem Datenbezug Terrain und vertikalen Ursprung aufbauen und an einem kleinen Ausschnitt testen.
+4. ATKIS-Strassenachsen mit abgeleiteten Hoehenprofilen und dokumentierten Steigungen/Gefaellen versehen.
+5. Befahrbare Strassenoberflaechen und Kreuzungen auf dem geprueften Terrain erzeugen und abstimmen.
+6. Erste markante Gebaeude und Haltestellenumgebung anhand belegbarer Geodaten modellieren.
+7. Ein geeignetes Busmodell und Cockpit integrieren.
+8. Eine erste reale Buslinie anhand gueltiger Quellen vollstaendig spielbar machen.
+
+Weitere offene Datenarbeit: 46 `istTeilVon`-Referenzen sind nicht aufgeloest; Identitaeten duerfen nur anhand gezielter ResourceId-Antworten verglichen werden, nicht anhand von Naehe oder Namen.
 
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Naechster Fokus: Den angepassten Asphaltoberflaechen-Generator in Roblox Studio testen. Die Achsen-Preview ist mit 127 Features/524 Segmenten/651 Koordinatenpaaren visuell bestaetigt; die Kameravergroesserung war ein temporaerer Client-Test. Nach gemeldeten Auffahrschwierigkeiten und einem einzelnen Physik-Ausreisser wurde die Asphaltoberkante von Y=0.11 auf Y=0.02 abgesenkt; dies ist eine unbestaetigte Hypothese. Der Asphaltgenerator bleibt IN ARBEIT; Phase 1 bleibt IN ARBEIT.
+Naechster Fokus: Strassenkanten und Kollisionsuebergang am einzelnen ATKIS-Abschnitt in Roblox Studio testen. Die Achsen-Preview ist mit 127 Features/524 Segmenten/651 Koordinatenpaaren visuell bestaetigt; die Kameravergroesserung war ein temporaerer Client-Test. Gemeldet wurde: Y=0.11 ist sichtbar, aber seitlich schwer befahrbar; Y=0.02 verbessert den Uebergang, ist aber kaum sichtbar. Daher bleibt die Gesamtoberflaeche auf Y=0.11 und der neue Seitenstufen-Prototyp ist auf ein Feature begrenzt. Asphaltgenerator und Phase 1 bleiben IN ARBEIT. Phase 1 bleibt offen, bis geografischer Ursprung, Massstab, Hoehenbezug und Datengrundlage geprueft sind.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -936,3 +943,9 @@ ENDE DES DOKUMENTS
 - Achsen-Preview-Hoehe von Y=0.19 auf Y=0.10 Studs abgesenkt; bei 0.12 Studs Linienstärke liegt die Unterkante Y=0.04, 0.02 Studs ueber der vorgesehenen Asphaltoberkante.
 - Diese gezielte Anpassung ist eine unbestaetigte Hypothese. Kein Fahrzeugcode, WorldConfig, Breiten-, Koordinaten- oder Segmentgeometriedaten geaendert. Asphaltgenerator bleibt IN ARBEIT.
 - Naechster manueller Test: bei niedriger Geschwindigkeit seitlich von der Baseplate auf Asphalt auffahren und anschliessend eine Kurve fahren; Kantenverhalten und erneutes Springen/Schleudern beobachten. Roblox-Studio-Test noch ausstehend.
+
+2026-12-06 - Isolierten ATKIS-Seitenkanten-Prototyp und Hoehenplanung vorbereitet.
+- Neue Studio-Beobachtung des Entwicklers: Oberkante Y=0.11 war gut sichtbar, aber erschwerte seitliches Auffahren; Y=0.02 verbesserte den Uebergang, machte die Strasse jedoch kaum sichtbar. Der einmalige Physik-Ausreisser bleibt ohne bestimmte Ursache.
+- Gesamtvorschau auf die urspruengliche Oberkante Y=0.11 zurueckgestellt. Fuer Feature `DEBYBDLMIR0002N9` mit quellbelegter Breite 5.0 m werden nur in `ATKISEdgeTransitionTest` fuenf abgestufte Hoehenintervalle mit 2.0 Studs Uebergangsbreite pro Strassenseite vorbereitet. Sie liegen ausserhalb der nominalen ATKIS-Fahrbahnbreite, orientieren sich an der Achsengeometrie und sind kollidierbar. Roblox-Studio-Test steht aus.
+- `docs/BAYREUTH_TERRAIN_AND_ELEVATION_PLAN_V1.md` erstellt. DGM5 ist nur als moeglicher Hoehenlieferant auf Basis der bestehenden Quellenpruefung dokumentiert; konkrete Kachel, Dateiformat, vertikales Bezugssystem, Lizenzmetadaten und Werte sind noch nicht geprueft. Keine Hoehendaten oder Terrain-Geometrie erzeugt.
+- Phase 1 bleibt IN ARBEIT. Reihenfolge festgehalten: Kanten stabilisieren; DGM5 beschaffen/pruefen; Terrain und vertikalen Ursprung aufbauen; Hoehenprofile/Steigungen an Achsen; Oberflaechen/Kreuzungen ans Terrain; markante Gebaeude/Haltestellenumgebung; Bus/Cockpit; erste reale Linie.
