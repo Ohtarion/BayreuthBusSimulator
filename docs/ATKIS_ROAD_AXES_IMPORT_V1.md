@@ -23,7 +23,7 @@ Nur tatsaechlich gelieferte optionale Werte werden ausgegeben; fehlende Eigensch
 
 - Die Preview verwendet `WorldConfig.StudsPerMeter` (`1 / 0.28`): `X = (Easting - originEasting) * StudsPerMeter`, `Z = -(Northing - originNorthing) * StudsPerMeter`.
 - Mittelpunkt der tatsaechlichen importierten Koordinatenausdehnung (nur lokaler Debug-Ursprung): Easting **684771.035 m**, Northing **5535986.415 m**. Der Mittelpunkt wurde aus min/max aller 651 Paare berechnet.
-- Die Achsen-Preview hebt Mittellinien auf `Y=0.19` Studs; bei 0.12 Studs Linienstaerke liegt deren Unterseite knapp ueber der Asphaltoberkante `Y=0.11`. Das ist nur ein Darstellungsversatz, keine Hoehenmessung.
+- Die Achsen-Preview hebt Mittellinien auf `Y=0.10` Studs; bei 0.12 Studs Linienstaerke liegt deren Unterseite bei `Y=0.04`, also 0.02 Studs ueber der vorgesehenen Asphaltoberkante `Y=0.02`. Das ist nur ein Darstellungsversatz, keine Hoehenmessung.
 - `WorldConfig` erhaelt keinen geografischen Ursprung. Die Achsen-Preview ist eine Debug-Mittellinie. Der neue Oberflaechengenerator nutzt ausschliesslich gelieferte Breiten und bleibt bis zum Roblox-Studio-Test UNGETESTET.
 - Die 651 Paare ergeben 524 aufeinanderfolgende Verbindungspart-Segmente. Jede Verbindung wird als schmaler Part im Workspace-Ordner `ATKISRoadAxisPreview` abgelegt. Parts sind anchored und haben `CanCollide`, `CanTouch` und `CanQuery` auf `false`.
 
@@ -62,7 +62,9 @@ Neue Datei: `src/server/Map/RoadSurfacePreview.server.lua`. Sie liest `ATKISRoad
 
 Es werden nur die 74 Features mit positivem numerischem `breiteDerFahrbahn.value` und `uom="m"` verarbeitet. Die 53 Features ohne Breite werden mit Feature-ID protokolliert und uebersprungen; es gibt keine Ersatzbreite. Unter den lokalen 74 Werten ist kein ungueltiger oder nicht unterstuetzter Wert. Breitentoken und Einheit bleiben als Part-Attribute nachvollziehbar.
 
-- Oberkante: `Y=0.11` Studs; Dicke: `0.10` Studs; Unterkante: `Y=0.01` Studs. Dies ist relativ zur angenommenen Default-Grundebene `Y=0` knapp darueber; die tatsaechliche Studio-Grundebene muss beim Laufzeittest bestaetigt werden.
+- Ausgangsbefund aus dem Roblox-Studio-Test: Beim seitlichen Auffahren von der Baseplate auf eine Strasse blieb der Bus an der Kante haengen bzw. hatte Schwierigkeiten, sie zu ueberfahren. Einmal wurde der Bus durch einen Physik-Ausreisser in die Luft geschleudert. Der Ausreisser wurde einmal beobachtet; seine Ursache ist nicht isoliert.
+- Bisherige vorgesehene Asphaltoberkante: `Y=0.11` Studs. Neue vorgesehene Oberkante: `Y=0.02` Studs; Dicke bleibt `0.10` Studs, damit liegt die Unterkante bei `Y=-0.08` relativ zur angenommenen Baseplate-Oberkante `Y=0`. Der Asphaltkoerper darf damit teilweise in die Baseplate hineinragen. Die Berechnung des Mittelpunkts bleibt `SURFACE_TOP_Y_STUDS - SURFACE_THICKNESS_STUDS / 2`.
+- Diese Absenkung ist eine gezielte, noch unbestaetigte Hypothese, um die Hoehenstufe beim seitlichen Auffahren praktisch zu beseitigen. Sie veraendert keine Fahrbahnbreiten, Koordinaten oder Segmentgeometrien. Erst ein erneuter Roblox-Studio-Test kann bestaetigen, ob die Auffahrt damit funktioniert und ob der Physik-Ausreisser erneut auftritt.
 - Der vorhandene Busprototyp startet bei `CFrame.new(0, 1, -25)` mit 2 Studs Chassishoehe, also Chassis-Unterkante bei `Y=0`. Das Fahrzeugscript wurde nicht veraendert. Die Ueberlagerung/Physik zwischen Spawnchassis und Oberflaeche muss beim Studio-Test beobachtet werden.
 - Segmentlaenge ist die jeweilige horizontale Punktdistanz in Studs; Breite ist die gelieferte Meterbreite mal Studs-per-Meter. `CFrame.lookAt` richtet lokale -Z entlang der Achse aus, die Segmentbreite liegt auf lokal X quer zur Achse.
 - Runde Zylinder-Verbindungsflaechen sitzen an jedem Stuetzpunkt, einschliesslich Feature-Enden. Sie schliessen einfache Kurvenluecken approximativ; Kreuzungen sind keine endgueltige Netzgeometrie.
@@ -70,6 +72,14 @@ Es werden nur die 74 Features mit positivem numerischem `breiteDerFahrbahn.value
 - Bei unveraenderten Quelldaten ergeben sich aus den 74 Features rechnerisch 334 aufeinanderfolgende Segmente und 408 runde Verbinder. Das sind erwartete Zaehler, keine Roblox-Laufzeitbeobachtung.
 - Beim Neustart ersetzt der Generator den bestehenden `Workspace/ATKISRoadSurfacePreview`-Ordner. Ordner und Parts enthalten Quellen-, CC-BY-4.0-, EPSG-, Breiten- und temporaere Ursprungsattribute.
 
-Die Mittellinien-Preview wurde nur in der Hoehe von `5` auf `0.19` Studs angepasst. Bei `0.12` Studs Dicke liegt sie 0.02 Studs ueber der Asphaltoberkante und bleibt orange sowie nicht kollidierbar, nicht beruehrbar und nicht abfragbar.
+Die Mittellinien-Preview liegt nun bei `Y=0.10` statt `Y=0.19` Studs. Bei `0.12` Studs Dicke liegt ihre Unterkante bei `Y=0.04`, 0.02 Studs ueber der vorgesehenen Asphaltoberkante `Y=0.02`; sie bleibt orange sowie nicht kollidierbar, nicht beruehrbar und nicht abfragbar.
 
-**Offener Test:** `RoadSurfacePreview.server.lua` wurde weder in Roblox Studio ausgefuehrt noch visuell oder auf Befahrbarkeit geprueft. Insbesondere muessen Segmentausrichtung, Rundverbinder, die drei Can-Flags, Laufzeitzahlen und Bus-Spawn-Kollision geprueft werden.
+**Offener Test:** `RoadSurfacePreview.server.lua` wurde weder in Roblox Studio ausgefuehrt noch visuell oder auf Befahrbarkeit geprueft. Insbesondere muessen Segmentausrichtung, Rundverbinder, die drei Can-Flags, Laufzeitzahlen und Bus-Spawn-Kollision geprueft werden. Die abgesenkte Asphaltoberkante ist eine Hypothese und gilt bis zu diesem erneuten Test nicht als bestaetigte Loesung.
+
+## Beobachtete Auffahrprobleme und gezielte Hoehenanpassung (2026-12-06)
+
+Im Roblox-Studio-Play-Test wurde berichtet, dass der Bus beim seitlichen Auffahren von der Baseplate auf eine Asphaltstrasse an der Strassenkante haengen blieb bzw. Schwierigkeiten beim Ueberfahren der Kante hatte. Einmal wurde ein Physik-Ausreisser beobachtet, der den Bus in die Luft schleuderte. Der Asphaltgenerator war zu diesem Zeitpunkt noch nicht als befahrbar bestaetigt; die konkrete Ursache des einmaligen Ausreissers ist nicht bestimmt.
+
+Als begrenzte Hypothese wird die Asphaltoberkante von `Y=0.11` auf `Y=0.02` Studs abgesenkt. Die Dicke bleibt `0.10` Studs; die Oberflaechen-Mittelpunktsberechnung bleibt an Oberkante und Dicke gebunden. Der Koerper reicht dadurch bis `Y=-0.08` und darf in die angenommene Baseplate bei Oberkante `Y=0` hineinragen. Die Achsen-Preview wird von `Y=0.19` auf `Y=0.10` Studs abgesenkt. Keine Strassenbreiten, Koordinaten oder Segmentgeometrien wurden geaendert. Diese Anpassung ist noch nicht im Roblox-Studio getestet; der Asphaltgenerator bleibt **IN ARBEIT**.
+
+**Naechster manueller Test:** In Roblox Studio bei niedriger Geschwindigkeit seitlich von der Baseplate auf eine Asphaltstrasse auffahren und anschliessend eine Kurve fahren. Dabei auf Haengenbleiben, Kantenuebergang, sichtbare Lage der Achsen und erneutes Springen/Schleudern achten. Erst die beobachteten Ergebnisse entscheiden, ob die Hypothese bestaetigt ist.

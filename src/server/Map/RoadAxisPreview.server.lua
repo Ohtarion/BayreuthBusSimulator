@@ -10,7 +10,7 @@ local ATKISRoadAxesData = require(Shared:WaitForChild("Data"):WaitForChild("ATKI
 
 local PREVIEW_FOLDER_NAME = "ATKISRoadAxisPreview"
 local SEGMENT_THICKNESS_STUDS = 0.12
-local PREVIEW_HEIGHT_STUDS = 0.19
+local PREVIEW_HEIGHT_STUDS = 0.10
 local ZERO_LENGTH_DISPLAY_STUDS = 0.01
 local PREVIEW_COLOR = Color3.fromRGB(255, 155, 40)
 

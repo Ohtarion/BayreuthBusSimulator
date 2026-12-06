@@ -9,7 +9,7 @@ local WorldConfig = require(Shared:WaitForChild("Config"):WaitForChild("WorldCon
 local ATKISRoadAxesData = require(Shared:WaitForChild("Data"):WaitForChild("ATKISRoadAxesData"))
 
 local PREVIEW_FOLDER_NAME = "ATKISRoadSurfacePreview"
-local SURFACE_TOP_Y_STUDS = 0.11
+local SURFACE_TOP_Y_STUDS = 0.02
 local SURFACE_THICKNESS_STUDS = 0.1
 local SURFACE_CENTER_Y_STUDS = SURFACE_TOP_Y_STUDS - SURFACE_THICKNESS_STUDS / 2
 local SURFACE_COLOR = Color3.fromRGB(58, 59, 61)

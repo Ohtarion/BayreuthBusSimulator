@@ -802,7 +802,7 @@ ATKIS-WFS-Schema- und GetFeature-Pruefung (2026-12-05; erste FeatureCollection e
 [x] Die 127 Instanzen wurden vollstaendig auf Geometrien, IDs, Referenzen und optionale Strassenattribute untersucht; Ergebnis in `docs/ATKIS_FIRST_FEATURE_ANALYSIS_V1.md`. XML ist wohlgeformt. Vollstaendige XSD-Validierung war mangels lokaler importierter Schemaabhaengigkeiten nicht moeglich.
 [x] `tools/import_atkis_road_axes.py` mit Python-Standardbibliothek ausgefuehrt und 127 eindeutige Achsen mit 651 numerischen EPSG:25832-Koordinatenpaaren in `src/shared/Data/ATKISRoadAxesData.lua` ueberfuehrt; Rohkoordinaten-Tokens unveraendert.
 [x] `src/server/Map/RoadAxisPreview.server.lua` in Roblox Studio manuell bestaetigt: 127 Features, 524 Segmente, 651 Koordinatenpaare; Workspace-Ordner erstellt und Liniennetz in Top-down-Debug-Kamera sichtbar. Kamera-/Linienverbreiterung war nur temporaer im Client-Test und wurde nicht in Projektdateien uebernommen.
-[~] `src/server/Map/RoadSurfacePreview.server.lua` erstellt, aber UNGETESTET in Roblox Studio; Asphalt und Breiten werden nur aus den 74 gelieferten positiven Meterwerten abgeleitet, 53 Features ohne Breite werden ausgelassen.
+[~] `src/server/Map/RoadSurfacePreview.server.lua` erstellt, aber UNGETESTET in Roblox Studio; Asphalt und Breiten werden nur aus den 74 gelieferten positiven Meterwerten abgeleitet, 53 Features ohne Breite werden ausgelassen. Nach beobachteten Schwierigkeiten beim seitlichen Auffahren (Haengenbleiben an der Kante, schwieriger Uebergang) und einem einmaligen Physik-Ausreisser wurde die vorgesehene Oberkante gezielt von Y=0.11 auf Y=0.02 Studs abgesenkt; die Dicke bleibt 0.10 Studs. Dies ist eine Hypothese und erst nach erneutem Studio-Test bestaetigt oder verworfen.
 [x] Eine `istTeilVon`-Referenz per `RESOURCEID=DEBYBDLMIR0000FL` aufgeloest: AX_Strasse `gml:id` und `gml:identifier` stimmen exakt mit dem Referenzziel ueberein; `widmung=1307`, `name`/`strassenschluessel` fehlen, `bestehtAus` verweist auf `urn:adv:oid:DEBYBDLMIR0002UW`.
 [ ] Die uebrigen 46 eindeutigen `istTeilVon`-URNs gezielt gegen `adv:AX_Strasse` aufloesen; noch offen, keine weiteren Abfragen in diesem Arbeitsschritt.
 In Arbeit / noch visuell zu bestätigen:
@@ -827,14 +827,14 @@ Noch offen:
 [ ] Ein geeignetes Busmodell auswählen und integrieren.
 
 NAECHSTER KONKRETER ARBEITSSCHRITT
-1. `ATKISRoadSurfacePreview` in Roblox Studio testen: Laufzeitzahlen, Asphaltsegmente, runde Verbindungen und Ueberlagerung/Befahrbarkeit mit Busspawn beobachten. Der Servergenerator ist noch UNGETESTET.
+1. `ATKISRoadSurfacePreview` in Roblox Studio erneut testen: bei niedriger Geschwindigkeit seitlich von der Baseplate auf eine Asphaltstrasse auffahren und anschliessend eine Kurve fahren. Haengenbleiben, Kantenuebergang, Lage der Achsen und erneutes Springen/Schleudern beobachten. Die Absenkung der Asphaltoberkante von Y=0.11 auf Y=0.02 ist eine unbestaetigte Hypothese; der Servergenerator bleibt IN ARBEIT.
 2. Danach die uebrigen 46 `istTeilVon`-Referenzen mit gezielten ResourceId-Abfragen aufloesen und Identitaeten exakt vergleichen; keine Zuordnung anhand von Naehe oder Namen.
 3. Danach reale Strassennamen, Widmung und Strassenschluessel mit Achsen verbinden. Endgueltiger ZOH-Ursprung und echte Strassenmodelle bleiben offen.
 
 AKTUELLER MEILENSTEIN
 PHASE 1 – WELTMASSSTAB UND BAYREUTH-DATENGRUNDLAGE
 Status: IN ARBEIT
-Naechster Fokus: Den neuen Asphaltoberflaechen-Generator in Roblox Studio testen. Die Achsen-Preview ist mit 127 Features/524 Segmenten/651 Koordinatenpaaren visuell bestaetigt; die Kameravergroesserung war ein temporaerer Client-Test. Der Asphaltgenerator bleibt UNGETESTET; Phase 1 bleibt IN ARBEIT.
+Naechster Fokus: Den angepassten Asphaltoberflaechen-Generator in Roblox Studio testen. Die Achsen-Preview ist mit 127 Features/524 Segmenten/651 Koordinatenpaaren visuell bestaetigt; die Kameravergroesserung war ein temporaerer Client-Test. Nach gemeldeten Auffahrschwierigkeiten und einem einzelnen Physik-Ausreisser wurde die Asphaltoberkante von Y=0.11 auf Y=0.02 abgesenkt; dies ist eine unbestaetigte Hypothese. Der Asphaltgenerator bleibt IN ARBEIT; Phase 1 bleibt IN ARBEIT.
 ======================================================================
 14. ENTSCHEIDUNGSLOG
 ======================================================================
@@ -929,3 +929,10 @@ ENDE DES DOKUMENTS
 - `RoadAxisPreview.server.lua` nur in der Hoehe auf 0.19 Studs angepasst, knapp ueber der geplanten Asphaltoberkante Y=0.11.
 - `RoadSurfacePreview.server.lua` erstellt: nur 74 vorhandene positive Meterbreiten; 53 Features ohne Breitenangabe werden protokolliert und uebersprungen. Laufzeitstatus bleibt UNGETESTET. Kein Roblox-Studio-Test des Oberflaechengenerators in dieser Sitzung.
 - angenommene Default-Grundebene Y=0 und Busspawn-Unterkante Y=0 dokumentiert; Asphaltoberkante Y=0.11 und Dicke 0.10 Studs. Keine Fahrzeugdatei, Projektkonfiguration, Geodaten-Rohdatei, weitere WFS-Anfrage oder Commit geaendert. Phase 1 IN ARBEIT.
+
+2026-12-06 - Hoehenhypothese zur beobachteten Auffahrt auf die Asphaltvorschau vorbereitet.
+- Im Roblox-Studio-Test wurde seitliches Haengenbleiben bzw. erschwertes Ueberfahren der Strassenkante gemeldet; einmal wurde ein Physik-Ausreisser beobachtet, der den Bus in die Luft schleuderte. Die Ursache des Ausreissers ist nicht bestimmt.
+- Vorgesehene Asphaltoberkante von Y=0.11 auf Y=0.02 Studs abgesenkt; Dicke 0.10 Studs beibehalten, Mittelpunkt weiter aus Oberkante und Dicke berechnet. Der Koerper reicht bis Y=-0.08 und darf teilweise in die angenommene Baseplate-Oberkante Y=0 hineinragen.
+- Achsen-Preview-Hoehe von Y=0.19 auf Y=0.10 Studs abgesenkt; bei 0.12 Studs Linienstärke liegt die Unterkante Y=0.04, 0.02 Studs ueber der vorgesehenen Asphaltoberkante.
+- Diese gezielte Anpassung ist eine unbestaetigte Hypothese. Kein Fahrzeugcode, WorldConfig, Breiten-, Koordinaten- oder Segmentgeometriedaten geaendert. Asphaltgenerator bleibt IN ARBEIT.
+- Naechster manueller Test: bei niedriger Geschwindigkeit seitlich von der Baseplate auf Asphalt auffahren und anschliessend eine Kurve fahren; Kantenverhalten und erneutes Springen/Schleudern beobachten. Roblox-Studio-Test noch ausstehend.
